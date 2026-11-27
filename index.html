@@ -1025,7 +1025,7 @@ const segOk=b=>String(b).replace(/[^\w\-.~:@+]/g,'_')||'x';
 let lastW={},mainSplit=null,colCache={},cloudBytes=0,ready=false,pend=false;
 function checkReady(){if(ready)return;if(mainSplit===false||(mainSplit===true&&Object.keys(SPLIT).every(k=>colCache[k]))){ready=true;if(pend){pend=false;flush()}}}
 function setSync(m,txt){const el=document.getElementById('sync');el.className='sync '+m;el.querySelector('span').textContent=txt}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(flush,700)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(flush,700);if(gistOn())gistQueue()}
 function mainState(){const o={...S};for(const k in SPLIT)delete o[k];o.split=1;return o}
 function buckets(k){const m={};for(const it of S[k]||[]){const b=segOk(SPLIT[k](it));(m[b]=m[b]||[]).push(it)}const r={};for(const b in m)r[b]=JSON.stringify(m[b]);return r}
 async function flush(){
@@ -1064,7 +1064,7 @@ async function initStore(){
  let had=false;
  try{const s=localStorage.getItem(KEY);if(s){S=merge(JSON.parse(s));had=true}}catch(e){}
  applyPrefs();route();setSync('local','Энэ төхөөрөмжид');
- if(!(window.claude&&claude.use))return;
+ if(!(window.claude&&claude.use)){if(gistOn())gistSync();return}
  try{
   const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
   if(!db||!user)return;
@@ -1292,7 +1292,7 @@ async function speak(text,l,btn,slow){
  if('speechSynthesis' in window)browserSay(text,l,btn,slow);else toast('Энэ төхөөрөмж дуудлага тоглуулж чадахгүй');
 }
 async function initAI(){
- if(!(window.claude&&claude.use))return;
+ if(!(window.claude&&claude.use)){enableLocalAI();if(SMP&&!typing()&&!modalOpen())route();return}
  try{TTS=await claude.use('tts')}catch(e){}
  try{SMP=await claude.use('sample');if(SMP){const l=await SMP.limits().catch(()=>null);IMG_LIM=l&&l.images||null}}catch(e){}
  if(cur()==='words'&&!typing()&&!modalOpen())route();
@@ -1307,7 +1307,7 @@ Extract every vocabulary item (a word or a short fixed phrase) written in Korean
 - "l": "ko", "ja" or "en"
 Skip grammar explanations, instructions, page numbers and headings. Do not invent words that are not in the image. At most 80 items, in the order they appear.
 Reply with only a JSON array, for example: [{"w":"학교","r":"хаггё","m":"сургууль","ex":"학교에 가요.","l":"ko"}]`;
-function aiErr(c){return {not_granted:'Claude ашиглах зөвшөөрөл өгөөгүй байна',sampling_disabled:'Энэ бүртгэл дээр Claude ашиглах боломжгүй',rate_limited:'Хэт олон хүсэлт илгээлээ. Түр хүлээгээд дахин оролдоно уу',image_rejected:'Зургийг уншиж чадсангүй. Өөр, илүү тод зураг сонгоно уу',images_unavailable:'Энэ орчинд зураг илгээх боломжгүй',invalid_json:'Зургаас үг олдсонгүй. Илүү тод зураг оруулаад дахин оролдоно уу',empty_completion:'Зургаас үг олдсонгүй',refused:'Энэ зургийг боловсруулах боломжгүй',session_expired:'Дахин нэвтэрнэ үү',cancelled:''}[c]??'Алдаа гарлаа. Дахин оролдоно уу'}
+function aiErr(c){return {not_granted:'Claude ашиглах зөвшөөрөл өгөөгүй байна',sampling_disabled:'Энэ бүртгэл дээр Claude ашиглах боломжгүй',rate_limited:'Хэт олон хүсэлт илгээлээ. Түр хүлээгээд дахин оролдоно уу',image_rejected:'Зургийг уншиж чадсангүй. Өөр, илүү тод зураг сонгоно уу',images_unavailable:'Энэ орчинд зураг илгээх боломжгүй',invalid_json:'Зургаас үг олдсонгүй. Илүү тод зураг оруулаад дахин оролдоно уу',empty_completion:'Зургаас үг олдсонгүй',refused:'Энэ зургийг боловсруулах боломжгүй',session_expired:'Дахин нэвтэрнэ үү',no_key:'Тохиргоо → «Синк ба AI» хэсэгт Anthropic API түлхүүрээ оруулна уу',bad_key:'Anthropic API түлхүүр буруу эсвэл эрхгүй байна',overloaded:'Claude түр ачаалалтай байна. Хэсэг хүлээгээд дахин оролдоно уу',network:'Сүлжээний алдаа. Интернэтээ шалгаад дахин оролдоно уу',bad_request:'Хүсэлт амжилтгүй боллоо. Дахин оролдоно уу',cancelled:''}[c]??'Алдаа гарлаа. Дахин оролдоно уу'}
 
 async function prepImg(f){
  try{const url=URL.createObjectURL(f);const img=new Image();img.src=url;await img.decode();
@@ -1492,7 +1492,7 @@ function todayHTML(){
 function addHTML(){
  const tags=[...new Set(S.words.map(w=>w.tag).filter(Boolean))],addedT=S.words.filter(w=>w.d===dkey());
  const miss=S.words.filter(w=>!w.m||!w.r).length;
- const scanBox=!SMP||!IMG_LIM?`<div class="empty">Зургаас скан хийх боломж энэ орчинд ачаалагдаагүй байна. Хуудсыг claude.ai дээр нээгээд дахин оролдоно уу.</div>`:`
+ const scanBox=!SMP||!IMG_LIM?(HOSTED?`<div class="empty">Зургаас скан хийх боломж энэ орчинд ачаалагдаагүй байна. Хуудсыг claude.ai дээр нээгээд дахин оролдоно уу.</div>`:`<div class="empty">Зургаас скан хийхийн тулд <button class="btn sm" data-go="system">Тохиргоо → Синк ба AI</button> хэсэгт Anthropic API түлхүүрээ оруулна уу.</div>`):`
    <label class="drop" for="wImg"><input type="file" id="wImg" accept="image/*" multiple hidden>
     <b>📷 Зураг сонгох</b><span>Номын хуудас, тэмдэглэл, дэлгэцийн зураг · нэг удаад ${IMG_LIM.maxCount} хүртэл</span></label>
    ${ui.imgs.length?`<div class="thumbs">${ui.imgs.map((x,i)=>`<div class="th"><img src="${x.url}" alt=""><button data-a="imgDel" data-id="${i}">✕</button></div>`).join('')}</div>
@@ -1634,7 +1634,7 @@ V.system=()=>head('system','Өөрийнхөөрөө тохируул','Тохи
    <p><b>Компьютер:</b> Chrome хөтөч дээр “Google 한국의” дуу хоолой хамгийн цэвэр гардаг.</p></details>
  </div>
  <div class="pn studs"><h3><span class="g">⛁</span>Өгөгдөл</h3>
-  <p class="muted" style="font-size:12.5px;margin-top:0">${ref?'Бүх мэдээлэл таны claude.ai бүртгэлд хувийн байдлаар хадгалагдаж, төхөөрөмж хооронд автоматаар синк хийгдэнэ. Өөр хэн ч харах боломжгүй.':'Одоогоор зөвхөн энэ хөтөч дээр хадгалагдаж байна.'}</p>
+  <p class="muted" style="font-size:12.5px;margin-top:0">${ref?'Бүх мэдээлэл таны claude.ai бүртгэлд хувийн байдлаар хадгалагдаж, төхөөрөмж хооронд автоматаар синк хийгдэнэ. Өөр хэн ч харах боломжгүй.':gistOn()?'Мэдээлэл энэ хөтөчид болон таны GitHub-ийн хувийн Gist-д хадгалагдаж, төхөөрөмж хооронд синк хийгдэнэ.':'Одоогоор зөвхөн энэ хөтөч дээр хадгалагдаж байна. Төхөөрөмж хооронд синк хийхийг хүсвэл доорх «Синк ба AI» хэсгийг тохируулаарай.'}</p>
   <div class="sw"><div>Хадгалсан хэмжээ<small>Үгс өдрөөр, тэмдэглэл сараар тусдаа хадгалагддаг тул хязгаар бараг байхгүй</small></div><span class="tag hot">${Math.max(1,Math.round((cloudBytes||JSON.stringify(S).length)/1024))} KB</span></div>
   <div class="sw"><div>Үг · Тэмдэглэл · Мэдлэг · Зохиол</div><span class="tag">${S.words.length} · ${S.journal.length} · ${S.notes.length} · ${S.docs.length}</span></div>
   <div class="sw"><div>Өдөрт бичих үгийн зорилт<small>Зохиолын хэсгийн өдрийн зорилт</small></div><input class="in" type="number" min="50" max="20000" step="50" data-ch="wGoalW" value="${+S.wGoalW||500}" style="width:90px"></div>
@@ -1644,6 +1644,7 @@ V.system=()=>head('system','Өөрийнхөөрөө тохируул','Тохи
   <div class="lbl" style="margin-bottom:8px">Аюултай бүс</div>
   <button class="btn" data-a="reset">Бүгдийг анхны байдалд оруулах</button>
  </div>
+ ${syncPanel()}
  <div class="pn studs"><h3><span class="g">⌘</span>Товчлол</h3>
   ${[['Ctrl / ⌘ + K','Командын цонх'],['1 – 9, 0','Хэсэг солих'],['N','Шинэ даалгавар'],['J','Шинэ тэмдэглэл'],['Esc','Цонх хаах']].map(([k,v])=>`<div class="sw"><span>${v}</span><span class="tag hot">${k}</span></div>`).join('')}
   <p class="muted" style="font-size:11.5px">Товчлол зөвхөн компьютер дээр ажиллана.</p>
@@ -2007,7 +2008,7 @@ function sideHTML(d){
   <button class="btn" style="width:100%;margin-top:14px" data-a="delDoc">Тэмдэглэл устгах</button>`;
  }else{
   body=`<p class="muted sm-note" style="margin-top:0">Муза энэ ертөнцийн бүх тэмдэглэлийн нэрс, одоогийн тэмдэглэл, түүнтэй холбогдсон тэмдэглэлүүдийг ой санамж болгон уншиж хариулна.</p>
-  ${!SMP?'<div class="empty">Муза claude.ai дээр нээгдсэн үед ажиллана.</div>':`
+  ${!SMP?(HOSTED?'<div class="empty">Муза claude.ai дээр нээгдсэн үед ажиллана.</div>':'<div class="empty">Муза ажиллуулахын тулд <button class="btn sm" data-go="system">Тохиргоо → Синк ба AI</button> хэсэгт Anthropic API түлхүүрээ оруулна уу.</div>'):`
   <div class="mgrid"><button class="btn sm" data-a="muse" data-id="check">⚖ Зөрчил шалгах</button><button class="btn sm" data-a="muse" data-id="next">➜ Дараагийн үзэгдэл</button><button class="btn sm" data-a="muse" data-id="style">✒ Найруулга сайжруулах</button><button class="btn sm" data-a="muse" data-id="deepen">◈ Гүнзгийрүүлэх</button></div>
   <div class="row" style="margin-top:8px"><input class="in" id="museQ" placeholder="Музагаас асуух… (Enter)" value="${esc(ui.museQ||'')}"></div>
   ${ui.museBusy?`<div class="scanning"><i></i>Ертөнцийн ой санамжийг уншиж байна…<button class="btn sm" data-a="museStop" style="margin-left:auto">Зогсоох</button></div>`:''}
@@ -2942,6 +2943,141 @@ function showIntro(){
  const el=$('#intro');el.innerHTML=`<div class="intro-in"><div class="ilogo">${LOGO()}</div><p>Өөрийн ертөнцөд тавтай морил.</p><small>Дарж нэвтрэх ✠</small></div>`;
  el.classList.add('show');const close=()=>{el.classList.add('out');setTimeout(()=>{el.classList.remove('show','out');el.innerHTML=''},850)};
  el.onclick=close;setTimeout(close,3200);
+}
+
+/* ===== claude.ai-гаас гадуурх орчин (GitHub Pages, Vercel, өөрийн домэйн) =====
+   AI: хэрэглэгчийн өөрийн Anthropic API түлхүүрээр шууд Claude-г дуудна.
+   Синк: хэрэглэгчийн GitHub token-оор хувийн (secret) Gist-д хадгална.
+   Түлхүүрүүд зөвхөн энэ хөтөчийн localStorage-д байх ба S (нөөц, Gist)-д ордоггүй. */
+const HOSTED=!!(window.claude&&claude.use);
+const LS={get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
+const AKEY='az-anthropic-key',GTOK='az-gh-token',GID='az-gist-id',GMOD='az-mod',GSEEN='az-gist-seen',GFILE='azath0th-workspace.json';
+const AI_MODEL='claude-opus-5-5';
+let SDK=null;
+async function sdk(){if(!SDK){const m=await import('./vendor/anthropic-sdk.js');SDK=m.default||m.Anthropic}return SDK}
+function blob64(b){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(b)})}
+function apiErr(e,C){
+ if(e&&e.code&&!(e instanceof Error))return e;
+ if((C&&e instanceof C.APIUserAbortError)||(e&&e.name==='AbortError'))return {code:'cancelled'};
+ const s=e&&e.status;
+ if(s===401||s===403)return {code:'bad_key'};
+ if(s===429)return {code:'rate_limited'};
+ if(s>=500)return {code:'overloaded'};
+ if(s===400||s===413)return {code:'bad_request'};
+ return {code:s?'error':'network'};
+}
+async function askClaude(content,{signal,onText,effort='medium'}={}){
+ const key=LS.get(AKEY);if(!key)throw {code:'no_key'};
+ let C=null,text='';
+ try{
+  C=await sdk();
+  const client=new C({apiKey:key,dangerouslyAllowBrowser:true,maxRetries:2});
+  const st=client.beta.messages.stream({model:AI_MODEL,max_tokens:16000,output_config:{effort},
+   betas:['server-side-fallback-2026-07-01'],fallbacks:'default',
+   messages:[{role:'user',content}]},{signal});
+  st.on('text',(d,snap)=>{text=snap;onText&&onText({text})});
+  const msg=await st.finalMessage();
+  if(msg.stop_reason==='refusal')throw {code:'refused',text};
+  text=msg.content.filter(b=>b.type==='text').map(b=>b.text).join('');
+  return {text};
+ }catch(e){const r=apiErr(e,C);if(text&&!r.text)r.text=text;throw r}
+}
+function parseJSON(t){
+ t=String(t||'').replace(/```(?:json)?/gi,'').trim();
+ try{return JSON.parse(t)}catch(e){}
+ for(const [o,c] of [['[',']'],['{','}']]){const a=t.indexOf(o),b=t.lastIndexOf(c);if(a>=0&&b>a){try{return JSON.parse(t.slice(a,b+1))}catch(e){}}}
+ throw {code:'invalid_json'};
+}
+function makeSampler(){
+ const f=(prompt,o={})=>askClaude(prompt,{signal:o.signal,onText:o.onText});
+ f.json=async(prompt,o={})=>{
+  const ims=o.images||[],content=[];
+  for(const im of ims)content.push({type:'image',source:{type:'base64',media_type:/^image\/(jpeg|png|gif|webp)$/.test(im.type)?im.type:'image/jpeg',data:await blob64(im)}});
+  content.push({type:'text',text:prompt});
+  try{const r=await askClaude(content,{signal:o.signal,effort:o.modelTier==='quick'?'low':'medium'});return parseJSON(r.text)}
+  catch(e){if(e&&e.code==='bad_request'&&ims.length)throw {code:'image_rejected'};throw e}
+ };
+ f.limits=async()=>({images:{maxCount:5}});
+ return f;
+}
+function enableLocalAI(){if(HOSTED)return;if(LS.get(AKEY)){SMP=makeSampler();IMG_LIM={maxCount:5}}else{SMP=null;IMG_LIM=null}}
+
+/* --- GitHub Gist синк --- */
+let gBusy=false,gAgain=false,gT=null,gLast='';
+function gistOn(){return !HOSTED&&!!LS.get(GTOK)}
+async function gh(path,opt={}){
+ const r=await fetch('https://api.github.com'+path,{...opt,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+LS.get(GTOK),...(opt.body?{'Content-Type':'application/json'}:{})}});
+ if(r.status===401)throw {code:'gh_auth'};if(r.status===403)throw {code:'gh_perm'};if(r.status===404)throw {code:'gh_404'};if(!r.ok)throw {code:'gh_err'};
+ return r.json();
+}
+function ghErr(e){return {gh_auth:'GitHub token буруу эсвэл хугацаа нь дууссан',gh_perm:'Token-д Gist бичих эрх алга (Gists: Read and write)',gh_404:'Gist олдсонгүй'}[e&&e.code]||'GitHub-тай холбогдож чадсангүй'}
+async function gistFind(){const list=await gh('/gists?per_page=100');const g=(list||[]).find(x=>x.files&&x.files[GFILE]);if(g)LS.set(GID,g.id);return !!g}
+async function gistPull(){
+ const id=LS.get(GID);if(!id)return false;
+ const g=await gh('/gists/'+id);const f=g.files&&g.files[GFILE];if(!f)return false;
+ const txt=f.truncated?await (await fetch(f.raw_url)).text():f.content;
+ const R=JSON.parse(txt),seen=LS.get(GSEEN),mod=LS.get(GMOD);
+ if(!R||!R.state||R.at===seen)return false;
+ if(seen&&mod>seen&&mod>R.at)return false; /* энэ төхөөрөмж дээрх өөрчлөлт шинэ — түүнийг илгээнэ */
+ S=merge(R.state);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ LS.set(GSEEN,R.at);LS.set(GMOD,R.at);applyPrefs();if(!typing()&&!modalOpen())route();
+ return true;
+}
+async function gistPush(){
+ const at=new Date().toISOString(),body={description:'AZATH0TH workspace (хувийн синк)',files:{[GFILE]:{content:JSON.stringify({v:1,at,state:S})}}};
+ const id=LS.get(GID);
+ if(id)await gh('/gists/'+id,{method:'PATCH',body:JSON.stringify(body)});
+ else{const g=await gh('/gists',{method:'POST',body:JSON.stringify({...body,public:false})});LS.set(GID,g.id)}
+ LS.set(GSEEN,at);if(LS.get(GMOD)<=at)LS.set(GMOD,at);
+}
+async function gistSync(){
+ if(!gistOn())return;if(gBusy){gAgain=true;return}
+ gBusy=true;setSync('local','Синк хийж байна…');
+ try{
+  if(!LS.get(GID))await gistFind();
+  const took=await gistPull();
+  if(!took&&(!LS.get(GSEEN)||LS.get(GMOD)>LS.get(GSEEN)))await gistPush();
+  gLast=new Date().toISOString();setSync('cloud','Gist-д хадгалагдсан');
+ }catch(e){setSync('err',ghErr(e))}
+ gBusy=false;if(gAgain){gAgain=false;gistSync()}
+}
+function gistQueue(){LS.set(GMOD,new Date().toISOString());clearTimeout(gT);gT=setTimeout(gistSync,2500)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&gistOn())gistSync()});
+
+Object.assign(A,{
+ ghConnect:async()=>{const i=$('#ghTok'),tok=i?i.value.trim():'';if(!tok){toast('GitHub token-оо оруулна уу');return}
+  LS.set(GTOK,tok);LS.set(GID,'');LS.set(GSEEN,'');toast('Холбогдож байна…');
+  try{await gh('/gists?per_page=1');await gistSync();toast(LS.get(GID)?'Gist синк асаалттай':'Холбогдлоо')}
+  catch(e){LS.set(GTOK,'');toast(ghErr(e))}
+  route()},
+ ghSync:async()=>{await gistSync();route()},
+ ghOff:()=>{if(!confirm('Gist синкийг салгах уу? Энэ төхөөрөмж дээрх өгөгдөл хэвээр үлдэнэ, Gist ч устахгүй.'))return;[GTOK,GID,GSEEN].forEach(k=>LS.set(k,''));setSync('local','Энэ төхөөрөмжид');route()},
+ aiSave:()=>{const i=$('#aiKey'),k=i?i.value.trim():'';if(!/^sk-ant-/.test(k)){toast('Anthropic API түлхүүр sk-ant- гэж эхэлнэ');return}LS.set(AKEY,k);enableLocalAI();route();toast('Claude AI асаалттай')},
+ aiOff:()=>{LS.set(AKEY,'');enableLocalAI();route();toast('API түлхүүр устгагдлаа')},
+});
+function syncPanel(){
+ if(HOSTED)return '';
+ const gid=LS.get(GID),ak=LS.get(AKEY);
+ return `<div class="pn studs"><h3><span class="g">☁</span>Синк ба AI</h3>
+  <p class="muted" style="font-size:12.5px;margin-top:0">Хуудсыг claude.ai-гаас гадуур (GitHub Pages, Vercel, өөрийн домэйн) нээсэн үед төхөөрөмж хооронд синк хийх, AI ашиглахын тулд энд тохируулна. Түлхүүрүүд зөвхөн энэ хөтөчид хадгалагдах бөгөөд нөөц хуулбар, Gist-д ордоггүй.</p>
+  <div class="lbl" style="margin:12px 0 8px">GitHub Gist синк</div>
+  ${gistOn()?`<div class="sw"><div>Холбогдсон<small>${gid?'Хувийн Gist · '+esc(gid.slice(0,8))+'…':'Gist үүсээгүй байна'}${gLast?' · сүүлд '+new Date(gLast).toLocaleTimeString():''}</small></div><span class="tag hot">ON</span></div>
+   <div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn sm red" data-a="ghSync">Одоо синк хийх</button><button class="btn sm" data-a="ghOff">Салгах</button></div>`
+  :`<div class="row" style="gap:6px"><input class="in" id="ghTok" type="password" autocomplete="off" placeholder="GitHub token (github_pat_… эсвэл ghp_…)"><button class="btn sm red" data-a="ghConnect">Холбох</button></div>`}
+  <details class="how" style="margin-top:10px"><summary>Token хэрхэн авах вэ?</summary>
+   <p>1. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Settings → Fine-grained tokens</a> руу орно.</p>
+   <p>2. <b>Account permissions → Gists → Read and write</b> эрхийг л сонгоно (өөр эрх хэрэггүй). Хугацааг өөрөө сонгоно.</p>
+   <p>3. Үүссэн token-оо энд буулгаж <b>Холбох</b>-ыг дарна. Өгөгдөл тань таны GitHub бүртгэлийн хувийн (secret) Gist-д хадгалагдана.</p>
+   <p>Өөр төхөөрөмж дээр ижил token-оо оруулахад тэр Gist-ийг өөрөө олж, мэдээллээ татна.</p></details>
+  <div class="orn">✦</div>
+  <div class="lbl" style="margin-bottom:8px">Claude AI · зургаас үг скан, дутуу бөглөх, Муза</div>
+  ${ak?`<div class="sw"><div>API түлхүүр хадгалагдсан<small>${esc(ak.slice(0,10))}…${esc(ak.slice(-4))} · ${AI_MODEL}</small></div><button class="btn sm" data-a="aiOff">Устгах</button></div>`
+  :`<div class="row" style="gap:6px"><input class="in" id="aiKey" type="password" autocomplete="off" placeholder="sk-ant-…"><button class="btn sm red" data-a="aiSave">Хадгалах</button></div>`}
+  <details class="how" style="margin-top:10px"><summary>API түлхүүр хэрхэн авах вэ?</summary>
+   <p>1. <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com → API keys</a> дээр шинэ түлхүүр үүсгэнэ.</p>
+   <p>2. Billing хэсэгт кредит нэмж, <b>сарын зарцуулалтын хязгаар</b> тогтоогоорой. Хэрэглэсэн хэмжээгээрээ төлбөр гарна.</p>
+   <p>3. Түлхүүр энэ хөтөчид л хадгалагдана. Бусадтай хуваалцдаг компьютер дээр бүү оруул.</p></details>
+ </div>`;
 }
 
 initFX();

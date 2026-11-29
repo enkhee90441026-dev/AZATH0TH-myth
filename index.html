@@ -905,7 +905,7 @@ table.mdt tr:nth-child(even) td{background:#ffffff05}
 /* ================= ТОГТМОЛ ================= */
 const KEY='minij-ertunts-v2';
 const NAV=[
- ['home','⌂','Нүүр'],['tasks','✠','Даалгавар'],['goals','☩','Зорилго'],['words','가','Үгийн сан'],['journal','☾','Тэмдэглэл'],
+ ['home','⌂','Нүүр'],['tasks','✠','Даалгавар'],['goals','☩','Зорилго'],['journal','☾','Тэмдэглэл'],
  ['notes','❖','Хуудас'],['projects','✒','Зохиол'],['habits','▦','Хэвшил'],['links','↗','Холбоос'],['system','⚙','Тохиргоо']
 ];
 const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
@@ -1141,7 +1141,6 @@ function route(nav){
  v.innerHTML=V[c]();
  if(c==='tasks')wireDnD();
  if(c==='home')paintPomo();
- if(c==='words'){wireSwipe();wireCar()}
  if(c==='notes')pgAfter();
  document.body.classList.remove('wsmode');
 
@@ -1167,10 +1166,7 @@ V.home=()=>{
  const best=S.habits.reduce((m,x)=>Math.max(m,streak(x)),0);
  const lastJ=[...S.journal].sort((a,b)=>b.date.localeCompare(a.date))[0];
  const [q,qs]=todayQuote();
- const wDue=S.words.filter(isDue).length,wAddT=S.words.filter(w=>w.d===TODAY()).length,wGoal=+S.wordGoal||10;
- const wd=S.words.filter(isDue)[0]||S.words[S.words.length-1];
  const ap=S.projects.find(p=>p.status==='active')||S.projects[0];
- const known=S.words.filter(mastered).length;
  const title='Бодол бүр\nөөрийн одтой.';
  return `
  <section class="hero"><div class="spot"></div>
@@ -1180,7 +1176,7 @@ V.home=()=>{
    <span class="tape">✠ ${esc(greet)}, ${esc(S.name)}</span>
    <h1 class="glitch" data-t="${esc(title)}">Бодол бүр<br><em>өөрийн одтой.</em></h1>
    <p>Дурсамж, мөрөөдөл, мэдлэг, төлөвлөгөө маань энд нэг дор оршино. Өөрийгөө таньж, санаагаа ургуулж, ирээдүйгээ өөрийн гараар бүтээх орон зай.</p>
-   <div class="acts"><button class="btn red" data-a="newTask">+ Даалгавар</button><button class="btn" data-a="newJournal">☾ Тэмдэглэл бичих</button><button class="btn" data-go="words">가 Үг давтах</button></div>
+   <div class="acts"><button class="btn red" data-a="newTask">+ Даалгавар</button><button class="btn" data-a="newJournal">☾ Тэмдэглэл бичих</button><button class="btn" data-go="projects">✒ Зохиол бичих</button></div>
   </div>
   ${SIGIL('hsig')}
  </section>
@@ -1188,7 +1184,7 @@ V.home=()=>{
  <div class="grid g4" style="margin-bottom:14px">
   <div class="pn stat tilt"><div class="lbl">Хийгдэх ажил</div><b>${open.length}<i>✠</i></b><small>Үүнээс ${doing.length} нь хийгдэж байна</small></div>
   <div class="pn stat tilt"><div class="lbl">Өнөөдрийн хэвшил</div><b>${habDone}/${S.habits.length}<i>▦</i></b><small>Хамгийн урт цуваа: ${best} өдөр</small></div>
-  <div class="pn stat tilt"><div class="lbl">Цээжилсэн үг</div><b>${known}/${S.words.length}<i>가</i></b><small>Өнөөдөр давтах: ${wDue}</small></div>
+  <div class="pn stat tilt"><div class="lbl">Тэмдэглэл</div><b>${S.journal.length}<i>☾</i></b><small>Мэдлэгийн хуудас: ${S.notes.length}</small></div>
   <div class="pn stat tilt"><div class="lbl">Төвлөрсөн цаг</div><b>${S.pomos[TODAY()]||0}<i>⏱</i></b><small>Өнөөдрийн төвлөрлийн сесс</small></div>
  </div>
  <div class="grid dash">
@@ -1196,7 +1192,7 @@ V.home=()=>{
    <h3><span class="g">✦</span>Өнөөдрийн гол зорилт</h3>
    <input class="in" data-ch="focus" value="${esc(S.focus)}" placeholder="Өнөөдөр заавал хийх ганц зүйл юу вэ?" style="font:600 16px var(--body);margin-bottom:16px">
    <div class="lbl" style="margin-bottom:6px">Шуурхай тэмдэглэх · Enter дар</div>
-   <div class="row"><select class="sel" id="qcT" style="width:auto"><option value="task">Даалгавар</option><option value="note">Санаа</option><option value="word">Шинэ үг</option><option value="link">Холбоос</option></select><input class="in" id="qc" placeholder="Толгойд орсон зүйлээ шууд бич…"></div>
+   <div class="row"><select class="sel" id="qcT" style="width:auto"><option value="task">Даалгавар</option><option value="note">Санаа</option><option value="link">Холбоос</option></select><input class="in" id="qc" placeholder="Толгойд орсон зүйлээ шууд бич…"></div>
    <div class="lbl" style="margin:18px 0 4px">Дараагийн алхмууд</div>
    ${top.length?top.map(t=>`<div class="li"><input type="checkbox" class="chk" data-ch="doneTask" data-id="${t.id}" title="Дууссан гэж тэмдэглэх"><div class="t">${esc(t.t)}</div>${t.col==='doing'?'<span class="tag hot">хийж байна</span>':''}${t.tag?`<span class="tag">${esc(t.tag)}</span>`:''}</div>`).join(''):'<div class="empty">Бүх ажил дууссан. Өнөөдөр чи ялсан ✠</div>'}
   </div>
@@ -1218,14 +1214,7 @@ V.home=()=>{
    <h3><span class="g">✟</span>Миний зам<span class="lbl r" style="font-family:var(--mono)">Цэг дээр дарж засна</span></h3>
    ${pathHTML()}
   </div>
-  <div class="pn">
-   <h3><span class="g">가</span>Үгийн сан<button class="btn sm ghost r" data-go="words">Нээх →</button></h3>
-   <div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="lbl">Өнөөдөр нэмсэн</span><b class="lbl" style="color:var(--acc)">${wAddT} / ${wGoal}</b></div>
-   <div class="bar" style="margin-bottom:14px"><i style="width:${Math.min(100,wAddT/wGoal*100)}%"></i></div>
-   ${wd?`<div class="wotd"><div class="w">${esc(wd.w)}</div>${wd.r?`<div class="rd">${esc(wd.r)}</div>`:''}<div class="mn">${esc(wd.m)}</div></div>`:'<div class="empty">Өнөөдрийн анхны үгээ нэмээрэй</div>'}
-   <div class="row" style="margin-top:12px"><button class="btn ${wDue?'red':''}" style="flex:1" data-a="goReview">${wDue?`↻ ${wDue} үг давтах`:'+ Үг нэмэх'}</button></div>
-  </div>
-  <div class="pn span2">
+  <div class="pn full">
    <h3><span class="g">☾</span>Сүүлийн тэмдэглэл<button class="btn sm ghost r" data-go="journal">Бүгд →</button></h3>
    ${lastJ?`<div style="cursor:pointer" data-a="editJournal" data-id="${lastJ.id}"><div class="lbl">${esc(lastJ.date)} · ${(MOODS[lastJ.mood]||MOODS.calm).join(' ')}</div><b style="display:block;font:700 22px var(--serif);margin:6px 0 4px">${esc(lastJ.t)}</b><p class="muted" style="font-size:12.5px;margin:0">${esc(lastJ.body.slice(0,220))}${lastJ.body.length>220?'…':''}</p></div>`:'<div class="empty">Одоогоор тэмдэглэл алга</div>'}
    <div class="orn">☾</div>
@@ -1252,319 +1241,15 @@ V.goals=()=>head('goals','Ирээдүйн зураглал','Зорилго','�
   ${g.steps.map((s,i)=>`<div class="li ${s.d?'done':''}"><input type="checkbox" class="chk" ${s.d?'checked':''} data-ch="step" data-id="${g.id}:${i}"><div class="t">${esc(s.t)}</div><button class="ib" data-a="delStep" data-id="${g.id}:${i}" style="width:22px;height:22px" title="Алхам устгах">✕</button></div>`).join('')}
   <input class="in" placeholder="+ Шинэ алхам нэмэх (Enter)" data-step="${g.id}" style="margin-top:10px"></div>`).join('')||'<div class="empty">Анхны зорилгоо нэмээрэй</div>'}</div>`;
 
-/* ===== Дуудлага, AI ===== */
+/* ===== AI (Муза) ===== */
 let TTS=null,ttsOff=false,SMP=null,IMG_LIM=null;
-const SPK='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.6 8.6 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
-const canSpeak=()=>('speechSynthesis' in window)||(!!TTS&&!ttsOff);
-const BL={ko:'ko-KR',ja:'ja-JP',en:'en-US'};
-let VOICES=[];
-function loadVoices(){try{VOICES=speechSynthesis.getVoices()||[]}catch(e){VOICES=[]}}
-try{loadVoices();speechSynthesis.addEventListener('voiceschanged',()=>{loadVoices();if(cur()==='system'&&!typing()&&!modalOpen())route()})}catch(e){}
-const langVoices=l=>VOICES.filter(v=>v.lang.replace('_','-').toLowerCase().startsWith(l||'ko'));
-function vRank(v){const n=v.name.toLowerCase();let r=0;
- if(/premium|enhanced|natural|neural|고품질/.test(n))r+=8;if(/online/.test(n))r+=5;if(/google/.test(n))r+=4;
- if(/yuna|sunhi|injoon|heami|seoyeon|jimin|sora|kyoko|nanami|keita|otoya|ava|samantha|jenny|aria/.test(n))r+=3;
- if(/compact|eloquence|novelty|bad|grandma|grandpa|whisper|zarvox|bells/.test(n))r-=8;return r}
-function bestVoice(l){const vs=langVoices(l);if(!vs.length)return null;const pick=(S.voice||{})[l];
- if(pick){const v=vs.find(v=>v.voiceURI===pick||v.name===pick);if(v)return v}
- return [...vs].sort((a,b)=>vRank(b)-vRank(a))[0]}
-const cleanSay=t=>String(t).replace(/[(（\[].*?[)）\]]/g,'').replace(/[~∼…·]/g,' ').trim();
-function browserSay(text,l,btn,slow){
- try{const ss=window.speechSynthesis;ss.cancel();const u=new SpeechSynthesisUtterance(cleanSay(text));u.lang=BL[l]||'ko-KR';
-  const v=bestVoice(l);if(v)u.voice=v;
-  const base=+S.vrate||.9;u.rate=slow?Math.max(.45,base*.62):base;u.pitch=1;
-  if(btn){btn.classList.add('on');u.onend=u.onerror=()=>btn.classList.remove('on')}
-  setTimeout(()=>ss.speak(u),ss.speaking?60:0);return true}
- catch(e){return false}
-}
-async function speak(text,l,btn,slow){
- if(!text)return;
- if(!VOICES.length)loadVoices();
- const hasNative='speechSynthesis' in window&&(langVoices(l).length||!TTS||ttsOff);
- if(hasNative&&browserSay(text,l,btn,slow))return;
- if(TTS&&!ttsOff){btn&&btn.classList.add('on');
-  try{await TTS.speak(cleanSay(text),{language:l||'ko',rate:slow?.7:.9});btn&&btn.classList.remove('on');return}
-  catch(e){btn&&btn.classList.remove('on');
-   if(e&&e.code==='not_granted'){ttsOff=true;toast('Дуудлага унтраалттай байна');return}
-   if(e&&(e.code==='stopped'||e.code==='busy'))return;
-   if(e&&e.code==='no_gesture'){toast('Дахин дарна уу');return}
-  }}
- if('speechSynthesis' in window)browserSay(text,l,btn,slow);else toast('Энэ төхөөрөмж дуудлага тоглуулж чадахгүй');
-}
 async function initAI(){
  if(!(window.claude&&claude.use)){enableLocalAI();if(SMP&&!typing()&&!modalOpen())route();return}
- try{TTS=await claude.use('tts')}catch(e){}
  try{SMP=await claude.use('sample');if(SMP){const l=await SMP.limits().catch(()=>null);IMG_LIM=l&&l.images||null}}catch(e){}
- if(cur()==='words'&&!typing()&&!modalOpen())route();
+ if(cur()==='projects'&&!typing()&&!modalOpen())route();
 }
-try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
-const SCAN_PROMPT=`You are reading photo(s) of language-learning material (a textbook page, notebook, worksheet, flashcards or a screenshot) for a Mongolian learner of Korean (and sometimes Japanese or English).
-Extract every vocabulary item (a word or a short fixed phrase) written in Korean, Japanese or English. For each item return:
-- "w": the word exactly as written (Korean/Japanese script, or English)
-- "r": its pronunciation transcribed in Mongolian Cyrillic letters, following real spoken pronunciation (e.g. 학교 → хаггё, 친구 → чингү, 먹어요 → могоё, 감사합니다 → гамсаммида)
-- "m": a short, natural Mongolian meaning in Cyrillic. If the image gives a meaning in another language, translate it into Mongolian.
-- "ex": a short example sentence from the image that uses the word, or "" if there is none
-- "l": "ko", "ja" or "en"
-Skip grammar explanations, instructions, page numbers and headings. Do not invent words that are not in the image. At most 80 items, in the order they appear.
-Reply with only a JSON array, for example: [{"w":"학교","r":"хаггё","m":"сургууль","ex":"학교에 가요.","l":"ko"}]`;
 function aiErr(c){return {not_granted:'Claude ашиглах зөвшөөрөл өгөөгүй байна',sampling_disabled:'Энэ бүртгэл дээр Claude ашиглах боломжгүй',rate_limited:'Хэт олон хүсэлт илгээлээ. Түр хүлээгээд дахин оролдоно уу',image_rejected:'Зургийг уншиж чадсангүй. Өөр, илүү тод зураг сонгоно уу',images_unavailable:'Энэ орчинд зураг илгээх боломжгүй',invalid_json:'Зургаас үг олдсонгүй. Илүү тод зураг оруулаад дахин оролдоно уу',empty_completion:'Зургаас үг олдсонгүй',refused:'Энэ зургийг боловсруулах боломжгүй',session_expired:'Дахин нэвтэрнэ үү',no_key:'Тохиргоо → «Синк ба AI» хэсэгт Anthropic API түлхүүрээ оруулна уу',bad_key:'Anthropic API түлхүүр буруу эсвэл эрхгүй байна',overloaded:'Claude түр ачаалалтай байна. Хэсэг хүлээгээд дахин оролдоно уу',network:'Сүлжээний алдаа. Интернэтээ шалгаад дахин оролдоно уу',bad_request:'Хүсэлт амжилтгүй боллоо. Дахин оролдоно уу',cancelled:''}[c]??'Алдаа гарлаа. Дахин оролдоно уу'}
 
-async function prepImg(f){
- try{const url=URL.createObjectURL(f);const img=new Image();img.src=url;await img.decode();
-  const M=1800,sc=Math.min(1,M/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');
-  c.width=Math.max(1,Math.round(img.naturalWidth*sc));c.height=Math.max(1,Math.round(img.naturalHeight*sc));
-  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
-  return await new Promise(r=>c.toBlob(b=>r(b||f),'image/jpeg',.88))}
- catch(e){return f}
-}
-/* ===== Swipe ===== */
-function wireSwipe(){
- const c=$('.swipe');if(!c)return;let x0=null,y0=0,dx=0,moved=false;
- c.onpointerdown=e=>{if(e.target.closest('button'))return;x0=e.clientX;y0=e.clientY;dx=0;moved=false;c.style.transition='none';try{c.setPointerCapture(e.pointerId)}catch(_){}};
- c.onpointermove=e=>{if(x0==null)return;dx=e.clientX-x0;if(Math.abs(dx)>8)moved=true;c.style.transform=`translateX(${dx}px) rotate(${dx/20}deg)`;c.dataset.dir=dx>60?'r':dx<-60?'l':''};
- const end=()=>{if(x0==null)return;x0=null;c.style.transition='';if(dx>110)fly(1);else if(dx<-110)fly(-1);else{c.style.transform='';c.dataset.dir='';if(!moved)A.flip()}};
- c.onpointerup=end;c.onpointercancel=()=>{x0=null;c.style.transition='';c.style.transform='';c.dataset.dir=''};
-}
-let flying=false;
-function wireCar(){const car=$('.car');if(!car)return;const n=car.querySelectorAll('.cc').length,lab=$('#carN');const upd=()=>{const i=Math.round(car.scrollLeft/(car.firstElementChild?car.firstElementChild.offsetWidth+12:1));if(lab)lab.textContent=Math.min(n,i+1)+' / '+n};car.onscroll=upd;upd()}
-
-/* ===== Тест ===== */
-const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-function buildTest(scope,n){
- const all=S.words.filter(w=>w.m);
- const pool=scope==='m'?all.filter(mastered):scope==='today'?all.filter(w=>w.d===dkey()):scope==='day'?all.filter(w=>w.d===ui.tDay):all;
- if(pool.length<1||all.length<4)return null;
- return shuf(pool).slice(0,n).map(w=>{
-  const types=['wm','mw'];if(canSpeak()&&w.l!=='en')types.push('ls');
-  const type=types[Math.random()*types.length|0];
-  const ds=shuf(all.filter(x=>x.id!==w.id&&x.m!==w.m&&x.w!==w.w)).slice(0,3);
-  return {type,id:w.id,opts:shuf([w,...ds]).map(x=>x.id),pick:null};
- });
-}
-function testHTML(){
- const T=ui.test,mas=S.words.filter(w=>mastered(w)&&w.m).length,all=S.words.filter(w=>w.m).length,td=S.words.filter(w=>w.m&&w.d===dkey()).length;
- if(!T){const H=(S.tests||[]).slice(-8).reverse();
-  return `<div class="grid g2"><div class="pn studs"><h3><span class="g">✎</span>Үгийн тест</h3>
-   <p class="muted" style="margin-top:0;font-size:12.5px">Үгийн утгыг сонгох, утгаар нь үгийг олох, сонсоод таних гэсэн гурван төрлийн асуулт холилдон гарна.</p>
-   <div class="lbl" style="margin:14px 0 8px">Ямар үгсээр</div>
-   <div class="chips">${[['m','Цээжилсэн · '+mas],['today','Өнөөдрийн · '+td],['all','Бүх үг · '+all],...(ui.tDay?[['day',bTitle(ui.tDay)+' · '+S.words.filter(w=>w.m&&w.d===ui.tDay).length]]:[])].map(([k,l])=>`<button class="chip ${ui.tScope===k?'on':''}" data-a="tScope" data-id="${k}">${l}</button>`).join('')}</div>
-   <div class="lbl" style="margin:14px 0 8px">Асуултын тоо</div>
-   <div class="chips">${[5,10,20].map(k=>`<button class="chip ${ui.tN===k?'on':''}" data-a="tN" data-id="${k}">${k}</button>`).join('')}</div>
-   ${all<4?'<div class="empty" style="margin-top:16px">Тест эхлүүлэхэд утгатай дор хаяж 4 үг хэрэгтэй.</div>':(ui.tScope==='m'&&!mas)?'<div class="empty" style="margin-top:16px">Одоогоор цээжилсэн үг алга. Давталтаар таван шатаа давсан үг энд орно. Түр зуур “Бүх үг”-ээр тест авч болно.</div>':`<button class="btn red" style="margin-top:18px;width:100%" data-a="tStart">Тест эхлүүлэх ✠</button>`}
-  </div>
-  <div class="pn"><h3><span class="g">▤</span>Сүүлийн дүнгүүд</h3>${H.length?H.map(h=>`<div class="li"><div class="t"><b>${h.s} / ${h.n}</b> <span class="muted" style="font-size:11.5px">· ${esc(h.d)}</span></div><div class="bar" style="width:40%"><i style="width:${h.s/h.n*100}%"></i></div><span class="lbl" style="color:var(--acc);width:40px;text-align:right">${Math.round(h.s/h.n*100)}%</span></div>`).join(''):'<div class="empty">Одоогоор тест өгөөгүй байна</div>'}</div></div>`}
- if(T.i>=T.qs.length){const s=T.qs.filter(q=>q.pick===q.id).length,n=T.qs.length,p=Math.round(s/n*100);
-  const wrong=T.qs.filter(q=>q.pick!==q.id).map(q=>find('words',q.id)).filter(Boolean);
-  const verdict=p===100?'Төгс ✠ Нэг ч алдаагүй':p>=80?'Гайхалтай! Бараг төгс':p>=50?'Сайн байна, бага зэрэг давтлага хэрэгтэй':'Дахин давтаад эргэж ирээрэй';
-  return `<div class="pn studs" style="max-width:640px;margin:0 auto;text-align:center"><div class="lbl">Тестийн дүн</div>
-   <div class="score">${s}<span>/${n}</span></div><div class="bar" style="margin:6px auto 12px;max-width:320px"><i style="width:${p}%"></i></div>
-   <div style="font:italic 600 22px var(--serif)">${verdict}</div>
-   ${wrong.length?`<div class="orn">✕</div><div class="lbl" style="margin-bottom:8px">Алдсан үгс</div><div style="text-align:left">${wrong.map(w=>`<div class="li"><b class="cjk" style="font-size:18px;min-width:70px">${esc(w.w)}</b><div class="t">${esc(w.m)} <span class="muted" style="font:11px var(--mono)">${esc(w.r)}</span></div>${canSpeak()?`<button class="spk" data-a="say" data-id="${w.id}">${SPK}</button>`:''}</div>`).join('')}</div>
-   <button class="btn" style="margin-top:12px" data-a="tRelearn">Алдсан үгсийг давталтад буцаах</button>`:''}
-   <div class="row" style="justify-content:center;margin-top:16px;flex-wrap:wrap"><button class="btn red" data-a="tStart">Дахин тест авах</button><button class="btn" data-a="tExit">Буцах</button></div></div>`}
- const q=T.qs[T.i],w=find('words',q.id);if(!w){T.i++;return testHTML()}
- const ans=q.pick!=null;
- const prompt=q.type==='wm'?`<div class="lbl">Энэ үгийн утга юу вэ?</div><div class="tw cjk">${esc(w.w)}</div>${canSpeak()?`<button class="spk big" data-a="say" data-id="${w.id}">${SPK}</button>`:''}`
-  :q.type==='mw'?`<div class="lbl">Аль нь энэ утгатай үг вэ?</div><div class="tw" style="font-family:var(--serif)">${esc(w.m)}</div>`
-  :`<div class="lbl">Сонсоод утгыг нь ол</div><button class="spk huge" data-a="say" data-id="${w.id}">${SPK}<span>Сонсох</span></button>${ans?`<div class="tw cjk" style="font-size:34px">${esc(w.w)}</div>`:''}`;
- return `<div class="pn studs" style="max-width:640px;margin:0 auto">
-  <div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="lbl">Асуулт ${T.i+1} / ${T.qs.length}</span><span class="lbl" style="color:var(--acc)">Оноо: ${T.qs.filter(x=>x.pick!=null&&x.pick===x.id).length}</span></div>
-  <div class="bar" style="margin-bottom:18px"><i style="width:${T.i/T.qs.length*100}%"></i></div>
-  <div style="text-align:center;margin-bottom:18px">${prompt}</div>
-  <div class="opts">${q.opts.map(oid=>{const o=find('words',oid);if(!o)return'';const cls=ans?(oid===q.id?'ok':oid===q.pick?'bad':'dim'):'';return `<button class="opt ${cls}" data-a="tPick" data-id="${oid}" ${ans?'disabled':''}>${q.type==='mw'?`<span class="cjk">${esc(o.w)}</span>`:esc(o.m)}</button>`}).join('')}</div>
-  ${ans?`<div class="row" style="margin-top:14px;justify-content:space-between;flex-wrap:wrap"><span style="font-weight:700;color:${q.pick===q.id?'#4dff88':'var(--acc)'}">${q.pick===q.id?'✓ Зөв!':'✕ Буруу'} · <span class="cjk">${esc(w.w)}</span> — ${esc(w.m)}</span><button class="btn red" data-a="tNext">${T.i+1<T.qs.length?'Дараагийн →':'Дүнг харах'}</button></div>`:''}
-  <div style="text-align:right;margin-top:10px"><button class="btn sm ghost" data-a="tExit">Тестийг зогсоох</button></div></div>`;
-}
-
-/* ===== Үгийн сан: хуудас ===== */
-V.words=()=>{
- const T=dkey(),addedT=S.words.filter(w=>w.d===T),due=S.words.filter(isDue),mas=S.words.filter(mastered).length,goal=+S.wordGoal||10;
- const tabs=[['today','◉ Өнөөдөр'],['add','+ Нэмэх'],['days','▦ Багц'],['test','✎ Тест'],['list','▤ Сан']];
- if(ui.sess&&ui.wt==='today')return `<div class="sess-wrap">${sessionHTML()}</div>`;
- let body='';
- if(ui.wt==='today')body=todayHTML();else if(ui.wt==='add')body=addHTML();else if(ui.wt==='days')body=daysHTML();else if(ui.wt==='test')body=testHTML();else body=listHTML();
- return head('words','Хэлний зэвсэглэл','Үгийн сан','Өдөр бүр өөрийн үгсээ нэмж, картаар шударч цээжил. Мэдсэн үг тань 1, 2, 4, 7, 15 хоногийн зайтай эргэн гарч ирж, тав дахь шатаа давахад цээжилсэнд тооцогдоно.')+
- `<div class="grid g4" style="margin-bottom:14px">
-  <div class="pn stat tilt"><div class="lbl">Өнөөдөр нэмсэн</div><b>${addedT.length}/${goal}<i>+</i></b><div class="bar" style="margin-top:10px"><i style="width:${Math.min(100,addedT.length/goal*100)}%"></i></div></div>
-  <div class="pn stat tilt"><div class="lbl">Өнөөдөр давтах</div><b>${due.length}<i>↻</i></b><small>${due.length?'Давталтаа дуусгаарай':'Өнөөдрийн давталт дууссан ✠'}</small></div>
-  <div class="pn stat tilt"><div class="lbl">Цээжилсэн</div><b>${mas}/${S.words.length}<i>✓</i></b><small>Нийт үгийн ${S.words.length?Math.round(mas/S.words.length*100):0}%</small></div>
-  <div class="pn stat tilt"><div class="lbl">Үг нэмсэн цуваа</div><b>${wordStreak()}<i>🔥</i></b><small>Тасралтгүй өдөр</small></div>
- </div>
- <div class="wtabs">${tabs.map(([k,l])=>`<button class="${ui.wt===k?'on':''}" data-a="wTab" data-id="${k}">${l}${k==='today'&&due.length?`<i>${due.length}</i>`:''}</button>`).join('')}</div>
- ${body}`;
-};
-function cardFaces(c,front){
- const sp=canSpeak()?`<button class="spk" data-a="say" data-id="${c.id}" title="Сонсох">${SPK}</button>`:'';
- return `<div class="inner">
-  <div class="face"><div>${front?`<div class="mn">${esc(c.m||'—')}</div>`:`<div class="w">${esc(c.w)}</div>${c.r&&ui.showR?`<div class="rd">${esc(c.r)}</div>`:''}`}</div>${front?'':sp}<div class="hint">${LANGS[c.l]||''}${c.tag?' · '+esc(c.tag):''} · Дарж эргүүл</div></div>
-  <div class="face back"><div><div class="w" style="font-size:clamp(30px,4vw,46px)">${esc(c.w)}</div>${c.r?`<div class="rd">${esc(c.r)}</div>`:''}<div class="mn" style="margin-top:8px;font-size:28px">${esc(c.m||'—')}</div>${c.ex?`<div class="ex">${esc(c.ex)}</div>`:''}</div>${sp}<div class="hint">Шат: ${BOXN[Math.min(c.box,5)]}</div></div>
- </div><div class="sw-l">Мартсан</div><div class="sw-r">Мэдсэн</div>`;
-}
-/* ===== Өдрийн урсгал ба давтах сесс ===== */
-const SLOW='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 15c0-4 3.5-7 8-7s8 3 8 7H3z" fill="currentColor"/><path d="M19 15h2.5l-1-3M6 15v2M16 15v2M9 8.5l-1-2.5M13 8l1-2.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
-function lg(k,n=1){S.wlog=S.wlog||{};const d=dkey();const o=S.wlog[d]=S.wlog[d]||{a:0,r:0,k:0};o[k]=(o[k]||0)+n;const ks=Object.keys(S.wlog).sort();while(ks.length>70)delete S.wlog[ks.shift()]}
-const lvlOf=w=>w.box>=5?'m':(w.reps||w.box>0)?'l':'n';
-const nextLbl=w=>{const nb=Math.min(5,w.box+1);return nb>=5?'Цээжилсэн ✓':BOX[nb]===1?'Маргааш':BOX[nb]+' өдрийн дараа'};
-function startSess(words,label){
- const L=words.filter(Boolean);if(!L.length){toast('Давтах үг алга');return}
- const order=[...L.filter(w=>(w.reps||0)>0).sort((a,b)=>(a.seen||0)-(b.seen||0)),...L.filter(w=>!(w.reps||0))];
- ui.sess={q:order.map(w=>w.id),i:0,good:0,hard:0,again:0,label,end:false,startN:order.length};ui.flip=false;ui.wt='today';
- if(cur()!=='words')go('words');else route();scrollTo({top:0});
- setTimeout(sessAuto,250);
-}
-function sessW(){const s=ui.sess;return s&&!s.end?find('words',s.q[s.i]):null}
-function sessAuto(){const w=sessW();if(w&&S.autoSay!==false&&(S.wDir!=='mw'||!(w.reps||0)))speak(w.w,w.l)}
-function grade(g){
- const s=ui.sess,w=sessW();if(!w)return;
- if(!(w.reps||0)){w.reps=1;w.seen=Date.now();s.q.push(w.id)}
- else{
-  if(g==='good'){w.box=Math.min(5,w.box+1);w.due=addDays(BOX[w.box]);s.good++;lg('k');if(w.box===5)toast('Цээжилсэн ✠ '+w.w)}
-  else if(g==='hard'){w.box=Math.max(1,w.box);w.due=addDays(1);s.hard++}
-  else{w.box=0;w.due=dkey();w.lapses=(w.lapses||0)+1;s.again++;if(s.q.slice(s.i+1).filter(x=>x===w.id).length<1)s.q.push(w.id)}
-  w.reps++;w.seen=Date.now();lg('r');
- }
- s.i++;if(s.i>=s.q.length)s.end=true;ui.flip=false;save();route();if(!s.end)setTimeout(sessAuto,120);
-}
-function fly(d){const c=$('.swipe');if(!c||flying)return;flying=true;c.dataset.dir=d>0?'r':'l';c.style.transition='transform .28s ease, opacity .28s';c.style.transform=`translateX(${d*Math.max(innerWidth,600)}px) rotate(${d*28}deg)`;c.style.opacity='0';setTimeout(()=>{flying=false;grade(d>0?'good':'again')},240)}
-function sessionHTML(){
- const s=ui.sess;
- if(s.end){const tot=s.good+s.hard+s.again,p=tot?Math.round(s.good/tot*100):0;const due=S.words.filter(isDue).length;
-  return `<div class="pn studs sess-end"><div class="lbl">${esc(s.label)} · дууслаа</div>
-   <div class="score">${s.startN}<span> үг</span></div>
-   <div class="trio"><div><b style="color:#4dff88">${s.good}</b><small>Мэдсэн</small></div><div><b style="color:#ffb02e">${s.hard}</b><small>Хэцүү</small></div><div><b style="color:var(--acc)">${s.again}</b><small>Мартсан</small></div></div>
-   <div style="font:italic 600 21px var(--serif);margin:12px 0">${p>=90?'Гайхалтай! Ой санамж чинь ган шиг ✠':p>=60?'Сайн байна. Маргааш дахиад уулзъя.':tot?'Мартсан үгс тань маргааш дахин ирнэ. Тэвчээртэй бай.':'Шинэ үгстэйгээ танилцлаа.'}</div>
-   <div class="row" style="justify-content:center;flex-wrap:wrap;gap:8px">${due?`<button class="btn red" data-a="sDue">Үлдсэн ${due} үгийг давтах</button>`:''}<button class="btn ${due?'':'red'}" data-a="wTab" data-id="test">✎ Тест авах</button><button class="btn" data-a="sQuit">Өдрийн самбар</button></div></div>`}
- const w=sessW();if(!w){s.i++;if(s.i>=s.q.length)s.end=true;return sessionHTML()}
- const isNew=!(w.reps||0),front=S.wDir==='mw',pct=s.i/s.q.length*100;
- const sp=`<button class="spk" data-a="say" data-id="${w.id}" title="Сонсох">${SPK}</button><button class="spk" data-a="saySlow" data-id="${w.id}" title="Удаан сонсох">${SLOW}</button>`;
- const info=`<div class="w">${esc(w.w)}</div>${w.r?`<div class="rd">${esc(w.r)}</div>`:''}<div class="mn">${esc(w.m||'—')}</div>${w.ex?`<div class="ex">${esc(w.ex)}</div>`:''}`;
- const card=isNew?`<div class="flash swipe intro-card"><div class="inner"><div class="face"><div class="nbadge">✦ Шинэ үг</div><div>${info}</div><div class="spks">${sp}</div><div class="hint">${LANGS[w.l]||''}${w.tag?' · #'+esc(w.tag):''}</div></div></div></div>`
-  :`<div class="flash swipe ${ui.flip?'flip':''}"><div class="inner">
-   <div class="face">${front?`<div class="mn" style="font-size:34px">${esc(w.m||'—')}</div>`:`<div><div class="w">${esc(w.w)}</div>${w.r&&ui.showR?`<div class="rd">${esc(w.r)}</div>`:''}</div>`}${front?'':`<div class="spks">${sp}</div>`}<div class="hint">${front?'Үгийг санаад, дарж шалга':'Утгыг санаад, дарж шалга'}</div></div>
-   <div class="face back"><div>${info}</div><div class="spks">${sp}</div><div class="hint">Шат: ${BOXN[Math.min(w.box,5)]}</div></div>
-  </div><div class="sw-l">Мартсан</div><div class="sw-r">Мэдсэн</div></div>`;
- const acts=isNew?`<button class="btn red big" data-a="sGrade" data-id="good">Ойлголоо, цээжилж эхэлье →</button>`
-  :!ui.flip?`<button class="btn red big" data-a="flip">Утгыг харах <small>Space</small></button>`
-  :`<div class="grades"><button class="g-again" data-a="sGrade" data-id="again"><b>Мартсан</b><small>Дахин гарна</small></button><button class="g-hard" data-a="sGrade" data-id="hard"><b>Хэцүү</b><small>Маргааш</small></button><button class="g-good" data-a="sGrade" data-id="good"><b>Мэдсэн</b><small>${nextLbl(w)}</small></button></div>`;
- return `<div class="sess">
-  <div class="sess-top"><button class="btn sm" data-a="sQuit">✕</button><div class="bar" style="flex:1"><i style="width:${pct}%"></i></div><span class="lbl">${s.i+1} / ${s.q.length}</span></div>
-  <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin:10px 0 12px"><span class="lbl" style="color:var(--acc)">${esc(s.label)}</span>
-   <span class="row" style="gap:6px"><span class="tag" style="color:#4dff88;border-color:#4dff8855">✓ ${s.good}</span><span class="tag hot">✕ ${s.again}</span>
-   <button class="chip" data-a="wDir">${front?'Утга → Үг':'Үг → Утга'} ⇄</button><button class="chip ${S.autoSay!==false?'on':''}" data-a="autoSay" title="Карт гарахад автоматаар дуудна">🔊 Авто</button>${front?'':`<button class="chip ${ui.showR?'on':''}" data-a="wRead">Дуудлага</button>`}</span></div>
-  <div class="stack">${card}</div>
-  <div class="sess-acts">${acts}</div>
-  <div class="lbl" style="text-align:center;margin-top:12px">${isNew?'Үг, утга, дуудлагатай нь танилц. Дараа нь шалгалтад орно.':'Баруун тийш шударвал мэдсэн · зүүн тийш шударвал мартсан'}</div>
- </div>`;
-}
-function todayHTML(){
- if(ui.sess)return sessionHTML();
- const T=dkey(),addedT=S.words.filter(w=>w.d===T).length,goal=+S.wordGoal||10,due=S.words.filter(isDue),dueNew=due.filter(w=>!(w.reps||0)).length;
- const lgT=(S.wlog||{})[T]||{a:0,r:0,k:0},testT=(S.tests||[]).filter(t=>t.d===T),lastT=testT[testT.length-1];
- const nN=S.words.filter(w=>lvlOf(w)==='n').length,nL=S.words.filter(w=>lvlOf(w)==='l').length,nM=S.words.filter(w=>lvlOf(w)==='m').length,tot=S.words.length||1;
- const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=dkey(d);return {k,wd:WDS[d.getDay()],o:(S.wlog||{})[k]||{a:0,r:0}}});
- const mx=Math.max(1,...days.map(x=>Math.max(x.o.r||0,x.o.a||0)));
- const hardW=S.words.filter(w=>(w.lapses||0)>=2&&!mastered(w)),tags=[...new Set(S.words.map(w=>w.tag).filter(Boolean))];
- const st=(n,done,title,desc,btn)=>`<div class="step ${done?'done':''}"><div class="sn">${done?'✓':n}</div><div class="sb"><b>${title}</b><small>${desc}</small></div>${btn}</div>`;
- return `<div class="steps3">
-  ${st(1,addedT>=goal,'Шинэ үг нэмэх',`Өнөөдөр ${addedT} / ${goal} үг`,`<div class="bar"><i style="width:${Math.min(100,addedT/goal*100)}%"></i></div><button class="btn ${addedT<goal?'red':''}" data-a="wTab" data-id="add">+ Үг нэмэх</button>`)}
-  ${st(2,!due.length&&S.words.length,'Давтах',due.length?`${due.length} үг хүлээж байна${dueNew?` · ${dueNew} нь шинэ`:''}`:S.words.length?`Өнөөдөр ${lgT.r||0} удаа давтлаа`:'Эхлээд үг нэмээрэй',`<div class="bar"><i style="width:${due.length?Math.min(100,(lgT.r||0)/((lgT.r||0)+due.length)*100):S.words.length?100:0}%"></i></div><button class="btn ${due.length&&addedT>=Math.min(goal,1)?'red':''}" data-a="sDue" ${due.length?'':'disabled'}>${due.length?'▶ Давталт эхлүүлэх':'Дууссан ✓'}</button>`)}
-  ${st(3,!!lastT,'Өөрийгөө шалгах',lastT?`Өнөөдрийн дүн: ${lastT.s} / ${lastT.n}`:'Цээжилсэн үгсээрээ богино тест',`<div class="bar"><i style="width:${lastT?lastT.s/lastT.n*100:0}%"></i></div><button class="btn" data-a="wTab" data-id="test">✎ Тест авах</button>`)}
- </div>
- <div class="grid g2" style="margin-top:14px">
-  <div class="pn"><h3><span class="g">◈</span>Цээжлэлтийн явц<span class="lbl r">${S.words.length} үг</span></h3>
-   <div class="mbar"><i class="n" style="width:${nN/tot*100}%"></i><i class="l" style="width:${nL/tot*100}%"></i><i class="m" style="width:${nM/tot*100}%"></i></div>
-   <div class="legend"><span><i class="n"></i>Шинэ <b>${nN}</b></span><span><i class="l"></i>Сурч буй <b>${nL}</b></span><span><i class="m"></i>Цээжилсэн <b>${nM}</b></span></div>
-   <div class="orn">✦</div>
-   <div class="lbl" style="margin-bottom:8px">Нэмэлт давтлага</div>
-   <div class="chips"><button class="chip" data-a="sToday" ${addedT?'':'disabled'}>Өнөөдрийн үгс · ${addedT}</button><button class="chip" data-a="sAll">Цээжлээгүй бүгд · ${nN+nL}</button><button class="chip" data-a="sHard" ${hardW.length?'':'disabled'}>Хүнд үгс · ${hardW.length}</button>${tags.length?`<select class="sel" data-ch="sTag" style="width:auto;padding:5px 8px;font:600 10px var(--mono)"><option value="">Сэдвээр…</option>${tags.map(t=>`<option>${esc(t)}</option>`).join('')}</select>`:''}</div>
-  </div>
-  <div class="pn"><h3><span class="g">▦</span>Сүүлийн 7 хоног<span class="lbl r">${wordStreak()} өдрийн цуваа 🔥</span></h3>
-   <div class="wk">${days.map(x=>`<div class="wkd ${x.k===T?'t':''}"><div class="wkb"><i class="r" style="height:${(x.o.r||0)/mx*100}%" title="${x.o.r||0} давталт"></i><i class="a" style="height:${(x.o.a||0)/mx*100}%" title="${x.o.a||0} шинэ үг"></i></div><small>${x.wd}</small></div>`).join('')}</div>
-   <div class="legend"><span><i class="l"></i>Давталт</span><span><i class="a"></i>Шинэ үг</span></div>
-  </div>
- </div>
- <details class="how"><summary>Энэ систем хэрхэн ажилладаг вэ?</summary>
-  <p><b>1. Нэмэх.</b> Өдөр бүр үгсээ бичих эсвэл зургаас скан хийж нэмнэ. Нэг өдрийн үгс нэг багц болно.</p>
-  <p><b>2. Давтах.</b> Шинэ үгтэй эхлээд танилцаж, дараа нь картаар шалгана. "Мэдсэн" гэвэл үг 1 → 2 → 4 → 7 → 15 хоногийн зайтай эргэн гарч, тав дахь шатандаа цээжилсэнд тооцогдоно. "Мартсан" гэвэл тэр өдрөө дахин гарч, эхний шатнаас эхэлнэ.</p>
-  <p><b>3. Шалгах.</b> Тестээр цээжилсэн үгсээ бататгаж, алдсан үгсээ давталтад буцаана.</p>
- </details>`;
-}
-function addHTML(){
- const tags=[...new Set(S.words.map(w=>w.tag).filter(Boolean))],addedT=S.words.filter(w=>w.d===dkey());
- const miss=S.words.filter(w=>!w.m||!w.r).length;
- const scanBox=!SMP||!IMG_LIM?(HOSTED?`<div class="empty">Зургаас скан хийх боломж энэ орчинд ачаалагдаагүй байна. Хуудсыг claude.ai дээр нээгээд дахин оролдоно уу.</div>`:`<div class="empty">Зургаас скан хийхийн тулд <button class="btn sm" data-go="system">Тохиргоо → Синк ба AI</button> хэсэгт Anthropic API түлхүүрээ оруулна уу.</div>`):`
-   <label class="drop" for="wImg"><input type="file" id="wImg" accept="image/*" multiple hidden>
-    <b>📷 Зураг сонгох</b><span>Номын хуудас, тэмдэглэл, дэлгэцийн зураг · нэг удаад ${IMG_LIM.maxCount} хүртэл</span></label>
-   ${ui.imgs.length?`<div class="thumbs">${ui.imgs.map((x,i)=>`<div class="th"><img src="${x.url}" alt=""><button data-a="imgDel" data-id="${i}">✕</button></div>`).join('')}</div>
-    <div class="row" style="margin-top:10px"><input class="in" id="sTag" list="wTags" placeholder="Сэдэв / хичээл (заавал биш)" value="${esc(ui.wTag||'')}">${ui.scanning?`<button class="btn" data-a="scanStop">Зогсоох</button>`:`<button class="btn red" data-a="wScan">✦ Скан хийх</button>`}</div>`:''}
-   ${ui.scanning?`<div class="scanning"><i></i>Зургийг уншиж, үгсийг ялгаж байна… Хагас минут орчим болно.</div>`:''}
-   ${ui.scanErr?`<div class="empty" style="margin-top:10px;color:var(--acc)">${esc(ui.scanErr)}</div>`:''}
-   ${ui.scan.length?`<div class="orn">✦</div><div class="row" style="justify-content:space-between;margin-bottom:10px;flex-wrap:wrap"><span class="lbl">Олдсон ${ui.scan.length} үг · илүүг нь ✕-ээр хас</span><button class="btn red" data-a="wScanAdd">${ui.scan.length} үгийг нэмэх</button></div>
-    <div class="sgrid">${ui.scan.map(w=>`<div class="sc"><button class="x" data-a="scanDel" data-id="${w.id}">✕</button><b class="cjk">${esc(w.w)}</b><small>${esc(w.r)}</small><span>${esc(w.m)}</span>${canSpeak()?`<button class="spk" data-a="sayT" data-t="${esc(w.w)}" data-l="${w.l}">${SPK}</button>`:''}</div>`).join('')}</div>`:''}`;
- return `<datalist id="wTags">${tags.map(t=>`<option value="${esc(t)}">`).join('')}</datalist><div class="grid g2">
-  <div class="pn studs"><h3><span class="g">✎</span>Бичиж нэмэх<span class="lbl r" style="color:var(--acc)">→ Өнөөдрийн багц #${bNo(dkey())}</span></h3>
-   <div class="row" style="margin-bottom:10px"><select class="sel" id="wLang" style="width:auto"><option value="auto">Хэлийг автоматаар</option>${Object.entries(LANGS).map(([k,v])=>`<option value="${k}" ${ui.wLang===k?'selected':''}>${v}</option>`).join('')}</select><input class="in" id="wTag" list="wTags" placeholder="Сэдэв / хичээл (заавал биш)" value="${esc(ui.wTag||'')}"></div>
-   <textarea class="ta" id="wBulk" style="min-height:215px;font-family:var(--body)" placeholder="Мөр бүрт нэг үг бичнэ:&#10;&#10;학교 = сургууль&#10;친구 | чингү | найз&#10;먹다 | могда | идэх | 밥을 먹어요&#10;&#10;үг | дуудлага | утга | жишээ өгүүлбэр"></textarea>
-   <div id="wPrev" class="wprev"></div><div class="row" style="margin-top:10px;justify-content:space-between;flex-wrap:wrap"><span class="lbl kbonly">Ctrl + Enter дарж нэмнэ</span><button class="btn red" data-a="wAdd" id="wAddBtn">Үгийн санд нэмэх</button></div>
-   ${SMP&&miss?`<div class="orn">✦</div><div class="row" style="justify-content:space-between;flex-wrap:wrap"><span class="muted" style="font-size:12.5px">Дуудлага эсвэл утга дутуу ${miss} үг байна.</span><button class="btn" data-a="wFill" ${ui.filling?'disabled':''}>${ui.filling?'Бөглөж байна…':'✦ AI-аар бөглөх'}</button></div>`:''}
-   ${addedT.length?`<div class="orn">✦</div><div class="lbl" style="margin-bottom:8px">Өнөөдөр нэмсэн ${addedT.length} үг</div><div class="chips">${addedT.map(w=>`<span class="wchip"><b class="cjk">${esc(w.w)}</b> ${esc(w.m)}<button data-a="wDel" data-id="${w.id}" title="Устгах">✕</button></span>`).join('')}</div>`:''}
-  </div>
-  <div class="pn studs"><h3><span class="g">◉</span>Зургаас скан хийх</h3>
-   <p class="muted" style="font-size:12.5px;margin-top:0">Зургаа оруулбал Claude доторх үгсийг уншиж, дуудлага, монгол утгатай нь карт болгон гаргана.</p>
-   ${scanBox}
-  </div></div>`;
-}
-const bDates=()=>[...new Set(S.words.map(w=>w.d))].sort();
-const bNo=d=>{const L=bDates();const i=L.indexOf(d);return i<0?L.length+1:i+1};
-const bName=d=>(S.bnames||{})[d]||'';
-const bTitle=d=>`Багц #${bNo(d)}${bName(d)?' · '+bName(d):''}`;
-function daysHTML(){
- const T=dkey();
- if(!ui.wday){
-  const ds=[...new Set([T,...bDates()])].sort().reverse();
-  return `<div class="row" style="justify-content:space-between;margin-bottom:12px;flex-wrap:wrap"><span class="lbl">Нийт ${bDates().length} багц · өдөр бүр оруулсан үгс тусдаа багц болно</span><label class="btn sm" style="position:relative">⌖ Өөр өдрийн багц<input type="date" data-ch="wDayPick" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label></div>
-  <div class="bgrid">${ds.map(d=>{const L=S.words.filter(w=>w.d===d),m=L.filter(mastered).length,du=L.filter(isDue).length;const [y,mo,dd]=d.split('-');
-   return `<div class="bk tilt ${d===T?'today':''}">
-    <div class="bk-h" data-a="wDay" data-id="${d}"><div class="bk-d"><b>${+dd}</b><small>${+mo}-р сар</small></div><div style="flex:1;min-width:0"><div class="lbl" style="color:var(--acc)">${d===T?'Өнөөдөр · ':''}${L.length?'Багц #'+bNo(d):'Шинэ багц'}</div><b class="bk-t">${esc(bName(d)||WD[new Date(d+'T12:00').getDay()]+' гарагийн үгс')}</b></div><span class="bk-n">${L.length}<small>үг</small></span></div>
-    ${L.length?`<div class="bk-w">${L.slice(0,8).map(w=>`<span class="cjk">${esc(w.w)}</span>`).join('')}${L.length>8?`<span class="muted">+${L.length-8}</span>`:''}</div>
-    <div class="row" style="margin:10px 0 4px"><div class="bar" style="flex:1"><i style="width:${m/L.length*100}%"></i></div><span class="lbl">${m}/${L.length} цээжилсэн</span></div>
-    <div class="row" style="gap:6px;margin-top:10px"><button class="btn sm" style="flex:1" data-a="wDay" data-id="${d}">Нээх</button><button class="btn sm ${du?'red':''}" style="flex:1" data-a="wDayReview" data-id="${d}">Давтах${du?' · '+du:''}</button><button class="btn sm" style="flex:1" data-a="wDayTest" data-id="${d}">Тест</button></div>`
-    :`<div class="empty" style="padding:14px;margin-top:10px">Өнөөдрийн багц хоосон байна<br><br><button class="btn sm red" data-a="wTab" data-id="add">+ Үг нэмэх</button></div>`}
-   </div>`}).join('')}</div>`;
- }
- const d=ui.wday,L=S.words.filter(w=>w.d===d),m=L.filter(mastered).length;
- return `<div class="pn studs"><h3><button class="btn sm" data-a="wDay" data-id="">← Бүх багц</button><span class="lbl r" id="carN"></span></h3>
-  <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:4px"><div><div class="lbl" style="color:var(--acc)">${L.length?bTitle(d):'Шинэ багц'}</div><div style="font:700 24px var(--serif)">${mnDate(new Date(d+'T12:00'))}</div></div>
-   <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-a="bRename">✎ Нэр өгөх</button>${L.length?`<button class="btn sm red" data-a="wDayReview" data-id="${d}">Давтах ↻</button><button class="btn sm" data-a="wDayTest" data-id="${d}">Тест ✎</button>`:''}</div></div>
-  ${L.length?`<div class="row" style="margin:10px 0 14px"><div class="bar" style="flex:1"><i style="width:${m/L.length*100}%"></i></div><span class="lbl">${L.length} үг · ${m} цээжилсэн</span></div>
-  <div class="car">${L.map(w=>`<div class="cc"><div class="cc-in">
-    <div class="cc-top"><span class="tag">${LANGS[w.l]||''}</span>${w.tag?`<span class="tag">#${esc(w.tag)}</span>`:''}<span style="flex:1"></span><button class="ib" data-a="editWord" data-id="${w.id}">✎</button><button class="ib" data-a="wDel" data-id="${w.id}">✕</button></div>
-    <div class="cc-w cjk">${esc(w.w)}</div>${w.r?`<div class="rd">${esc(w.r)}</div>`:''}<div class="cc-m">${esc(w.m||'—')}</div>${w.ex?`<div class="ex">${esc(w.ex)}</div>`:''}
-    <div class="cc-bot">${canSpeak()?`<button class="spk" data-a="say" data-id="${w.id}">${SPK}</button>`:'<span></span>'}<span class="lvl">${[1,2,3,4,5].map(i=>`<i class="${w.box>=i?'on':''}"></i>`).join('')}</span></div>
-   </div></div>`).join('')}</div><div class="lbl" style="text-align:center;margin-top:8px">← Хажуу тийш шударч үзнэ →</div>
-  <div class="orn">▤</div><div class="lbl" style="margin-bottom:6px">Багцын бүх үг</div>
-  <div class="tlist">${L.map((w,i)=>`<div class="rl"><span class="n">${i+1}</span><b class="cjk">${esc(w.w)}</b><small>${esc(w.r)}</small><span class="m">${esc(w.m)}</span>${canSpeak()?`<button class="spk sm" data-a="say" data-id="${w.id}">${SPK}</button>`:''}<button class="ib" data-a="wDel" data-id="${w.id}" style="width:24px;height:24px">✕</button></div>`).join('')}</div>`
-  :`<div class="empty" style="margin-top:12px">Энэ багцад үг алга.</div>`}
-  <div class="orn">+</div>
-  <div class="row"><input class="in" id="dayAdd" placeholder="Энэ багцад үг нэмэх: 학교 = сургууль (Enter)"><button class="btn red" data-a="dayAdd">Нэмэх</button></div>
- </div>`;
-}
-function listHTML(){
- const tags=[...new Set(S.words.map(w=>w.tag).filter(Boolean))];
- const q=(ui.wq||'').toLowerCase();
- const list=S.words.filter(w=>(!ui.wlv||lvlOf(w)===ui.wlv)&&(!ui.wl||w.l===ui.wl)&&(!ui.wlt||w.tag===ui.wlt)&&(!q||(w.w+' '+w.r+' '+w.m+' '+w.ex).toLowerCase().includes(q)));
- const byDay={};list.forEach(w=>(byDay[w.d]=byDay[w.d]||[]).push(w));
- const days=Object.keys(byDay).sort().reverse();
- const lvl=w=>`<span class="lvl" title="${BOXN[Math.min(w.box,5)]}">${[1,2,3,4,5].map(i=>`<i class="${w.box>=i?'on':''}"></i>`).join('')}</span>`;
- return `<div class="pn"><h3><span class="g">▤</span>Миний үгийн сан<button class="btn sm ghost r" data-a="wCopy">Жагсаалт хуулах</button></h3>
-   <div class="row" style="flex-wrap:wrap;margin-bottom:12px"><input class="in" id="wq" placeholder="Үг, утга, дуудлагаар хайх…" value="${esc(ui.wq||'')}" style="min-width:200px">
-   <div class="chips">${[['','Бүх хэл'],...Object.entries(LANGS)].map(([k,l])=>`<button class="chip ${ui.wl===k?'on':''}" data-a="wlF" data-id="${k}">${l}</button>`).join('')}</div></div>
-   <div class="chips" style="margin-bottom:12px">${[['','Бүх шат'],['n','Шинэ'],['l','Сурч буй'],['m','Цээжилсэн']].map(([k,l])=>`<button class="chip ${(ui.wlv||'')===k?'on':''}" data-a="wlvF" data-id="${k}">${l}</button>`).join('')}</div>
-   ${tags.length?`<div class="chips" style="margin-bottom:12px"><button class="chip ${!ui.wlt?'on':''}" data-a="wltF" data-id="">Бүх сэдэв</button>${tags.map(t=>`<button class="chip ${ui.wlt===t?'on':''}" data-a="wltF" data-id="${esc(t)}">#${esc(t)}</button>`).join('')}</div>`:''}
-   ${days.map(d=>{const [y,m,dd]=d.split('-');return `<div class="wday"><span>${+m}-р сарын ${+dd}${d===dkey()?' · Өнөөдөр':''}</span><span>${byDay[d].length} үг · ${byDay[d].filter(mastered).length} цээжилсэн</span></div>
-    <table class="wl">${byDay[d].map(w=>`<tr><td class="k">${esc(w.w)}</td><td>${canSpeak()?`<button class="spk sm" data-a="say" data-id="${w.id}">${SPK}</button>`:''}</td><td class="muted" style="font:12px var(--mono)">${esc(w.r)}</td><td><b>${esc(w.m)}</b>${w.ex?`<div class="muted" style="font-size:11.5px">${esc(w.ex)}</div>`:''}</td><td class="hide-m">${w.tag?`<span class="tag">#${esc(w.tag)}</span>`:''}<span class="tag">${LANGS[w.l]||''}</span></td><td class="hide-m">${lvl(w)}</td><td style="white-space:nowrap;text-align:right"><button class="ib" data-a="editWord" data-id="${w.id}" title="Засах">✎</button> <button class="ib" data-a="wDel" data-id="${w.id}" title="Устгах">✕</button></td></tr>`).join('')}</table>`}).join('')||'<div class="empty">Одоогоор үг алга. Өнөөдрийн анхны үгээ нэмээрэй.</div>'}
-  </div>`;
-}
 
 V.journal=()=>{
  const q=(ui.jq||'').toLowerCase();
@@ -1616,27 +1301,16 @@ V.system=()=>head('system','Өөрийнхөөрөө тохируул','Тохи
   <div class="sw"><div>Интерактив эффект<small>Хулганы гэрэл, картын хазайлт, цусны цацрал</small></div><input type="checkbox" class="tog" data-ch="fxT" ${S.fx!==false?'checked':''}></div>
   <div class="sw"><div>Нээлтийн дэлгэц<small>Хуудас нээхэд AZATH0TH лого гарна</small></div><input type="checkbox" class="tog" data-ch="introT" ${S.intro!==false?'checked':''}></div>
   <div class="sw"><div>Хуучин дэлгэцийн зураас<small>CRT дэлгэц шиг хэвтээ шугам</small></div><input type="checkbox" class="tog" data-ch="scan" ${S.scan?'checked':''}></div>
-  <div class="sw"><div>Өдөрт нэмэх үгийн зорилт<small>Үгийн сангийн өдрийн зорилт</small></div><input class="in" type="number" min="1" max="200" data-ch="wGoal" value="${+S.wordGoal||10}" style="width:80px"></div>
  </div>
  <div class="pn studs"><h3><span class="g">“</span>Миний ишлэлүүд</h3>
   <p class="muted" style="font-size:12.5px;margin-top:0">Өөрт урам өгдөг үгсээ нэм. Нүүр хуудсанд бусад ишлэлтэй ээлжилж гарна.</p>
   <div class="row" style="margin-bottom:10px"><input class="in" id="myQ" placeholder="Өөрийн ишлэлээ бич (Enter)"></div>
   <div class="qlist">${S.myQuotes.map(q=>`<div class="li"><div class="t">${esc(q.t)}</div><button class="ib" data-a="delQ" data-id="${q.id}">✕</button></div>`).join('')||'<div class="empty" style="padding:14px">Одоогоор хоосон байна</div>'}</div>
  </div>
- <div class="pn studs"><h3><span class="g">🔊</span>Дуудлага</h3>
-  <p class="muted" style="font-size:12.5px;margin-top:0">Дуудлагыг төхөөрөмжийн өөрийн хамгийн чанартай дуу хоолойгоор гаргана. Доороос сонгоод туршиж сонсоорой.</p>
-  ${['ko','ja','en'].map(l=>{const vs=langVoices(l);const b=bestVoice(l);return `<div class="sw"><div>${LANGS[l]}<small>${vs.length?vs.length+' дуу хоолой олдлоо':'Энэ төхөөрөмжид олдсонгүй'}</small></div><div class="row" style="gap:6px">${vs.length?`<select class="sel" data-ch="vSel" data-l="${l}" style="width:auto;max-width:190px;padding:6px 8px;font-size:12px">${[...vs].sort((a,c)=>vRank(c)-vRank(a)).map(v=>`<option value="${esc(v.voiceURI)}" ${b&&b.voiceURI===v.voiceURI?'selected':''}>${esc(v.name)}${vRank(v)>=5?' ★':''}</option>`).join('')}</select>`:''}<button class="spk sm" data-a="vTest" data-id="${l}">${SPK}</button></div></div>`}).join('')}
-  <div class="sw"><div>Хурд<small>Анхдагч 0.9 · бага тоо удаан</small></div><input type="range" min="0.5" max="1.2" step="0.05" value="${+S.vrate||.9}" data-ch="vRate" style="accent-color:var(--acc);width:140px"></div>
-  <div class="sw"><div>Карт гарахад автоматаар дуудах</div><input type="checkbox" class="tog" data-ch="autoSayT" ${S.autoSay!==false?'checked':''}></div>
-  <details class="how" style="margin-top:12px"><summary>Илүү байгалийн дуудлага авах</summary>
-   <p><b>iPhone:</b> Settings → Accessibility → Spoken Content → Voices → Korean → <b>Yuna (Enhanced)</b> эсвэл <b>Yuna (Premium)</b>-ийг татаж суулга. Дараа нь энд ★ тэмдэгтэйг сонго.</p>
-   <p><b>Android:</b> Settings → Google Text-to-speech → Install voice data → 한국어 (Korean)-ыг татаж суулга.</p>
-   <p><b>Компьютер:</b> Chrome хөтөч дээр “Google 한국의” дуу хоолой хамгийн цэвэр гардаг.</p></details>
- </div>
  <div class="pn studs"><h3><span class="g">⛁</span>Өгөгдөл</h3>
   <p class="muted" style="font-size:12.5px;margin-top:0">${ref?'Бүх мэдээлэл таны claude.ai бүртгэлд хувийн байдлаар хадгалагдаж, төхөөрөмж хооронд автоматаар синк хийгдэнэ. Өөр хэн ч харах боломжгүй.':gistOn()?'Мэдээлэл энэ хөтөчид болон таны GitHub-ийн хувийн Gist-д хадгалагдаж, төхөөрөмж хооронд синк хийгдэнэ.':'Одоогоор зөвхөн энэ хөтөч дээр хадгалагдаж байна. Төхөөрөмж хооронд синк хийхийг хүсвэл доорх «Синк ба AI» хэсгийг тохируулаарай.'}</p>
   <div class="sw"><div>Хадгалсан хэмжээ<small>Үгс өдрөөр, тэмдэглэл сараар тусдаа хадгалагддаг тул хязгаар бараг байхгүй</small></div><span class="tag hot">${Math.max(1,Math.round((cloudBytes||JSON.stringify(S).length)/1024))} KB</span></div>
-  <div class="sw"><div>Үг · Тэмдэглэл · Мэдлэг · Зохиол</div><span class="tag">${S.words.length} · ${S.journal.length} · ${S.notes.length} · ${S.docs.length}</span></div>
+  <div class="sw"><div>Тэмдэглэл · Мэдлэг · Зохиол</div><span class="tag">${S.journal.length} · ${S.notes.length} · ${S.docs.length}</span></div>
   <div class="sw"><div>Өдөрт бичих үгийн зорилт<small>Зохиолын хэсгийн өдрийн зорилт</small></div><input class="in" type="number" min="50" max="20000" step="50" data-ch="wGoalW" value="${+S.wGoalW||500}" style="width:90px"></div>
   <div class="row" style="flex-wrap:wrap;margin:12px 0"><button class="btn" data-a="exp">Нөөц хуулах</button><button class="btn" data-a="impShow">Нөөцөөс сэргээх</button></div>
   <div id="imp" style="display:none"><textarea class="ta" id="impT" placeholder="Хуулж авсан нөөцөө (JSON) энд буулгана уу"></textarea><button class="btn red" data-a="imp" style="margin-top:8px">Сэргээх</button></div>
@@ -1646,7 +1320,7 @@ V.system=()=>head('system','Өөрийнхөөрөө тохируул','Тохи
  </div>
  ${syncPanel()}
  <div class="pn studs"><h3><span class="g">⌘</span>Товчлол</h3>
-  ${[['Ctrl / ⌘ + K','Командын цонх'],['1 – 9, 0','Хэсэг солих'],['N','Шинэ даалгавар'],['J','Шинэ тэмдэглэл'],['Esc','Цонх хаах']].map(([k,v])=>`<div class="sw"><span>${v}</span><span class="tag hot">${k}</span></div>`).join('')}
+  ${[['Ctrl / ⌘ + K','Командын цонх'],['1 – 9','Хэсэг солих'],['N','Шинэ даалгавар'],['J','Шинэ тэмдэглэл'],['Esc','Цонх хаах']].map(([k,v])=>`<div class="sw"><span>${v}</span><span class="tag hot">${k}</span></div>`).join('')}
   <p class="muted" style="font-size:11.5px">Товчлол зөвхөн компьютер дээр ажиллана.</p>
  </div></div>`;
 
@@ -1709,85 +1383,7 @@ const A={
  newProj:()=>openForm('Шинэ төсөл',pF,{status:'idea',p:0},o=>S.projects.push({id:uid(),...o,p:+o.p})),
  editProj:id=>{const p=find('projects',id);openForm('Төсөл засах',pF,p,o=>Object.assign(p,o,{p:+o.p}))},
  delProj:(id,b)=>confirmDel(b,()=>del('projects',id)),
- newWord:()=>{ui.wt='add';go('words');setTimeout(()=>{const t=$('#wBulk');t&&t.focus()},80)},
- editWord:id=>{const w=find('words',id);openForm('Үг засах',[...wF,{k:'box',label:'Цээжлэлтийн шат',type:'select',opts:BOXN.map((n,i)=>[String(i),n])}],{...w,box:String(w.box)},o=>{const nb=+o.box;if(nb!==w.box){w.box=nb;w.due=addDays(BOX[Math.min(nb,5)])}delete o.box;Object.assign(w,o)},()=>{S.words=S.words.filter(x=>x.id!==id)})},
- wAdd:()=>{const t=$('#wBulk');if(!t||!t.value.trim()){toast('Эхлээд үгсээ бичнэ үү');return}
-  ui.wLang=$('#wLang').value;ui.wTag=$('#wTag').value.trim();
-  const have=new Set(S.words.map(w=>w.w));let dup=0;
-  const N=t.value.split('\n').map(l=>parseLine(l,ui.wLang,ui.wTag)).filter(Boolean).filter(w=>{if(have.has(w.w)){dup++;return false}have.add(w.w);return true});
-  S.words.push(...N);lg('a',N.length);save();route();toast(N.length+' үг нэмэгдлээ'+(dup?` · ${dup} давхардсаныг алгаслаа`:''));
-  const g=+S.wordGoal||10,n=S.words.filter(w=>w.d===dkey()).length;if(N.length&&n>=g&&n-N.length<g)setTimeout(()=>toast('Өдрийн зорилтоо биелүүллээ ✠'),2100)},
- goReview:()=>{if(S.words.some(isDue))startSess(S.words.filter(isDue),'Өнөөдрийн давталт');else{ui.wt=S.words.length?'today':'add';go('words')}},
- wTab:id=>{ui.wt=id;ui.flip=false;if(id!=='test'&&ui.test&&ui.test.i>=ui.test.qs.length)ui.test=null;route()},
- wFly:id=>fly(+id),
- say:(id,b)=>{const w=find('words',id);if(w)speak(w.w,w.l,b)},
- sayT:(_,b)=>speak(b.dataset.t,b.dataset.l,b),
- wDay:id=>{ui.wday=id;route();scrollTo({top:0})},
- wDayPick:(_,el)=>{if(el.value){ui.wday=el.value;route()}},
- wDayReview:id=>{const d=id||ui.wday;startSess(S.words.filter(w=>w.d===d),bTitle(d)+'-ийн давталт')},
- wDayTest:id=>{ui.tDay=id||ui.wday;ui.tScope='day';ui.test=null;ui.wt='test';route();scrollTo({top:0})},
- bRename:()=>{const d=ui.wday;openForm('Багцад нэр өгөх',[{k:'n',opt:1,label:'Багцын нэр (хоосон үлдээвэл нэргүй)',ph:'Жишээ нь: 3-р хичээл · Хоол хүнс'}],{n:bName(d)},o=>{S.bnames=S.bnames||{};if(o.n)S.bnames[d]=o.n;else delete S.bnames[d]})},
- rShowM:()=>{ui.rM=!ui.rM;route()},
- reveal:(_,el)=>el.classList.toggle('hid'),
- dayAdd:()=>{const el=$('#dayAdd');if(!el||!el.value.trim())return;const w=parseLine(el.value,'auto','');if(!w)return;if(S.words.some(x=>x.w===w.w)){toast('Энэ үг аль хэдийн байна');return}w.d=ui.wday;S.words.push(w);if(w.d===dkey())lg('a');save();route();toast('Нэмэгдлээ');setTimeout(()=>{const n=$('#dayAdd');n&&n.focus();const c=$('.car');c&&(c.scrollLeft=c.scrollWidth)},40)},
- imgDel:i=>{const x=ui.imgs.splice(+i,1)[0];if(x)URL.revokeObjectURL(x.url);route()},
- scanDel:id=>{ui.scan=ui.scan.filter(x=>x.id!==id);route()},
- scanStop:()=>{ui.scanCtl&&ui.scanCtl.abort()},
- wScan:async()=>{if(!SMP||!ui.imgs.length||ui.scanning)return;const t=$('#sTag');ui.wTag=t?t.value.trim():ui.wTag;
-  ui.scanning=true;ui.scanErr='';ui.scanCtl=new AbortController();route();
-  try{const imgs=await Promise.all(ui.imgs.map(x=>prepImg(x.f)));const res=await SMP.json(SCAN_PROMPT,{images:imgs,signal:ui.scanCtl.signal});
-   const arr=Array.isArray(res)?res:res&&typeof res==='object'?(Object.values(res).find(Array.isArray)||[]):[];
-   if(!arr.length)throw {code:'empty_completion'};
-   ui.scan=arr.filter(x=>x&&x.w).slice(0,80).map(x=>({id:uid(),w:String(x.w).trim(),r:String(x.r||'').trim(),m:String(x.m||'').trim(),ex:String(x.ex||'').trim(),l:['ko','ja','en'].includes(x.l)?x.l:detectL(String(x.w))}));
-   toast(ui.scan.length+' үг олдлоо');
-  }catch(e){ui.scanErr=aiErr(e&&e.code)}
-  ui.scanning=false;ui.scanCtl=null;route()},
- wScanAdd:()=>{const have=new Set(S.words.map(w=>w.w));let n=0,dup=0;const t=$('#sTag'),tag=t?t.value.trim():'';
-  ui.scan.forEach(x=>{if(have.has(x.w)){dup++;return}have.add(x.w);S.words.push(normW({...x,id:uid(),tag,d:dkey(),due:dkey(),box:0,seen:0}));n++});
-  lg('a',n);ui.scan=[];ui.imgs.forEach(x=>URL.revokeObjectURL(x.url));ui.imgs=[];save();route();toast(n+' үг нэмэгдлээ'+(dup?` · ${dup} давхардсаныг алгаслаа`:''))},
- wFill:async()=>{if(!SMP||ui.filling)return;const M=S.words.filter(w=>!w.m||!w.r).slice(0,60);if(!M.length)return;ui.filling=true;route();
-  try{const res=await SMP.json(`For a Mongolian learner, fill in each vocabulary item. For every item return "i" (same index), "r" = pronunciation transcribed in Mongolian Cyrillic letters following real spoken pronunciation (e.g. 학교 → хаггё, 먹어요 → могоё), "m" = a short natural Mongolian meaning in Cyrillic. Keep an existing value if it is already given and correct.
-Items: ${JSON.stringify(M.map((w,i)=>({i,w:w.w,lang:w.l,r:w.r||'',m:w.m||''})))}
-Reply with only a JSON array like [{"i":0,"r":"хаггё","m":"сургууль"}].`,{modelTier:'quick'});
-   let n=0;(Array.isArray(res)?res:[]).forEach(x=>{const w=M[+x.i];if(!w)return;if(!w.r&&x.r){w.r=String(x.r).trim();n++}if(!w.m&&x.m){w.m=String(x.m).trim();n++}});save();toast(n?'Дутуу мэдээллийг бөглөлөө':'Өөрчлөх зүйл олдсонгүй')}
-  catch(e){toast(aiErr(e&&e.code)||'Болсонгүй')}
-  ui.filling=false;route()},
- tScope:id=>{ui.tScope=id;route()},
- tN:id=>{ui.tN=+id;route()},
- tStart:()=>{const qs=buildTest(ui.tScope,ui.tN);if(!qs){toast('Тест хийх үг хүрэлцэхгүй байна');return}ui.test={qs,i:0};route();const q=qs[0];if(q.type==='ls'){const w=find('words',q.id);speak(w.w,w.l)}},
- tPick:id=>{const q=ui.test.qs[ui.test.i];if(q.pick!=null)return;q.pick=id;route()},
- tNext:()=>{const T=ui.test;T.i++;if(T.i>=T.qs.length){const s=T.qs.filter(q=>q.pick===q.id).length;S.tests=(S.tests||[]).concat([{d:dkey(),s,n:T.qs.length}]).slice(-30);save()}route();const q=T.qs[T.i];if(q&&q.type==='ls'){const w=find('words',q.id);w&&speak(w.w,w.l)}},
- tRelearn:()=>{const T=ui.test;let n=0;T.qs.filter(q=>q.pick!==q.id).forEach(q=>{const w=find('words',q.id);if(w){w.box=Math.min(w.box,1);w.due=dkey();n++}});save();toast(n+' үг давталтад буцлаа')},
- tExit:()=>{ui.test=null;route()},
- sDue:()=>startSess(S.words.filter(isDue),'Өнөөдрийн давталт'),
- sToday:()=>startSess(S.words.filter(w=>w.d===dkey()),'Өнөөдрийн үгс'),
- sAll:()=>startSess(S.words.filter(w=>!mastered(w)),'Цээжлээгүй бүх үг'),
- sHard:()=>startSess(S.words.filter(w=>(w.lapses||0)>=2&&!mastered(w)),'Хүнд үгс'),
- sTag:(_,el)=>{if(el.value)startSess(S.words.filter(w=>w.tag===el.value&&!mastered(w)),'#'+el.value)},
- sGrade:id=>grade(id),
- sQuit:()=>{ui.sess=null;ui.flip=false;route()},
- saySlow:(id,b)=>{const w=find('words',id);if(w)speak(w.w,w.l,b,true)},
- autoSay:()=>{S.autoSay=S.autoSay===false;save();route()},
- autoSayT:(_,el)=>{S.autoSay=el.checked;save()},
- vSel:(_,el)=>{S.voice=S.voice||{};S.voice[el.dataset.l]=el.value;save();speak(el.dataset.l==='ja'?'こんにちは、はじめまして':el.dataset.l==='en'?'Nice to meet you':'안녕하세요, 만나서 반가워요',el.dataset.l)},
- vRate:(_,el)=>{S.vrate=+el.value;save()},
- vTest:id=>speak(id==='ja'?'こんにちは、はじめまして':id==='en'?'Nice to meet you':'안녕하세요, 만나서 반가워요',id),
- wDel:(id,b)=>confirmDel(b,()=>del('words',id)),
- wlF:id=>{ui.wl=id;ui.flip=false;route()},
- wltF:id=>{ui.wlt=id;route()},
- wlvF:id=>{ui.wlv=id;route()},
- wMode:id=>{ui.wm=id;ui.flip=false;route()},
- wTagMode:(_,el)=>{if(el.value){ui.wm='tag';ui.wtag=el.value}else ui.wm='due';ui.flip=false;route()},
- wDir:()=>{S.wDir=S.wDir==='mw'?'wm':'mw';ui.flip=false;save();route()},
- flip:()=>{const w=sessW();if(!w||!(w.reps||0))return;ui.flip=!ui.flip;route();if(ui.flip&&S.wDir==='mw'&&S.autoSay!==false)speak(w.w,w.l)},
- wRead:()=>{ui.showR=!ui.showR;route()},
- wRate:id=>{const c=wDeck()[0];if(!c)return;
-  if(id==='1'){c.box=Math.min(5,c.box+1);c.due=addDays(BOX[c.box]);if(c.box===5)toast('Цээжилсэн ✠ '+c.w)}
-  else{c.box=0;c.due=dkey()}
-  c.seen=Date.now();c.reps=(c.reps||0)+1;ui.flip=false;save();route()},
- wCopy:async()=>{const txt=S.words.map(w=>[w.w,w.r,w.m,w.ex].filter((x,i)=>x||i===2).join(' | ')).join('\n');try{await navigator.clipboard.writeText(txt);toast(S.words.length+' үг хуулагдлаа')}catch(e){toast('Хуулж чадсангүй')}},
  wGoalW:(_,el)=>{S.wGoalW=Math.max(50,+el.value||500);save()},
- wGoal:(_,el)=>{S.wordGoal=Math.max(1,+el.value||10);save()},
  newHabit:()=>openForm('Шинэ хэвшил',[{k:'t',label:'Хэвшил',ph:'Жишээ нь: 20 минут ном унших'}],{},o=>S.habits.push({id:uid(),t:o.t,days:{}})),
  hab:id=>{const [h,k]=id.split('|');const H=find('habits',h);if(H.days[k])delete H.days[k];else H.days[k]=1;save();route()},
  delHabit:(id,b)=>confirmDel(b,()=>del('habits',id)),
@@ -1815,31 +1411,22 @@ document.addEventListener('keydown',e=>{
   const v=el.value.trim(),ty=$('#qcT').value;
   if(ty==='task'){S.tasks.unshift({id:uid(),t:v,col:'todo',tag:'',due:''});toast('Даалгавар нэмэгдлээ')}
   else if(ty==='note'){S.notes.unshift({id:uid(),t:v,body:'',tags:'санаа'});toast('Санаа хадгалагдлаа')}
-  else if(ty==='word'){const w=parseLine(v,'auto','');if(w){S.words.push(w);toast('Үг нэмэгдлээ')}}
   else{S.links.push({id:uid(),t:v.replace(/^https?:\/\//,'').split('/')[0],url:v,cat:'Шинэ'});toast('Холбоос нэмэгдлээ')}
   save();route();setTimeout(()=>{const q=$('#qc');if(q){q.focus();$('#qcT').value=ty}},20);return;
  }
- if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&el.id==='wBulk'){e.preventDefault();A.wAdd();setTimeout(()=>{const t=$('#wBulk');t&&t.focus()},30);return}
  if(e.key==='Enter'&&el.id==='dayAdd'){e.preventDefault();A.dayAdd();return}
  if(e.key==='Enter'&&el.id==='myQ'&&el.value.trim()){S.myQuotes.push({id:uid(),t:el.value.trim()});save();route();toast('Ишлэл нэмэгдлээ');setTimeout(()=>{const n=$('#myQ');n&&n.focus()},20);return}
  if(e.key==='Enter'&&el.dataset.step&&el.value.trim()){find('goals',el.dataset.step).steps.push({t:el.value.trim(),d:false});save();const id=el.dataset.step;route();const n=document.querySelector(`[data-step="${id}"]`);n&&n.focus();return}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPal();return}
  if(e.key==='Escape'){closeModal();closePal();return}
  if(!/INPUT|TEXTAREA|SELECT/.test(el.tagName)&&!modalOpen()&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
-  if(/^[0-9]$/.test(e.key))go(NAV[(+e.key+9)%10][0]);
+  if(/^[0-9]$/.test(e.key)){const n=NAV[(+e.key+9)%10];if(n)go(n[0])}
   else if(e.key==='n'||e.key==='N'){e.preventDefault();A.newTask()}
   else if(e.key==='j'||e.key==='J'){e.preventDefault();A.newJournal()}
-  else if(cur()==='words'&&ui.sess&&!ui.sess.end){const w=sessW();if(!w)return;const nw=!(w.reps||0);
-   if(e.key===' '||e.key==='Enter'){e.preventDefault();nw?grade('good'):ui.flip?grade('good'):A.flip()}
-   else if(e.key==='ArrowRight'){e.preventDefault();nw?grade('good'):fly(1)}else if(e.key==='ArrowLeft'&&!nw){e.preventDefault();fly(-1)}
-   else if(e.key==='ArrowDown'&&ui.flip){e.preventDefault();grade('hard')}else if(e.key==='s'||e.key==='S'){speak(w.w,w.l)}}
  }
 });
 document.addEventListener('input',e=>{
- if(e.target.id==='wBulk'){const L=e.target.value.split('\n').map(l=>parseLine(l,'auto','')).filter(Boolean),have=new Set(S.words.map(w=>w.w));const pv=$('#wPrev'),bt=$('#wAddBtn');
-  if(pv)pv.innerHTML=L.length?`<div class="lbl" style="margin:10px 0 6px">Урьдчилан харах · ${L.length} үг</div>`+L.slice(0,40).map(w=>`<span class="pv ${have.has(w.w)?'dup':''}"><b class="cjk">${esc(w.w)}</b>${w.r?`<small>${esc(w.r)}</small>`:''}<span>${esc(w.m||'утга алга')}</span>${have.has(w.w)?'<em>байгаа</em>':''}</span>`).join(''):'';
-  if(bt)bt.textContent=L.length?`${L.length} үгийг нэмэх`:'Үгийн санд нэмэх';return}
- if(e.target.id==='jq'||e.target.id==='nq'||e.target.id==='wq'){const id=e.target.id,pos=e.target.selectionStart;ui[id]=e.target.value;route();const n=$('#'+id);n.focus();n.setSelectionRange(pos,pos)}
+ if(e.target.id==='jq'||e.target.id==='nq'){const id=e.target.id,pos=e.target.selectionStart;ui[id]=e.target.value;route();const n=$('#'+id);n.focus();n.setSelectionRange(pos,pos)}
 });
 
 /* чирж зөөх */
@@ -1866,14 +1453,13 @@ function pomoToggle(){
 let palIx=0,palItems=[];
 const CMDS=()=>[
  ...NAV.map(([k,g,l])=>({g,l:l+' хэсэг рүү очих',f:()=>go(k)})),
- {g:'+',l:'Шинэ даалгавар',f:A.newTask},{g:'☾',l:'Шинэ тэмдэглэл',f:()=>A.newJournal()},{g:'가',l:'Өнөөдрийн үгс оруулах',f:A.newWord},{g:'↻',l:'Үг давтах',f:A.goReview},{g:'✎',l:'Үгийн тест авах',f:()=>{ui.wt='test';go('words')}},{g:'◉',l:'Зургаас үг скан хийх',f:()=>{ui.wt='add';go('words')}},{g:'❖',l:'Шинэ мэдлэг',f:A.newNote},
+ {g:'+',l:'Шинэ даалгавар',f:A.newTask},{g:'☾',l:'Шинэ тэмдэглэл',f:()=>A.newJournal()},{g:'❖',l:'Шинэ мэдлэг',f:A.newNote},
  {g:'☩',l:'Шинэ зорилго',f:A.newGoal},{g:'◈',l:'Шинэ төсөл',f:A.newProj},{g:'↗',l:'Шинэ холбоос',f:A.newLink},
  {g:'⏱',l:'Төвлөрлийн таймер эхлүүлэх',f:()=>{go('home');setTimeout(()=>{if(!pomo.run)pomoToggle()},60)}},
  ...[['blood','Цусан улаан'],['bruise','Нил ягаан'],['venom','Хорт ногоон'],['chrome','Мөнгөлөг']].map(([k,l])=>({g:'◐',l:'Өнгө: '+l,f:()=>A.theme(k)})),
  ...S.tasks.filter(t=>t.col!=='done').map(t=>({g:'✠',l:t.t,f:()=>A.editTask(t.id)})),
  ...S.journal.map(j=>({g:'☾',l:j.t,f:()=>A.editJournal(j.id)})),
  ...S.notes.map(n=>({g:'❖',l:n.t,f:()=>A.editNote(n.id)})),
- ...S.words.map(w=>({g:'가',l:w.w+' — '+(w.m||''),f:()=>A.editWord(w.id)}))
 ];
 function openPal(){$('#palOv').classList.add('show');$('#palIn').value='';palIx=0;drawPal();setTimeout(()=>$('#palIn').focus(),30)}
 function closePal(){$('#palOv').classList.remove('show')}
@@ -2742,172 +2328,6 @@ Object.assign(A,{
 document.addEventListener('keydown',e=>{if(e.target.id==='tAddRow'&&e.key==='Enter'&&e.target.value.trim()){S.tasks.unshift({id:uid(),t:e.target.value.trim(),col:'todo',tag:ui.tag||'',due:''});save();route();setTimeout(()=>{const n=$('#tAddRow');n&&n.focus()},30)}},true);
 document.addEventListener('input',e=>{if(e.target.id==='tq'){ui.tq=e.target.value;const pos=e.target.selectionStart;route();const n=$('#tq');if(n){n.focus();n.setSelectionRange(pos,pos)}}},true);
 
-/* ================= ҮГИЙН САН: Duolingo маягийн хичээл ================= */
-Object.assign(ui,{les:null,pSel:''});
-const PRAISE=['Гайхалтай!','Яг зөв!','Мундаг!','Сайн байна!','Төгс!','Ингээд л!','Гоё байна!'];
-const ACH=[
- ['w1','🌱','Анхны үг','1 үг нэмэх',s=>S.words.length>=1],['w50','📗','Үгийн сан','50 үг нэмэх',s=>S.words.length>=50],['w200','📚','Номын сан','200 үг нэмэх',s=>S.words.length>=200],
- ['l1','⚡','Анхны хичээл','1 хичээл дуусгах',s=>(S.lessons||0)>=1],['l25','🗡','Дайчин','25 хичээл дуусгах',s=>(S.lessons||0)>=25],['perf','💎','Төгс хичээл','Алдаагүй хичээл',s=>(S.perfect||0)>=1],
- ['s3','🔥','3 өдрийн гал','3 өдөр дараалан',s=>xpStreak()>=3],['s7','🌙','Долоо хоног','7 өдөр дараалан',s=>xpStreak()>=7],['s30','🩸','Цуст сар','30 өдөр дараалан',s=>xpStreak()>=30],
- ['m10','✠','Анхны цээжлэлт','10 үг цээжлэх',s=>S.words.filter(mastered).length>=10],['m100','👑','Эзэн','100 үг цээжлэх',s=>S.words.filter(mastered).length>=100],['x1k','☄','Мянган XP','1000 XP цуглуулах',s=>(S.xp||0)>=1000]
-];
-function xpStreak(){const L=S.xplog||{};let n=0,d=new Date();if(!L[dkey(d)])d.setDate(d.getDate()-1);while(L[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
-const lvlInfo=()=>{const x=S.xp||0,l=Math.floor(x/200)+1;return {l,p:(x%200)/200*100,rem:200-x%200}};
-const sylls=w=>[...String(w).replace(/\s+/g,'')];
-function sfx(ok){if(S.sfx===false)return;try{const C=window._ac||(window._ac=new (window.AudioContext||window.webkitAudioContext)());const t=C.currentTime;(ok?[[660,0],[990,.09]]:[[196,0],[147,.13]]).forEach(([f,d])=>{const o=C.createOscillator(),g=C.createGain();o.type=ok?'triangle':'sawtooth';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(ok?.16:.05,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.24);o.connect(g).connect(C.destination);o.start(t+d);o.stop(t+d+.26)})}catch(e){}}
-function mkEx(type,w,all){const e={type,id:w.id,pick:null};
- if(type==='mc'||type==='listen'||type==='rev'){const ds=shuf(all.filter(x=>x.id!==w.id&&x.m!==w.m&&x.w!==w.w)).slice(0,3);e.opts=shuf([w,...ds]).map(x=>x.id)}
- if(type==='tiles'){const s=sylls(w.w);const extra=[...new Set(shuf(all.filter(x=>x.id!==w.id&&x.l===w.l).flatMap(x=>sylls(x.w))).filter(c=>!s.includes(c)))].slice(0,Math.max(2,Math.min(4,7-s.length)));e.bank=shuf([...s,...extra].map((c,k)=>({c,k})));e.ans=[]}
- if(type==='type')e.val='';
- return e}
-function pickType(w,isNew){const t=['mc'];if(!isNew){t.push('rev');if(canSpeak()&&w.l!=='en')t.push('listen');if(['ko','ja'].includes(w.l)&&sylls(w.w).length>=2&&sylls(w.w).length<=8)t.push('tiles','tiles');if(w.l==='en')t.push('type')}return t[Math.random()*t.length|0]}
-function buildLesson(words,label){
- const all=S.words.filter(w=>w.m);const focus=shuf(words.filter(w=>w.m)).sort((a,b)=>(a.reps||0)-(b.reps||0)).slice(0,8);if(!focus.length)return null;
- const newW=focus.filter(w=>!(w.reps||0)).slice(0,4),intro=newW.map(w=>({type:'intro',id:w.id}));
- let qs=[];focus.forEach(w=>{const n=newW.includes(w);qs.push(mkEx(n?'mc':pickType(w,false),w,all));if(focus.length<=5||n)qs.push(mkEx(n&&['ko','ja'].includes(w.l)&&sylls(w.w).length>=2&&sylls(w.w).length<=8?'tiles':pickType(w,false),w,all))});
- qs=shuf(qs);for(let i=1;i<qs.length;i++)if(qs[i].id===qs[i-1].id){const j=qs.findIndex((x,k)=>k>i&&x.id!==qs[i].id);if(j>0)[qs[i],qs[j]]=[qs[j],qs[i]]}
- if(focus.length>=4){const pr=shuf(focus).slice(0,5).map(w=>w.id);qs.splice(Math.floor(qs.length/2),0,{type:'match',ids:pr,L:shuf(pr),R:shuf(pr),done:[],sel:null,bad:null})}
- return {ex:[...intro,...qs],i:0,label,focus:focus.map(w=>w.id),res:{},combo:0,maxC:0,ok:0,bad:0,t0:Date.now(),state:'ask',end:false}}
-function startLesson(words,label){const L=buildLesson(words,label);if(!L){toast('Хичээл хийх үг алга. Утгатай үг нэмээрэй');return}ui.les=L;ui.wt='learn';if(cur()!=='words')go('words');else route();scrollTo({top:0});setTimeout(lesAuto,250)}
-function lesW(){const L=ui.les;const e=L&&L.ex[L.i];return e&&e.id?find('words',e.id):null}
-function lesAuto(){const L=ui.les;if(!L||L.end)return;const e=L.ex[L.i];if(!e)return;const w=lesW();if(!w)return;if(e.type==='listen'||(S.autoSay!==false&&(e.type==='intro'||e.type==='mc')))speak(w.w,w.l)}
-function lesMark(id,ok){const r=ui.les.res[id]=ui.les.res[id]||{ok:0,bad:0};ok?r.ok++:r.bad++}
-function lesCheck(){
- const L=ui.les,e=L.ex[L.i],w=lesW();if(!e||L.state!=='ask')return;
- let ok=false;
- if(e.type==='mc'||e.type==='listen'||e.type==='rev'){if(e.pick==null)return;ok=e.pick===e.id}
- else if(e.type==='tiles'){if(!e.ans.length)return;ok=e.ans.map(k=>e.bank.find(b=>b.k===k).c).join('')===sylls(w.w).join('')}
- else if(e.type==='type'){const v=($('#lType')||{}).value||'';if(!v.trim())return;e.val=v;const n=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');ok=n(v)===n(w.w)}
- lesMark(e.id,ok);L.state=ok?'ok':'bad';
- if(ok){L.ok++;L.combo++;L.maxC=Math.max(L.maxC,L.combo);L.praise=PRAISE[Math.random()*PRAISE.length|0]}
- else{L.bad++;L.combo=0;if(!e.retry){const all=S.words.filter(x=>x.m);const r=mkEx(['tiles','type'].includes(e.type)?e.type:'mc',w,all);r.retry=true;L.ex.push(r)}}
- sfx(ok);route();if(ok&&e.type!=='listen')speak(w.w,w.l);
-}
-function lesNext(){const L=ui.les;L.i++;L.state='ask';if(L.i>=L.ex.length)lesFinish();route();setTimeout(lesAuto,150)}
-function lesFinish(){
- const L=ui.les;L.end=true;const now=Date.now();let okW=0;
- L.focus.forEach(id=>{const w=find('words',id);if(!w)return;const r=L.res[id]||{ok:0,bad:0};
-  if(!r.bad&&r.ok){w.box=Math.min(5,(w.box||0)+1);w.due=addDays(BOX[w.box]);okW++;if(w.box===5)L.mastered=(L.mastered||0)+1}
-  else if(r.bad){w.box=0;w.due=addDays(1);w.lapses=(w.lapses||0)+1}
-  w.reps=(w.reps||0)+1;w.seen=now});
- const perfect=L.bad===0&&L.ok>0,gain=10+Math.min(15,L.ok)+(perfect?5:0);
- L.gain=gain;L.perfect=perfect;L.secs=Math.round((now-L.t0)/1000);L.acc=L.ok+L.bad?Math.round(L.ok/(L.ok+L.bad)*100):100;
- const before=new Set(S.ach||[]);
- S.xp=(S.xp||0)+gain;S.xplog=S.xplog||{};const d=dkey();S.xplog[d]=(S.xplog[d]||0)+gain;S.lessons=(S.lessons||0)+1;if(perfect)S.perfect=(S.perfect||0)+1;
- lg('r',L.focus.length);if(okW)lg('k',okW);
- S.ach=ACH.filter(a=>a[4]()).map(a=>a[0]);L.newAch=S.ach.filter(a=>!before.has(a));
- const ks=Object.keys(S.xplog).sort();while(ks.length>120)delete S.xplog[ks.shift()];
- save();sfx(true);
-}
-function ring(p,size,stroke,inner){const r=(size-stroke)/2,c=2*Math.PI*r;return `<svg class="ring2" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="#ffffff18" stroke-width="${stroke}" fill="none"/><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="var(--acc)" stroke-width="${stroke}" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.min(1,p))}" transform="rotate(-90 ${size/2} ${size/2})"/></svg>${inner||''}`}
-function lessonHTML(){
- const L=ui.les;
- if(L.end){const goal=+S.xpGoal||30,td=(S.xplog||{})[dkey()]||0,m=String(Math.floor(L.secs/60)).padStart(1,'0')+':'+String(L.secs%60).padStart(2,'0');
-  return `<div class="les-end"><div class="le-glow"></div><div class="le-title">${L.perfect?'Төгс хичээл!':'Хичээл дууслаа!'}</div><div class="le-sub">${esc(L.label)}</div>
-  <div class="le-cards"><div class="lec xp"><small>Нийт XP</small><b>+${L.gain}</b></div><div class="lec ac"><small>Нарийвчлал</small><b>${L.acc}%</b></div><div class="lec tm"><small>Хугацаа</small><b>${m}</b></div></div>
-  <div class="le-goal"><div class="rgw">${ring(td/goal,86,8,`<span>${Math.min(100,Math.round(td/goal*100))}%</span>`)}</div><div><b>Өдрийн зорилт</b><small>${td} / ${goal} XP${td>=goal?' · биеллээ ✠':''}</small><small>🔥 ${xpStreak()} өдрийн цуваа · хамгийн их ${L.maxC} дараалан зөв</small></div></div>
-  ${L.newAch&&L.newAch.length?`<div class="le-ach">${L.newAch.map(id=>{const a=ACH.find(x=>x[0]===id);return `<div class="achn"><span>${a[1]}</span><div><b>Шинэ амжилт: ${a[2]}</b><small>${a[3]}</small></div></div>`}).join('')}</div>`:''}
-  <button class="btn red big" data-a="lQuit">Үргэлжлүүлэх</button></div>`}
- const e=L.ex[L.i],w=lesW(),pct=L.i/L.ex.length*100,st=L.state;
- let body='',canCheck=false;
- const SP=w?`<button class="spk lspk" data-a="say" data-id="${w.id}">${SPK}</button>`:'';
- if(e.type==='intro'){body=`<div class="lq">Шинэ үг</div><div class="lintro"><div class="nbadge" style="position:static;display:inline-block;margin-bottom:12px">✦ Шинэ</div><div class="lw cjk">${esc(w.w)}</div>${w.r?`<div class="lr">${esc(w.r)}</div>`:''}<div class="lm">${esc(w.m)}</div>${w.ex?`<div class="lex cjk">${esc(w.ex)}</div>`:''}<div class="row" style="justify-content:center;gap:8px;margin-top:14px">${SP}<button class="spk lspk" data-a="saySlow" data-id="${w.id}">${SLOW}</button></div></div>`}
- else if(e.type==='mc'||e.type==='listen'||e.type==='rev'){
-  const q=e.type==='mc'?`<div class="lq">Энэ үг ямар утгатай вэ?</div><div class="lprompt"><div class="lw cjk">${esc(w.w)}</div>${SP}</div>`
-   :e.type==='rev'?`<div class="lq">“${esc(w.m)}” гэдгийг юу гэж хэлэх вэ?</div>`
-   :`<div class="lq">Сонсоод утгыг нь сонго</div><div class="lprompt"><button class="spk lbig" data-a="say" data-id="${w.id}">${SPK}</button><button class="spk lspk" data-a="saySlow" data-id="${w.id}">${SLOW}</button></div>`;
-  body=q+`<div class="lopts">${e.opts.map((oid,i)=>{const o=find('words',oid);if(!o)return'';const cls=st==='ask'?(e.pick===oid?'sel':''):(oid===e.id?'ok':oid===e.pick?'bad':'dim');return `<button class="lopt ${cls}" data-a="lPick" data-id="${oid}" ${st!=='ask'?'disabled':''}><span class="lk">${i+1}</span>${e.type==='rev'?`<span class="cjk">${esc(o.w)}</span>`:esc(o.m)}</button>`}).join('')}</div>`;canCheck=e.pick!=null}
- else if(e.type==='tiles'){body=`<div class="lq">Солонгосоор бүтээ: <b style="color:var(--bone)">“${esc(w.m)}”</b></div>
-  <div class="tans ${st}">${e.ans.map(k=>{const b=e.bank.find(x=>x.k===k);return `<button class="tile cjk" data-a="tileOut" data-id="${k}" ${st!=='ask'?'disabled':''}>${esc(b.c)}</button>`}).join('')||'<span class="muted">Доорх үеүдийг дарж үгийг бүтээ</span>'}</div>
-  <div class="tbank">${e.bank.map(b=>`<button class="tile cjk ${e.ans.includes(b.k)?'used':''}" data-a="tileIn" data-id="${b.k}" ${st!=='ask'||e.ans.includes(b.k)?'disabled':''}>${esc(b.c)}</button>`).join('')}</div>`;canCheck=e.ans.length>0}
- else if(e.type==='type'){body=`<div class="lq">Бичиж хариул: <b style="color:var(--bone)">“${esc(w.m)}”</b></div><input class="in ltype" id="lType" autocomplete="off" autocapitalize="off" value="${esc(e.val||'')}" placeholder="Англиар бичнэ үү" ${st!=='ask'?'disabled':''}>`;canCheck=true}
- else if(e.type==='match'){body=`<div class="lq">Хосыг нь ол</div><div class="lmatch"><div>${e.L.map(id=>{const x=find('words',id);return `<button class="lmi cjk ${e.done.includes(id)?'done':''} ${e.sel&&e.sel.s==='L'&&e.sel.id===id?'sel':''} ${e.bad&&e.bad.includes('L'+id)?'bad':''}" data-a="mPick" data-id="L|${id}" ${e.done.includes(id)?'disabled':''}>${esc(x?x.w:'')}</button>`}).join('')}</div><div>${e.R.map(id=>{const x=find('words',id);return `<button class="lmi ${e.done.includes(id)?'done':''} ${e.sel&&e.sel.s==='R'&&e.sel.id===id?'sel':''} ${e.bad&&e.bad.includes('R'+id)?'bad':''}" data-a="mPick" data-id="R|${id}" ${e.done.includes(id)?'disabled':''}>${esc(x?x.m:'')}</button>`}).join('')}</div></div>`}
- const foot=e.type==='intro'?`<div class="lfoot"><button class="btn red big" data-a="lNext">Үргэлжлүүлэх</button></div>`
-  :e.type==='match'?(st==='ok'?`<div class="lfoot sheet ok"><div class="shm"><b>✓ ${L.praise||'Гайхалтай!'}</b><small>Бүх хосыг оллоо</small></div><button class="btn big gbtn" data-a="lNext">Үргэлжлүүлэх</button></div>`:`<div class="lfoot"><span class="lbl">Зүүн талаас нэгийг, баруун талаас тохирохыг нь сонго</span></div>`)
-  :st==='ask'?`<div class="lfoot"><button class="btn big lskip" data-a="lSkip">Алгасах</button><button class="btn red big" data-a="lCheck" ${canCheck?'':'disabled'}>Шалгах</button></div>`
-  :st==='ok'?`<div class="lfoot sheet ok"><div class="shm"><b>✓ ${L.praise}</b>${L.combo>=3?`<small class="combo">🔥 ${L.combo} дараалан зөв!</small>`:''}<small class="cjk">${esc(w.w)} — ${esc(w.m)}</small></div><button class="btn big gbtn" data-a="lNext">Үргэлжлүүлэх</button></div>`
-  :`<div class="lfoot sheet bad"><div class="shm"><b>✕ Зөв хариулт:</b><small class="cjk big">${esc(w.w)}${w.r?` · ${esc(w.r)}`:''} — ${esc(w.m)}</small></div><button class="btn big rbtn" data-a="lNext">Ойлголоо</button></div>`;
- return `<div class="les"><div class="ltop"><button class="ib" data-a="lQuit" title="Гарах">✕</button><div class="lbar"><i style="width:${pct}%"></i></div>${L.combo>=2?`<span class="lcombo">🔥${L.combo}</span>`:`<span class="lbl">${L.i+1}/${L.ex.length}</span>`}</div>
- <div class="lbody">${body}</div>${foot}</div>`;
-}
-function batchStats(d){const B=S.words.filter(w=>w.d===d);const m=B.length?B.reduce((s,w)=>s+Math.min(5,w.box||0),0)/(B.length*5):0;return {B,m}}
-function learnHTML(){
- if(ui.wday)return daysHTML();
- const T=dkey(),due=S.words.filter(isDue),goal=+S.xpGoal||30,td=(S.xplog||{})[T]||0,lv=lvlInfo(),mas=S.words.filter(mastered).length;
- const hard=S.words.filter(w=>(w.lapses||0)>=2&&!mastered(w)),ds=[...new Set(S.words.map(w=>w.d))].sort();
- let cur=ds.find(d=>batchStats(d).m<.8);
- const offs=[0,62,92,62,0,-62,-92,-62];
- return `<div class="dstats"><div class="dsi"><span>🔥</span><b>${xpStreak()}</b><small>цуваа</small></div><div class="dsi"><div class="rgw sm">${ring(td/goal,42,5,'<span>⚡</span>')}</div><b>${td}/${goal}</b><small>XP өнөөдөр</small></div><div class="dsi"><span>💎</span><b>${lv.l}</b><small>түвшин</small></div><div class="dsi"><span>✠</span><b>${mas}</b><small>цээжилсэн</small></div></div>
- <div class="dhero ${due.length?'':'calm'}"><div><div class="lbl" style="color:var(--acc)">${due.length?'Өнөөдрийн давталт':S.words.length?'Өнөөдрийн давталт дууссан ✠':'Эхлэх'}</div><b>${due.length?`${due.length} үг хүлээж байна`:S.words.length?'Шинэ үг нэмж, замаа үргэлжлүүл':'Эхний үгсээ нэмээрэй'}</b><small>${due.length?`~${Math.max(1,Math.round(Math.min(8,due.length)*1.2))} минут · +${10+Math.min(15,Math.min(8,due.length)*2)} XP хүртэл`:'Өдөр бүр бага багаар — цуваагаа бүү тасал'}</small></div>
-  ${due.length?`<button class="btn red big pulse" data-a="lDue">▶ Эхлэх</button>`:`<button class="btn red big" data-a="wTab" data-id="add">+ Үг нэмэх</button>`}</div>
- <div class="row" style="gap:8px;flex-wrap:wrap;margin:10px 0 4px">${hard.length?`<button class="chip" data-a="lHard">🩸 Алдаа засах · ${hard.length}</button>`:''}${S.words.length>=4?`<button class="chip" data-a="lRand">🎲 Санамсаргүй дасгал</button>`:''}${S.words.some(w=>w.d===T)?`<button class="chip" data-a="lToday">🌱 Өнөөдрийн үгс</button>`:''}</div>
- <div class="ppath">${ds.map((d,i)=>{const {B,m}=batchStats(d),st=m>=.8?'done':d===cur?'cur':'open';const [y,mo,dd]=d.split('-');
-  return `<div class="pnode ${st}" style="--x:${offs[i%8]}px"><button class="pcirc" data-a="pNode" data-id="${d}">${ring(m,84,7)}<span class="pci">${st==='done'?'👑':st==='cur'?'⚔':'✠'}</span></button>${st==='cur'&&ui.pSel!==d?'<div class="pbub">ЭНДЭЭС</div>':''}
-   <div class="plbl"><b>Багц #${i+1}${bName(d)?' · '+esc(bName(d)):''}</b><small>${+mo}/${+dd} · ${B.length} үг · ${Math.round(m*100)}%</small></div>
-   ${ui.pSel===d?`<div class="ppop"><b>Багц #${i+1}</b><small>${B.length} үг · ${B.filter(mastered).length} цээжилсэн</small><button class="btn red" data-a="lBatch" data-id="${d}">⚡ Хичээл эхлүүлэх</button><button class="btn" data-a="wDay" data-id="${d}">▦ Үгсийг харах</button><button class="btn ghost" data-a="wDayTest" data-id="${d}">✎ Тест</button></div>`:''}</div>`}).join('')}
-  <div class="pnode add" style="--x:${offs[ds.length%8]}px"><button class="pcirc" data-a="wTab" data-id="add"><span class="pci">+</span></button><div class="plbl"><b>Шинэ багц</b><small>Өнөөдрийн үгсээ нэм</small></div></div></div>`;
-}
-function statsHTML(){
- const lv=lvlInfo(),days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=dkey(d);return {k,wd:WDS[d.getDay()],x:(S.xplog||{})[k]||0}}),mx=Math.max(+S.xpGoal||30,...days.map(x=>x.x));
- const nN=S.words.filter(w=>lvlOf(w)==='n').length,nL=S.words.filter(w=>lvlOf(w)==='l').length,nM=S.words.filter(w=>lvlOf(w)==='m').length,tot=S.words.length||1;
- const got=new Set(ACH.filter(a=>a[4]()).map(a=>a[0]));
- return `<div class="grid g2"><div class="pn studs"><h3><span class="g">💎</span>Түвшин ${lv.l}</h3><div class="bar" style="height:10px"><i style="width:${lv.p}%"></i></div><div class="row" style="justify-content:space-between;margin-top:6px"><span class="lbl">Нийт ${(S.xp||0).toLocaleString()} XP</span><span class="lbl">Дараагийн түвшин хүртэл ${lv.rem} XP</span></div>
-  <div class="trio" style="margin-top:14px"><div><b>${xpStreak()}</b><small>🔥 Цуваа</small></div><div><b>${S.lessons||0}</b><small>⚡ Хичээл</small></div><div><b>${S.perfect||0}</b><small>💎 Төгс</small></div></div>
-  <div class="lbl" style="margin:14px 0 6px">Өдрийн XP зорилт</div><div class="chips">${[[10,'Хялбар'],[20,'Энгийн'],[30,'Дунд'],[50,'Хүнд'],[80,'Галзуу']].map(([v,l])=>`<button class="chip ${(+S.xpGoal||30)===v?'on':''}" data-a="xpGoal" data-id="${v}">${l} · ${v}</button>`).join('')}</div>
-  <div class="sw" style="margin-top:10px"><div>Дууны эффект<small>Зөв, буруу хариултын дуу</small></div><input type="checkbox" class="tog" data-ch="sfxT" ${S.sfx!==false?'checked':''}></div>
-  <div class="sw"><div>Үгийг автоматаар дуудах</div><input type="checkbox" class="tog" data-ch="autoSayT" ${S.autoSay!==false?'checked':''}></div></div>
- <div class="pn"><h3><span class="g">⚡</span>Энэ 7 хоногийн XP</h3><div class="wk">${days.map(x=>`<div class="wkd ${x.k===dkey()?'t':''}"><div class="wkb"><i class="r" style="height:${x.x/mx*100}%;width:60%;max-width:26px;background:var(--acc)" title="${x.x} XP"></i></div><small>${x.wd}</small></div>`).join('')}</div>
-  <div class="orn">◈</div><div class="lbl" style="margin-bottom:6px">Цээжлэлтийн явц · ${S.words.length} үг</div>
-  <div class="mbar"><i class="n" style="width:${nN/tot*100}%"></i><i class="l" style="width:${nL/tot*100}%"></i><i class="m" style="width:${nM/tot*100}%"></i></div>
-  <div class="legend"><span><i class="n"></i>Шинэ <b>${nN}</b></span><span><i class="l"></i>Сурч буй <b>${nL}</b></span><span><i class="m"></i>Цээжилсэн <b>${nM}</b></span></div></div></div>
- <div class="pn studs" style="margin-top:14px"><h3><span class="g">🏆</span>Амжилтууд<span class="lbl r">${got.size} / ${ACH.length}</span></h3><div class="achg">${ACH.map(a=>`<div class="ach ${got.has(a[0])?'on':''}"><span>${a[1]}</span><b>${a[2]}</b><small>${a[3]}</small></div>`).join('')}</div></div>`;
-}
-V.words=()=>{
- if(ui.les)return `<div class="les-wrap">${lessonHTML()}</div>`;
- if(!['learn','add','list','test','stats'].includes(ui.wt))ui.wt='learn';
- const due=S.words.filter(isDue).length;
- const tabs=[['learn','⚔ Сурах'],['add','+ Нэмэх'],['list','▤ Сан'],['test','✎ Тест'],['stats','🏆 Амжилт']];
- const body=ui.wt==='learn'?learnHTML():ui.wt==='add'?addHTML():ui.wt==='list'?listHTML():ui.wt==='test'?testHTML():statsHTML();
- return head('words','Хэлний зэвсэглэл','Үгийн сан','Өдөр бүр үгээ нэмээд, богино хичээлээр цээжил. Зөв хариулт бүр XP өгч, цуваа чинь өснө.')+
- `<div class="wtabs">${tabs.map(([k,l])=>`<button class="${ui.wt===k?'on':''}" data-a="wTab" data-id="${k}">${l}${k==='learn'&&due?`<i>${due}</i>`:''}</button>`).join('')}</div>${body}`;
-};
-Object.assign(A,{
- wTab:id=>{ui.wt=id;ui.wday='';ui.pSel='';if(id!=='test'&&ui.test&&ui.test.i>=ui.test.qs.length)ui.test=null;route()},
- lDue:()=>startLesson(S.words.filter(isDue),'Өнөөдрийн давталт'),
- lHard:()=>startLesson(S.words.filter(w=>(w.lapses||0)>=2&&!mastered(w)),'Алдаа засах'),
- lRand:()=>startLesson(shuf(S.words.filter(w=>w.m)).slice(0,8),'Санамсаргүй дасгал'),
- lToday:()=>startLesson(S.words.filter(w=>w.d===dkey()),'Өнөөдрийн үгс'),
- lBatch:d=>{const i=[...new Set(S.words.map(w=>w.d))].sort().indexOf(d);ui.pSel='';startLesson(S.words.filter(w=>w.d===d),`Багц #${i+1}`)},
- pNode:d=>{ui.pSel=ui.pSel===d?'':d;route()},
- lPick:id=>{const e=ui.les.ex[ui.les.i];if(ui.les.state!=='ask')return;e.pick=id;const w=find('words',id);if(e.type==='rev'&&w)speak(w.w,w.l);route()},
- lCheck:()=>lesCheck(),lNext:()=>lesNext(),
- lSkip:()=>{const L=ui.les,e=L.ex[L.i];lesMark(e.id,false);L.bad++;L.combo=0;L.state='bad';sfx(false);route()},
- lQuit:()=>{ui.les=null;route()},
- tileIn:k=>{const e=ui.les.ex[ui.les.i];if(!e.ans.includes(+k)){e.ans.push(+k);const b=e.bank.find(x=>x.k===+k);route()}},
- tileOut:k=>{const e=ui.les.ex[ui.les.i];e.ans=e.ans.filter(x=>x!==+k);route()},
- mPick:v=>{const L=ui.les,e=L.ex[L.i];const [s,id]=v.split('|');e.bad=null;
-  if(!e.sel||e.sel.s===s){e.sel={s,id};if(s==='L'){const w=find('words',id);w&&speak(w.w,w.l)}route();return}
-  const a=e.sel.id,b=id;e.sel=null;
-  if(a===b){e.done.push(a);sfx(true);lesMark(a,true);if(e.done.length===e.ids.length){L.ok++;L.combo++;L.maxC=Math.max(L.maxC,L.combo);L.praise=PRAISE[Math.random()*PRAISE.length|0];L.state='ok'}}
-  else{sfx(false);e.bad=['L'+(s==='L'?b:a),'R'+(s==='R'?b:a)];lesMark(s==='L'?b:a,false);L.combo=0;setTimeout(()=>{if(e.bad){e.bad=null;route()}},500)}
-  route()},
- xpGoal:v=>{S.xpGoal=+v;save();route()},
- sfxT:(_,el)=>{S.sfx=el.checked;save()},
- goReview:()=>{if(S.words.some(isDue))A.lDue();else{ui.wt=S.words.length?'learn':'add';go('words')}},
- sDue:()=>A.lDue(),
-});
-document.addEventListener('keydown',e=>{
- if(cur()!=='words'||!ui.les||modalOpen())return;const el=e.target;const L=ui.les;
- if(el.id==='lType'){if(e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();L.state==='ask'?lesCheck():lesNext()}return}
- if(/INPUT|TEXTAREA|SELECT/.test(el.tagName))return;
- const ex=L.ex[L.i];
- if(e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();if(L.end){A.lQuit();return}if(ex.type==='intro'||L.state!=='ask')lesNext();else lesCheck();return}
- if(/^[1-4]$/.test(e.key)&&ex&&ex.opts&&L.state==='ask'){e.preventDefault();e.stopImmediatePropagation();const id=ex.opts[+e.key-1];if(id)A.lPick(id);return}
- if(e.key===' '){e.preventDefault();e.stopImmediatePropagation();const w=lesW();w&&speak(w.w,w.l);return}
- if(e.key==='Escape'){e.stopImmediatePropagation();A.lQuit()}
- if(/^[0-9nNjJ]$/.test(e.key))e.stopImmediatePropagation();
-},true);
-document.addEventListener('input',e=>{if(e.target.id==='lType'&&ui.les){ui.les.ex[ui.les.i].val=e.target.value;const b=$('[data-a=lCheck]');if(b)b.disabled=!e.target.value.trim()}},true);
 
 /* ===== Эффектүүд ===== */
 function buildDrips(){
@@ -3070,7 +2490,7 @@ function syncPanel(){
    <p>3. Үүссэн token-оо энд буулгаж <b>Холбох</b>-ыг дарна. Өгөгдөл тань таны GitHub бүртгэлийн хувийн (secret) Gist-д хадгалагдана.</p>
    <p>Өөр төхөөрөмж дээр ижил token-оо оруулахад тэр Gist-ийг өөрөө олж, мэдээллээ татна.</p></details>
   <div class="orn">✦</div>
-  <div class="lbl" style="margin-bottom:8px">Claude AI · зургаас үг скан, дутуу бөглөх, Муза</div>
+  <div class="lbl" style="margin-bottom:8px">Claude AI · Муза (зохиолын туслах)</div>
   ${ak?`<div class="sw"><div>API түлхүүр хадгалагдсан<small>${esc(ak.slice(0,10))}…${esc(ak.slice(-4))} · ${AI_MODEL}</small></div><button class="btn sm" data-a="aiOff">Устгах</button></div>`
   :`<div class="row" style="gap:6px"><input class="in" id="aiKey" type="password" autocomplete="off" placeholder="sk-ant-…"><button class="btn sm red" data-a="aiSave">Хадгалах</button></div>`}
   <details class="how" style="margin-top:10px"><summary>API түлхүүр хэрхэн авах вэ?</summary>

@@ -3,11 +3,11 @@
 /* ================= SUPABASE СИНК (сайт дээр) ================= */
 let sb=null,sbUser=null,sbBusy=false,sbDirty=false,sbT=null,sbErr='';
 const lsG=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},lsS=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
-const sbCfg=()=>{try{return JSON.parse(lsG('az_sb')||'{}')}catch(e){return{}}};
-function sbLib(){return new Promise((res,rej)=>{if(window.supabase&&supabase.createClient)return res();const x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';x.onload=res;x.onerror=()=>rej(new Error('lib'));document.head.appendChild(x)})}
+const sbCfg=()=>{const z=window.AZ_CONFIG||{};if(z.supabaseUrl&&z.supabaseAnonKey)return{url:z.supabaseUrl,key:z.supabaseAnonKey,fixed:true};try{return JSON.parse(lsG('az_sb')||'{}')}catch(e){return{}}};
+function sbLib(){return new Promise((res,rej)=>{if(window.supabase&&supabase.createClient)return res();const x=document.createElement('script');x.src=new URL('../vendor/supabase.js',document.baseURI).href;x.onload=res;x.onerror=()=>rej(new Error('lib'));document.head.appendChild(x)})}
 function sbStatus(){if(ref)return;if(sbUser&&!sbErr)setSync('cloud','Синк хийгдсэн');else if(sbUser)setSync('err',sbErr);else setSync('local','Энэ төхөөрөмжид')}
 async function sbInit(){const c=sbCfg();if(!c.url||!c.key)return;
- try{await sbLib();sb=supabase.createClient(c.url.trim(),c.key.trim(),{auth:{persistSession:true,autoRefreshToken:true,storageKey:'az_sb_auth'}});
+ try{if(!sb){await sbLib();sb=supabase.createClient(c.url.trim(),c.key.trim(),{auth:{persistSession:true,autoRefreshToken:true,storageKey:'az_sb_auth'}})}
   const {data}=await sb.auth.getSession();sbUser=data&&data.session?data.session.user:null;sbErr='';
   if(sbUser)await sbPull(true)}catch(e){sb=null;sbErr='Холбогдож чадсангүй'}
  sbStatus();if(cur()==='system')route()}

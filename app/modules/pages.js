@@ -114,6 +114,7 @@ function pgPageHTML(p){
   <input class="pgtitle" id="pgTitle" value="${esc(p.t)}" placeholder="Нэргүй хуудас">
   <div class="pgmeta"><span class="pgprop"><i>#</i><input id="pgTags" value="${esc(p.tags||'')}" placeholder="шошго, таслалаар"></span>${tags.map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}
    <span class="sp"></span><span class="muted">${new Date(p.u||Date.now()).toLocaleString()}</span>
+   ${pubBtn('page',p)}
    <button class="ib ${p.fav?'danger':''}" data-a="pgFav" title="Онцлох">★</button>
    <button class="btn sm ${ui.pgEdit?'red':''}" data-a="pgEditT">${ui.pgEdit?'✓ Дууссан':'✎ Засах'}</button>
    <button class="ib" data-a="pgMenuT" title="Бусад">⋯</button></div>

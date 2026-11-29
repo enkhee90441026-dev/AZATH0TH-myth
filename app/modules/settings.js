@@ -28,6 +28,7 @@ V.system=()=>head('system','Өөрийнхөөрөө тохируул','Тохи
   <div class="lbl" style="margin-bottom:8px">Аюултай бүс</div>
   <button class="btn" data-a="reset">Бүгдийг анхны байдалд оруулах</button>
  </div>
+ ${pubPanel()}
  ${syncPanel()}
  <div class="pn studs"><h3><span class="g">⌘</span>Товчлол</h3>
   ${[['Ctrl / ⌘ + K','Командын цонх'],['1 – 9','Хэсэг солих'],['N','Шинэ даалгавар'],['J','Шинэ тэмдэглэл'],['Esc','Цонх хаах']].map(([k,v])=>`<div class="sw"><span>${v}</span><span class="tag hot">${k}</span></div>`).join('')}

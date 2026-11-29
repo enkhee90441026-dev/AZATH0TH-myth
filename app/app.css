@@ -498,12 +498,12 @@ body.fx .cdot.on{opacity:1}
 
 /* ===== Арын зураг ба лого (v8) ===== */
 html{background:#050304}body{background:transparent!important}
-.bgimg{position:fixed;inset:-24px;z-index:-2;background:#050304 url(img/bg-desktop.webp) 62% center/cover no-repeat;transform:scale(1.03);transition:transform .8s cubic-bezier(.2,.7,.3,1)}
+.bgimg{position:fixed;inset:-24px;z-index:-2;background:#050304 url(../img/bg-desktop.webp) 62% center/cover no-repeat;transform:scale(1.03);transition:transform .8s cubic-bezier(.2,.7,.3,1)}
 body:before{background:
   linear-gradient(90deg,#050304cc 0%,#05030480 30%,#05030426 62%,#05030440 100%),
   linear-gradient(180deg,#05030400 50%,#05030466 100%) !important}
 @media (max-width:860px),(max-aspect-ratio:4/5){
- .bgimg{background-image:url(img/bg-mobile.webp);background-position:center top}
+ .bgimg{background-image:url(../img/bg-mobile.webp);background-position:center top}
  body:before{background:linear-gradient(180deg,#05030411 0%,#05030455 30%,#05030480 60%,#05030499 100%) !important}
 }
 aside{background:linear-gradient(180deg,#0a0608d9,#050304eb)!important;backdrop-filter:blur(16px) saturate(130%);-webkit-backdrop-filter:blur(16px) saturate(130%)}
@@ -528,8 +528,8 @@ h1,h2,h3,.stat b,.quote,.hero p{text-shadow:0 2px 14px #000,0 0 2px #000}
 .brand{cursor:pointer}.brand .bsig{width:132px;height:132px;margin:-6px 0 -4px;transition:transform .3s}.brand:hover .bsig{transform:scale(1.05)}
 .brand .blogo{max-width:210px!important;width:100%}
 .mlogo{width:62px;height:62px;cursor:pointer;margin:-12px 0 -12px -8px}.mlogo .sigwrap{width:100%;height:100%}
-#intro{background:radial-gradient(ellipse at 50% 45%,#1a0509b3,#030102f5 80%),url(img/bg-desktop.webp) center/cover #030102!important}
-@media (max-width:860px),(max-aspect-ratio:4/5){#intro{background:radial-gradient(ellipse at 50% 45%,#1a0509b3,#030102f5 80%),url(img/bg-mobile.webp) center/cover #030102!important}}
+#intro{background:radial-gradient(ellipse at 50% 45%,#1a0509b3,#030102f5 80%),url(../img/bg-desktop.webp) center/cover #030102!important}
+@media (max-width:860px),(max-aspect-ratio:4/5){#intro{background:radial-gradient(ellipse at 50% 45%,#1a0509b3,#030102f5 80%),url(../img/bg-mobile.webp) center/cover #030102!important}}
 #intro .isig{width:min(260px,60vw)!important;height:auto!important}
 #intro .ilogo{width:min(680px,94vw)!important}
 .bsig img,.mlogo img{filter:brightness(1.9) contrast(1.3) saturate(1.2) drop-shadow(0 0 6px #ff2a4a99)!important}
@@ -918,3 +918,16 @@ table.mdt tr:nth-child(even) td{background:#ffffff05}
 .mz-dyr{font:600 10px var(--mono);letter-spacing:.14em;color:var(--acc);border:1px solid var(--acc);padding:2px 7px}
 .mz-dg.won{border-color:var(--acc)}.mz-dg.won b{text-decoration:line-through;text-decoration-color:var(--acc)}
 @media (max-width:760px){.mz-kp{grid-template-columns:1fr 1fr}.mz-k b{font-size:16px}.mz-cats{grid-template-columns:repeat(4,1fr)}.mz-board{columns:2 150px;column-gap:10px}.mz-dq .q{font-size:17px}}
+
+/* ===== Нэвтрэлтийн хаалга ===== */
+#gate{display:none}
+body.locked>aside,body.locked>main,body.locked #intro{display:none!important}
+body.locked #gate{display:grid;place-items:center;min-height:100vh;padding:24px 16px;position:relative;z-index:50}
+.gate-in{width:min(380px,100%);display:grid;gap:10px;text-align:center;padding:28px 22px;border:1px solid var(--line2);border-top:2px solid var(--acc);background:linear-gradient(160deg,#120a0de6,#050304f2);box-shadow:0 30px 80px #000,0 0 40px color-mix(in srgb,var(--acc) 18%,transparent)}
+.gate-in h1{font:700 30px/1 var(--goth);margin:4px 0 0;text-transform:uppercase;letter-spacing:.04em}
+.gate-in p{margin:0}
+.gate-in .in{width:100%;text-align:left}
+.gate-sig{width:92px;height:92px;margin:0 auto}.gate-sig img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--acc) 60%,transparent))}
+.gate-err{color:var(--glow);font-size:12.5px}
+.gate-link{all:unset;cursor:pointer;font:600 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dust);margin-top:4px}
+.gate-link:hover{color:var(--bone)}

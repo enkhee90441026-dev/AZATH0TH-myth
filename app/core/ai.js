@@ -20,7 +20,7 @@ const LS={get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}},set
 const AKEY='az-anthropic-key',GTOK='az-gh-token',GID='az-gist-id',GMOD='az-mod',GSEEN='az-gist-seen',GFILE='azath0th-workspace.json';
 const AI_MODEL='claude-opus-5-5';
 let SDK=null;
-async function sdk(){if(!SDK){const m=await import(new URL('vendor/anthropic-sdk.js',document.baseURI).href);SDK=m.default||m.Anthropic}return SDK}
+async function sdk(){if(!SDK){const m=await import(new URL('../vendor/anthropic-sdk.js',document.baseURI).href);SDK=m.default||m.Anthropic}return SDK}
 function blob64(b){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(b)})}
 function apiErr(e,C){
  if(e&&e.code&&!(e instanceof Error))return e;

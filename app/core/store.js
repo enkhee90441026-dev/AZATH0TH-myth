@@ -92,7 +92,7 @@ const segOk=b=>String(b).replace(/[^\w\-.~:@+]/g,'_')||'x';
 let lastW={},mainSplit=null,colCache={},cloudBytes=0,ready=false,pend=false;
 function checkReady(){if(ready)return;if(mainSplit===false||(mainSplit===true&&Object.keys(SPLIT).every(k=>colCache[k]))){ready=true;if(pend){pend=false;flush()}}}
 function setSync(m,txt){const el=document.getElementById('sync');el.className='sync '+m;el.querySelector('span').textContent=txt}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(flush,700);if(gistOn())gistQueue();if(sb&&sbUser){try{localStorage.setItem('az_sb_dirty','1')}catch(e){}clearTimeout(sbT);sbT=setTimeout(()=>{sbT=null;sbPush()},1200)}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(flush,700);if(gistOn())gistQueue();if(sb&&sbUser){try{localStorage.setItem('az_sb_dirty','1')}catch(e){}clearTimeout(sbT);sbT=setTimeout(()=>{sbT=null;sbPush()},1200)}if(typeof pubQueue==='function')pubQueue()}
 function mainState(){const o={...S};for(const k in SPLIT)delete o[k];o.split=1;return o}
 function buckets(k){const m={};for(const it of S[k]||[]){const b=segOk(SPLIT[k](it));(m[b]=m[b]||[]).push(it)}const r={};for(const b in m)r[b]=JSON.stringify(m[b]);return r}
 async function flush(){

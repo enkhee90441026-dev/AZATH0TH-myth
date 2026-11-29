@@ -57,7 +57,7 @@ const A={
  sbReset:()=>{lsS('az_sb',null);sb=null;sbUser=null;route()},
  sbIn:async()=>{const e=$('#sbE').value.trim(),p=$('#sbP').value;if(!e||!p){toast('Имэйл, нууц үгээ бичнэ үү');return}const {data,error}=await sb.auth.signInWithPassword({email:e,password:p});if(error){toast(/confirm/i.test(error.message)?'Имэйлээ баталгаажуулаагүй байна':'Имэйл эсвэл нууц үг буруу');return}sbUser=data.user;await sbPull(true);toast('Нэвтэрлээ');route()},
  sbUp:async()=>{const e=$('#sbE').value.trim(),p=$('#sbP').value;if(!e||p.length<6){toast('Нууц үг 6-аас дээш тэмдэгт байна');return}const {data,error}=await sb.auth.signUp({email:e,password:p});if(error){toast(error.message);return}if(!data.session){toast('Имэйл рүү ирсэн линкээр баталгаажуулаад Нэвтрэх дарна уу');return}sbUser=data.user;await sbPull(true);toast('Бүртгэл үүслээ');route()},
- sbOut:async()=>{try{await sb.auth.signOut()}catch(e){}sbUser=null;lsS('az_sb_rev',null);lsS('az_sb_dirty',null);sbStatus();route()},
+ sbOut:async()=>{try{await sb.auth.signOut()}catch(e){}sbUser=null;lsS('az_sb_rev',null);lsS('az_sb_dirty',null);if(!HOSTED){location.reload();return}sbStatus();route()},
  sbNow:async()=>{if(lsG('az_sb_dirty')==='1')await sbPush();else await sbPull(true);toast(sbErr||'Синк хийгдлээ')},
 
  imp:()=>{try{const o=JSON.parse($('#impT').value);if(!o||!Array.isArray(o.tasks))throw 0;S=merge(o);applyPrefs();save();route();toast('Амжилттай сэргээлээ')}catch(e){toast('Нөөцийн формат буруу байна')}},

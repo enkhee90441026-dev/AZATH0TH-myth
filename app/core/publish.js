@@ -24,6 +24,11 @@ async function pubCovers(){let ch=false;
   try{const b=await mediaBlob(src);if(!b)continue;const key=sbUser.id+'/moments/'+j.id+'.'+(b.type==='image/jpeg'?'jpg':'webp');
    const {error}=await sb.storage.from('public').upload(key,b,{contentType:b.type||'image/webp',upsert:true});if(error)throw error;
    j.pubCover=sb.storage.from('public').getPublicUrl(key).data.publicUrl+'?v='+Date.now();j.pubCoverOf=src;ch=true}catch(e){}}
+ /* Нийтлэхээ больсон эсвэл түгжсэн мөчийн нийтийн зургийг устгана */
+ try{const keep=new Set(S.journal.filter(j=>j.pub&&!j.locked&&j.pubCover).map(j=>j.id));
+  const {data}=await sb.storage.from('public').list(sbUser.id+'/moments',{limit:1000});
+  const rm=(Array.isArray(data)?data:[]).filter(o=>o&&o.name&&!keep.has(o.name.replace(/\.\w+$/,''))).map(o=>sbUser.id+'/moments/'+o.name);
+  if(rm.length)await sb.storage.from('public').remove(rm)}catch(e){}
  if(ch)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
  return ch}
 function pubStatsRows(){return (S.pubStats||[]).filter(k=>PUB_STATS[k]).map((k,i)=>({key:k,label:PUB_STATS[k][0],value:String(PUB_STATS[k][1]()),sort:i}))}

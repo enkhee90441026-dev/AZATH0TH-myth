@@ -3,7 +3,7 @@
    Supabase-ээс anon эрхээр уншиж харуулна. Тохиргоо хоосон эсвэл сүлжээгүй бол хуудас өмнөх шигээ хэвээр. */
 (function(){
  const C=window.AZ_CONFIG||{};if(!C.supabaseUrl||!C.supabaseAnonKey)return;
- const base=C.supabaseUrl.replace(/\/+$/,'')+'/rest/v1/',H={apikey:C.supabaseAnonKey,Authorization:'Bearer '+C.supabaseAnonKey};
+ const base=C.supabaseUrl.replace(/\/+$/,'')+'/rest/v1/',H=/^sb_/.test(C.supabaseAnonKey)?{apikey:C.supabaseAnonKey}:{apikey:C.supabaseAnonKey,Authorization:'Bearer '+C.supabaseAnonKey};
  const get=q=>fetch(base+q,{headers:H}).then(r=>r.ok?r.json():[]).catch(()=>[]);
  const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const safeImg=u=>/^(data:image\/(png|jpe?g|webp|gif);base64,|https:\/\/)/i.test(u||'')?u:'';

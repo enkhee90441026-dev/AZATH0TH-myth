@@ -2,6 +2,6 @@
    Supabase-ийн Project URL болон anon (publishable) key нь нийтэд ил байхаар зохиогдсон утгууд.
    Өгөгдлийг Row Level Security (RLS) хамгаална. service_role key-г ЭНД ХЭЗЭЭ Ч бүү бич. */
 window.AZ_CONFIG={
- supabaseUrl:'',      /* жишээ: 'https://xxxx.supabase.co' */
- supabaseAnonKey:''   /* жишээ: 'eyJhbGciOi...' эсвэл 'sb_publishable_...' */
+ supabaseUrl:'https://ugumviodyzgtchxcwcbg.supabase.co',
+ supabaseAnonKey:'sb_publishable_8hME0OdZQf0guceZw2wlFw_Hopgc6UX'
 };

@@ -17,7 +17,7 @@ async function sbPull(force){
   if(!data){await sbPush();return}
   const mine=lsG('az_sb_rev'),dirty=lsG('az_sb_dirty')==='1';
   if(data.rev===mine){if(dirty)await sbPush()}
-  else{if(dirty)lsS('az_bak',JSON.stringify(S));S=merge(JSON.parse(data.data));lsS('az_sb_rev',data.rev);lsS('az_sb_dirty',null);refresh()}
+  else{lsS('az_bak_sync',JSON.stringify(S));S=merge(JSON.parse(data.data));lsS('az_sb_rev',data.rev);lsS('az_sb_dirty',null);refresh()}
   sbErr=''}catch(e){sbErr='Синк алдаа'}
  sbStatus()}
 async function sbPush(){

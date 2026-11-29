@@ -39,6 +39,10 @@
   ITEMS=Array.isArray(items)?items:[];
   if(Array.isArray(stats)&&stats.length){const home=document.querySelector('#v-home .grid.g4');if(home){const g=document.createElement('div');g.className='grid g4 live-stats';g.style.marginTop='14px';
    g.innerHTML=stats.map(s=>`<div class="pn studs stat"><span class="lbl">${E(s.label)}</span><b>${E((+s.value||0).toLocaleString())}</b><small>Workspace-аас шууд</small></div>`).join('');home.after(g)}}
+  const life=ITEMS.filter(x=>x.kind==='life');const pth=document.querySelector('#v-about .path');
+  if(life.length&&pth){const R=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX'];
+   pth.innerHTML=life.map((x,i)=>{let m={};try{m=JSON.parse(x.body||'{}')}catch(e){}const cls=m.s==='past'?'done':m.s==='now'?'now':'';const when=m.s==='now'?'Одоо':m.s==='goal'?(m.w||'Зорилго'):(m.w||'');
+    return `<div class="stop ${cls}">${safeImg(x.cover)?`<div class="stop-ph" style="background-image:url('${E(safeImg(x.cover))}')"></div>`:''}<div class="n"><span>${R[i]||i+1}</span></div><b>${E(x.title)}</b><small>${E(m.d||m.p||'')}</small>${when?`<div class="when">${E(when)}</div>`:''}</div>`}).join('')}
   section(document.getElementById('v-writing'),'Workspace-аас',ITEMS.filter(x=>x.kind==='writing'||x.kind==='page'));
   section(document.getElementById('v-media'),'Дурсамж',ITEMS.filter(x=>x.kind==='moment'));
   section(document.getElementById('v-media'),'Мөрөөдлийн самбар',ITEMS.filter(x=>x.kind==='dream'));

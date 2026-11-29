@@ -3,7 +3,7 @@
    дуу (Spotify/YouTube), шошго, цуглуулга. Нууц үгээр түгжихэд бичвэр болон бүх мэдээлэл төхөөрөмж дээрээ
    AES-GCM-ээр шифрлэгдэнэ. Харагдац: Альбом · Хуанли · Timeline · Газрын зураг · Цуглуулга · Жагсаалт. */
 Object.assign(ui,{jView:'album',moCol:'',moKeys:{},moSeal:{},moRec:null});
-const MO_SECRET=['t','body','photos','audio','video','place','geo','weather','music','cols','pub','pubCover','pubCoverOf'];
+const MO_SECRET=['t','body','photos','audio','video','place','geo','weather','music','cols','people','pub','pubCover','pubCoverOf'];
 const MO_VIEWS=[['album','▦ Альбом'],['cal','☷ Хуанли'],['time','⟟ Timeline'],['map','⌖ Газрын зураг'],['cols','❖ Цуглуулга'],['list','☰ Жагсаалт']];
 const WMO=c=>c==null?null:c===0?['☀','Цэлмэг']:c<=2?['🌤','Багавтар үүлтэй']:c===3?['☁','Үүлэрхэг']:c<=48?['🌫','Манантай']:c<=57?['🌦','Шиврээ']:c<=67?['🌧','Бороотой']:c<=77?['🌨','Цастай']:c<=82?['🌧','Аадар']:c<=86?['🌨','Цасан шуурга']:['⛈','Аянгатай'];
 const moOpen=J=>!J.locked||!!J.__open;
@@ -67,6 +67,7 @@ function moPanel(J){
    <div><div class="lbl" style="margin-bottom:6px">🎵 Тэр үед сонсож байсан дуу</div><input class="in" data-mf="music" value="${esc(J.music||'')}" placeholder="Spotify эсвэл YouTube холбоос"></div>
    <div><div class="lbl" style="margin-bottom:6px">📚 Цуглуулга</div><input class="in" data-mf="cols" list="moColL" value="${esc(moCols(J).join(', '))}" placeholder="Жишээ: Солонгос дахь анхны жил, 2026 өвөл"><datalist id="moColL">${cols.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div>
   </div>
+  <div class="mo-row"><div><div class="lbl" style="margin-bottom:6px">👥 Хүмүүс</div><input class="in" data-mf="people" list="moPplL" value="${esc((J.people||[]).map(id=>(typeof pFind==='function'&&pFind(id)||{}).name).filter(Boolean).join(', '))}" placeholder="Нэрсийг таслалаар"><datalist id="moPplL">${(S.people||[]).map(p=>`<option value="${esc(p.name)}">`).join('')}</datalist></div><div></div></div>
   ${emb?`<iframe class="mo-emb ${emb.k}" src="${emb.src}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>`:''}
   <p class="muted" style="font-size:11.5px;margin:10px 0 0">🏷 Шошгыг бичвэр дотроо <b>#шошго</b> гэж бичнэ.</p>
   <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px">
@@ -225,6 +226,7 @@ document.addEventListener('change',async e=>{const t=e.target;
   const ext=(f.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'')||'mp4',p=`m/${J.id}/${uid()}.${ext}`;await mediaPut(p,f);J.video={p,dur,type:f.type};save();route();toast('Видео нэмэгдлээ')}
  else if(t.dataset&&t.dataset.mf){const J=moCur();if(!J)return;const k=t.dataset.mf,v=t.value.trim();
   if(k==='cols')J.cols=[...new Set(v.split(',').map(s=>s.trim()).filter(Boolean))];
+  else if(k==='people'){S.people=S.people||[];J.people=[...new Set(v.split(',').map(s=>s.trim()).filter(Boolean).map(nm=>{let p=S.people.find(x=>(x.name||'').toLowerCase()===nm.toLowerCase());if(!p){p={id:uid(),name:nm,notes:[]};S.people.push(p)}return p.id}))]}
   else if(k==='place'){J.place=v;J.geo=v?await moGeocode(v):null;if(J.geo)await moWeather(J);else delete J.weather}
   else J[k]=v;save();route()}
 });

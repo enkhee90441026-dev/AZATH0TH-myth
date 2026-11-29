@@ -8,27 +8,29 @@ const PUB_STATS={
  pages:['Мэдлэгийн хуудас',()=>S.notes.filter(n=>!n.trashed).length],
  dreams:['Мөрөөдөл',()=>(S.dream||[]).filter(x=>x.type==='goal').length],
 };
-const PUB_KINDS={proj:'projects',page:'notes',dream:'dream',moment:'journal'};
+const PUB_KINDS={proj:'projects',page:'notes',dream:'dream',moment:'journal',life:'life'};
 function pubItems(){
  const out=[];
  S.projects.forEach((p,i)=>{if(p.pub)out.push({id:'proj_'+p.id,kind:'writing',title:p.t||'',body:p.desc||'',cover:'',sort:i})});
  S.notes.forEach((n,i)=>{if(n.pub&&!n.trashed)out.push({id:'page_'+n.id,kind:'page',title:((n.icon?n.icon+' ':'')+(n.t||'')).trim(),body:n.body||'',cover:'',sort:1000+i})});
  (S.dream||[]).forEach((d,i)=>{if(d.pub)out.push({id:'dream_'+d.id,kind:'dream',title:d.t||'',body:[d.why,d.s?'— '+d.s:'',d.by?'⏳ '+d.by:''].filter(Boolean).join('\n\n'),cover:d.type==='img'&&d.src&&d.src.length<450000?d.src:'',sort:2000+i})});
+ if(typeof lifeSorted==='function')lifeSorted().forEach((l,i)=>{if(l.pub)out.push({id:'life_'+l.id,kind:'life',title:l.t||'',body:JSON.stringify({s:l.status,w:l.when||(l.date?l.date.slice(0,4):''),p:l.place||'',d:l.desc||''}),cover:l.pubCover||'',sort:4000+i})});
  S.journal.forEach((j,i)=>{if(j.pub&&!j.locked)out.push({id:'moment_'+j.id,kind:'moment',title:j.t||fmtD(j.date),body:j.body||'',cover:j.pubCover||'',sort:3000+i})});
  return out;
 }
 /* Нийтлэх мөчийн эхний зургийг хувийн bucket-аас нийтийн «public» bucket руу хуулна */
-async function pubCovers(){let ch=false;
- for(const j of S.journal){const ph=j.pub&&!j.locked&&Array.isArray(j.photos)&&j.photos[0];if(!ph){if(j.pubCover&&!j.pub){delete j.pubCover;delete j.pubCoverOf;ch=true}continue}
-  const src=ph.t||ph.p;if(j.pubCoverOf===src&&j.pubCover)continue;
-  try{const b=await mediaBlob(src);if(!b)continue;const key=sbUser.id+'/moments/'+j.id+'.'+(b.type==='image/jpeg'?'jpg':'webp');
+async function pubCovers(){let ch=false;const me=sbUser.id;
+ const jobs=[...S.journal.map(j=>({o:j,on:j.pub&&!j.locked,ph:Array.isArray(j.photos)&&j.photos[0],dir:'moments'})),...(S.life||[]).map(l=>({o:l,on:!!l.pub,ph:l.photo,dir:'life'}))];
+ for(const {o,on,ph,dir} of jobs){if(!on||!ph){if(o.pubCover){delete o.pubCover;delete o.pubCoverOf;ch=true}continue}
+  const src=ph.t||ph.p;if(o.pubCoverOf===src&&o.pubCover)continue;
+  try{const b=await mediaBlob(src);if(!b)continue;const key=me+'/'+dir+'/'+o.id+'.'+(b.type==='image/jpeg'?'jpg':'webp');
    const {error}=await sb.storage.from('public').upload(key,b,{contentType:b.type||'image/webp',upsert:true});if(error)throw error;
-   j.pubCover=sb.storage.from('public').getPublicUrl(key).data.publicUrl+'?v='+Date.now();j.pubCoverOf=src;ch=true}catch(e){}}
- /* Нийтлэхээ больсон эсвэл түгжсэн мөчийн нийтийн зургийг устгана */
- try{const keep=new Set(S.journal.filter(j=>j.pub&&!j.locked&&j.pubCover).map(j=>j.id));
-  const {data}=await sb.storage.from('public').list(sbUser.id+'/moments',{limit:1000});
-  const rm=(Array.isArray(data)?data:[]).filter(o=>o&&o.name&&!keep.has(o.name.replace(/\.\w+$/,''))).map(o=>sbUser.id+'/moments/'+o.name);
-  if(rm.length)await sb.storage.from('public').remove(rm)}catch(e){}
+   o.pubCover=sb.storage.from('public').getPublicUrl(key).data.publicUrl+'?v='+Date.now();o.pubCoverOf=src;ch=true}catch(e){}}
+ /* Нийтлэхээ больсон эсвэл түгжсэн зүйлийн нийтийн зургийг устгана */
+ for(const dir of ['moments','life']){try{const keep=new Set(jobs.filter(x=>x.dir===dir&&x.on&&x.o.pubCover).map(x=>x.o.id));
+  const {data}=await sb.storage.from('public').list(me+'/'+dir,{limit:1000});
+  const rm=(Array.isArray(data)?data:[]).filter(f=>f&&f.name&&!keep.has(f.name.replace(/\.\w+$/,''))).map(f=>me+'/'+dir+'/'+f.name);
+  if(rm.length)await sb.storage.from('public').remove(rm)}catch(e){}}
  if(ch)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
  return ch}
 function pubStatsRows(){return (S.pubStats||[]).filter(k=>PUB_STATS[k]).map((k,i)=>({key:k,label:PUB_STATS[k][0],value:String(PUB_STATS[k][1]()),sort:i}))}
@@ -59,7 +61,7 @@ function pubPanel(){
  if(HOSTED)return '';
  const items=pubItems(),sel=S.pubStats||[];
  return `<div class="pn studs"><h3><span class="g">◈</span>Портфолио</h3>
-  <p class="muted" style="font-size:12.5px;margin-top:0">Зохиол, Хуудас, Мөрөөдөл, Дурсамжийн дээрх <b>«◇ Портфолиод харуулах»</b> товчоор сонгосон зүйлс портфолио сайт дээр автоматаар гарна. Доороос портфолиогийн нүүрэнд харуулах тоогоо сонго.</p>
+  <p class="muted" style="font-size:12.5px;margin-top:0">Зохиол, Хуудас, Мөрөөдөл, Дурсамж, Амьдралын дээрх <b>«◇ Портфолиод харуулах»</b> товчоор сонгосон зүйлс портфолио сайт дээр автоматаар гарна. Доороос портфолиогийн нүүрэнд харуулах тоогоо сонго.</p>
   ${Object.entries(PUB_STATS).map(([k,[l,f]])=>`<div class="sw"><div>${l}<small>Одоо: ${(+f()).toLocaleString()}</small></div><input type="checkbox" class="tog" data-ch="pubStat" data-id="${k}" ${sel.includes(k)?'checked':''}></div>`).join('')}
   <div class="sw"><div>Нийтэлсэн зүйл<small>${sbUser?(pubErr?esc(pubErr):'Нэвтэрсэн · автоматаар шинэчлэгдэнэ'):'Supabase-ээр нэвтэрсэн үед нийтлэгдэнэ'}</small></div><span class="tag hot">${items.length}</span></div>
   ${sbUser?`<button class="btn" data-a="pubNow">Одоо нийтлэх</button>`:''}

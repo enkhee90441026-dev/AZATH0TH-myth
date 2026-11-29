@@ -4,12 +4,15 @@
    S.schemaVersion — өгөгдлийн бүтцийн хувилбар. Бүтэц өөрчлөх бүрт:
    1) SCHEMA-г 1-ээр нэмнэ, 2) MIGRATIONS-д хуучин → шинэ хэлбэрт шилжүүлэх функц нэмнэ.
    Migration ажиллахаас өмнө хуучин өгөгдлийг localStorage-д az_bak_<огноо> нэрээр нөөцөлнө (сүүлийн 3-ыг үлдээнэ). */
-const SCHEMA=2;
+const SCHEMA=3;
 const MIGRATIONS=[
  /* 0 → 1: schemaVersion талбар нэмэгдсэн. Бусад өгөгдөл өөрчлөгдөхгүй. */
  o=>o,
  /* 1 → 2: Тэмдэглэл бүр «мөч» болно — зураг, цуглуулгын хоосон жагсаалт нэмнэ. Бичвэр, огноо, сэтгэл санаа хэвээр. */
  o=>{(o.journal||[]).forEach(j=>{if(j&&!j.locked){if(!Array.isArray(j.photos))j.photos=[];if(!Array.isArray(j.cols))j.cols=[]}});return o},
+ /* 2 → 3: Амьдралын timeline (S.life)-ийг «Миний зам» (S.path)-аас үүсгэнэ; Капсул, Хүмүүс хоосон жагсаалт. S.path хэвээр үлдэнэ. */
+ o=>{if(!Array.isArray(o.life))o.life=(Array.isArray(o.path)?o.path:[]).map(p=>({id:p.id||uid(),t:p.t||'',desc:p.s||'',when:p.w||'',date:'',place:'',status:p.st==='done'?'past':p.st==='now'?'now':'goal',pub:false}));
+  if(!Array.isArray(o.capsules))o.capsules=[];if(!Array.isArray(o.people))o.people=[];return o},
 ];
 function backupRaw(raw){
  try{
@@ -56,12 +59,12 @@ function starter(){
   habits:[{id:uid(),t:'Солонгос хэл · 30 мин',days:{}},{id:uid(),t:'Дасгал эсвэл дугуй',days:{}},{id:uid(),t:'300 үг бичих',days:{}},{id:uid(),t:'Сунгалт · шпагат',days:{}}],
   links:[{id:uid(),t:'TOPIK',url:'https://www.topik.go.kr',cat:'Суралцах'},{id:uid(),t:'Obsidian',url:'https://obsidian.md',cat:'Хэрэгсэл'}],
   pomos:{},
-  money:{tx:[],goals:[{id:uid(),t:'Ширээ авах',target:300000,saved:0,ic:'🪑'}],budget:0},fit:{logs:[],body:[],wk:4},dream:[]
+  money:{tx:[],goals:[{id:uid(),t:'Ширээ авах',target:300000,saved:0,ic:'🪑'}],budget:0},fit:{logs:[],body:[],wk:4},dream:[],life:[],capsules:[],people:[]
  };
 }
 let S=starter();
 const SAMPLE=['꿈','세계','기억','노력','이야기','어둠','夢','世界'];
-function merge(o){const b=starter();o=migrate(o||{});const r=Object.assign(b,o);['path','words','myQuotes','docs','dream'].forEach(k=>{if(!Array.isArray(r[k]))r[k]=b[k]});
+function merge(o){const b=starter();o=migrate(o||{});const r=Object.assign(b,o);['path','words','myQuotes','docs','dream','life','capsules','people'].forEach(k=>{if(!Array.isArray(r[k]))r[k]=b[k]});
  if((o.v||0)<4){r.words=r.words.filter(w=>!(SAMPLE.includes(w.w)&&!w.d));r.v=4}
  r.words.forEach(normW);return r}
 /* ===== Үгийн сан: давтамжийн систем ===== */

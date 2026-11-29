@@ -875,6 +875,57 @@ table.mdt tr:nth-child(even) td{background:#ffffff05}
 }
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== Мөнгө · Бие бялдар · Мөрөөдөл ===== */
+.mz-mon{display:flex;align-items:center;gap:10px;margin-bottom:12px}.mz-mon b{font:600 13px var(--mono);letter-spacing:.06em;min-width:150px;text-align:center}
+.mz-kp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mz-k{border:1px solid var(--line2);background:linear-gradient(160deg,#120a0dcc,#050304cc);padding:12px 14px;position:relative;overflow:hidden}
+.mz-k:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--line2)}
+.mz-k.hot:before{background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.mz-k small{display:block;font:600 9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ash)}
+.mz-k b{display:block;font:800 20px var(--punk);margin:6px 0 2px;letter-spacing:.02em;word-break:break-all}
+.mz-k i{font:normal 11px var(--body);color:var(--dust)}.mz-k a{color:var(--acc);cursor:pointer;text-decoration:underline}
+.mz-bud{margin-top:8px;height:6px;cursor:pointer}
+.mz-seg{display:flex;margin-bottom:10px}.mz-seg button{flex:1}
+.mz-amt{font:800 26px var(--punk)!important;text-align:center;padding:12px!important;letter-spacing:.04em}
+.mz-qa{display:flex;gap:6px;margin:8px 0 12px;flex-wrap:wrap}
+.mz-cats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
+.mz-cats button{all:unset;cursor:pointer;border:1px solid var(--line2);padding:8px 2px;text-align:center;font:600 9px var(--mono);color:var(--ash);background:#0006;transition:.15s}
+.mz-cats button span{display:block;font-size:17px;margin-bottom:3px;color:var(--bone)}
+.mz-cats button.on{border-color:var(--acc);color:var(--bone);background:color-mix(in srgb,var(--acc) 18%,#000);box-shadow:0 0 12px color-mix(in srgb,var(--acc) 35%,transparent)}
+.mz-cr{display:flex;align-items:center;gap:10px;margin:9px 0}.mz-cr .bar{margin-top:5px}.mz-cr small{font:10px var(--mono);color:var(--ash);width:34px;text-align:right}
+.mz-ci{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line2);flex:none;background:#0008;font-size:14px}
+.mz-ch{width:100%;height:auto;display:block;overflow:visible}.mz-ax{font:13px var(--mono);fill:var(--ash)}
+.mz-goals{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.mz-goal{border:1px solid var(--line2);padding:14px;background:#0007}.mz-goal.won{border-color:var(--acc);box-shadow:inset 0 0 30px color-mix(in srgb,var(--acc) 20%,transparent)}
+.mz-gi{font-size:20px;margin-right:8px}.mz-gv{font:12px var(--mono);color:var(--ash);margin:10px 0 6px}.mz-gv b{font:800 18px var(--punk);color:var(--bone)}
+.mz-goal small{font:10px var(--mono);color:var(--ash)}
+.mz-day{margin-bottom:12px}.mz-dh{display:flex;justify-content:space-between;font:600 10px var(--mono);letter-spacing:.08em;color:var(--ash);border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:4px}
+.mz-tx{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed #ffffff0c}
+.mz-tx b{display:block;font-weight:600;font-size:13.5px}.mz-tx small{display:block;color:var(--ash);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mz-tx>span:not(.mz-ci){font:700 13px var(--mono)}
+.neg{color:var(--acc)}.pos{color:#cfd2da}
+.mz-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.mz-wd{all:unset;cursor:pointer;border:1px solid var(--line2);text-align:center;padding:8px 0;background:#0007;transition:.15s}
+.mz-wd small{display:block;font:600 9px var(--mono);color:var(--ash)}.mz-wd b{display:block;font:800 18px var(--punk);margin:2px 0}.mz-wd span{font-size:12px;color:var(--dust);min-height:14px;display:block}
+.mz-wd.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 22%,#000)}.mz-wd.on span{color:var(--bone)}
+.mz-wd.today{outline:1px dashed var(--bone);outline-offset:2px}
+.mz-split{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.mz-split div{border:1px solid var(--line2);padding:8px 12px}.mz-split small{display:block;font:9px var(--mono);color:var(--ash)}.mz-split b{font:800 16px var(--punk)}
+.mz-tb{width:100%;border-collapse:collapse;font:12px var(--mono)}.mz-tb th,.mz-tb td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center;white-space:nowrap}.mz-tb th{color:var(--ash);font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+.mz-f2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.mz-f2 .fld:nth-child(1),.mz-f2 .fld:nth-child(2),.mz-f2 .fld:nth-last-child(2),.mz-f2 .acts{grid-column:1/-1}
+.mz-board{columns:3 240px;column-gap:14px}
+.mz-dc{break-inside:avoid;margin:0 0 14px;position:relative;border:1px solid var(--line2);background:#0b0709e6;box-shadow:0 10px 30px #000a}
+.mz-dc:after{content:"";position:absolute;inset:5px;border:1px solid #ffffff10;pointer-events:none}
+.mz-dt{position:absolute;top:6px;right:6px;display:flex;gap:4px;opacity:0;transition:.2s;z-index:2}.mz-dc:hover .mz-dt{opacity:1}
+@media (hover:none){.mz-dt{opacity:.85}}
+.mz-dt .ib{width:26px;height:26px;background:#000c}
+.mz-di img{width:100%;display:block;cursor:zoom-in;filter:contrast(1.05) saturate(.85)}
+.mz-di figcaption{font:italic 15px var(--serif);padding:10px 12px;border-top:1px solid var(--line)}
+.mz-dq{padding:26px 20px 18px;text-align:center}.mz-dq .q{font:italic 500 21px/1.35 var(--serif)}.mz-dq small{display:block;margin-top:10px;font:10px var(--mono);color:var(--acc);letter-spacing:.1em}
+.mz-dq:before{content:"✠";display:block;color:var(--acc);margin-bottom:8px;text-shadow:0 0 10px var(--acc)}
+.mz-dg{padding:18px}.mz-dg b{display:block;font:800 17px/1.3 var(--punk);margin:8px 0}.mz-dg p{color:var(--dust);font-size:13px;margin:0 0 12px}
+.mz-dyr{font:600 10px var(--mono);letter-spacing:.14em;color:var(--acc);border:1px solid var(--acc);padding:2px 7px}
+.mz-dg.won{border-color:var(--acc)}.mz-dg.won b{text-decoration:line-through;text-decoration-color:var(--acc)}
+@media (max-width:760px){.mz-kp{grid-template-columns:1fr 1fr}.mz-k b{font-size:16px}.mz-cats{grid-template-columns:repeat(4,1fr)}.mz-board{columns:2 150px;column-gap:10px}.mz-dq .q{font-size:17px}}
 </style>
 </head>
 <body class="glitchfx" data-theme="blood">
@@ -906,9 +957,9 @@ table.mdt tr:nth-child(even) td{background:#ffffff05}
 const KEY='minij-ertunts-v2';
 const NAV=[
  ['home','⌂','Нүүр'],['tasks','✠','Даалгавар'],['goals','☩','Зорилго'],['journal','☾','Тэмдэглэл'],
- ['notes','❖','Хуудас'],['projects','✒','Зохиол'],['habits','▦','Хэвшил'],['links','↗','Холбоос'],['system','⚙','Тохиргоо']
+ ['notes','❖','Хуудас'],['projects','✒','Зохиол'],['habits','▦','Хэвшил'],['money','₩','Мөнгө'],['fit','⚔','Бие бялдар'],['dream','✧','Мөрөөдөл'],['links','↗','Холбоос'],['system','⚙','Тохиргоо']
 ];
-const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
+const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV'];
 const MOODS={calm:['☾','Тайван'],fire:['✦','Урам зоригтой'],joy:['♥','Баяртай'],dark:['✠','Бодлогошронгуй'],tired:['†','Ядарсан'],rage:['⚡','Бухимдсан']};
 const COLS=[['todo','Хийх'],['doing','Хийж байна'],['done','Дууссан']];
 const PSTAT={idea:'Санаа',active:'Хийгдэж буй',paused:'Түр зогссон',done:'Дууссан'};
@@ -987,12 +1038,13 @@ function starter(){
    {id:uid(),t:'Видео ба медиа',desc:'Монгол соёл, сэтгэлгээнд тулгуурласан богино видео, визуал өгүүлэмж.',status:'idea',p:5,next:'Анхны богино видеоны санааг боловсруулах'}],
   habits:[{id:uid(),t:'Солонгос хэл · 30 мин',days:{}},{id:uid(),t:'Дасгал эсвэл дугуй',days:{}},{id:uid(),t:'300 үг бичих',days:{}},{id:uid(),t:'Сунгалт · шпагат',days:{}}],
   links:[{id:uid(),t:'TOPIK',url:'https://www.topik.go.kr',cat:'Суралцах'},{id:uid(),t:'Obsidian',url:'https://obsidian.md',cat:'Хэрэгсэл'}],
-  pomos:{}
+  pomos:{},
+  money:{tx:[],goals:[{id:uid(),t:'Ширээ авах',target:300000,saved:0,ic:'🪑'}],budget:0},fit:{logs:[],body:[],wk:4},dream:[]
  };
 }
 let S=starter();
 const SAMPLE=['꿈','세계','기억','노력','이야기','어둠','夢','世界'];
-function merge(o){const b=starter();o=o||{};const r=Object.assign(b,o);['path','words','myQuotes','docs'].forEach(k=>{if(!Array.isArray(r[k]))r[k]=b[k]});
+function merge(o){const b=starter();o=o||{};const r=Object.assign(b,o);['path','words','myQuotes','docs','dream'].forEach(k=>{if(!Array.isArray(r[k]))r[k]=b[k]});
  if((o.v||0)<4){r.words=r.words.filter(w=>!(SAMPLE.includes(w.w)&&!w.d));r.v=4}
  r.words.forEach(normW);return r}
 /* ===== Үгийн сан: давтамжийн систем ===== */
@@ -1020,12 +1072,12 @@ function wDeck(){const f=ui.wl,m=ui.wm;let L=S.words.filter(w=>!f||w.l===f);
 /* ================= ХАДГАЛАЛТ ================= */
 let ref=null,lastRev='',saving=false,dirty=false,saveT=null,ro=false;
 /* Хадгалалт: үндсэн мэдээлэл нэг баримтад, үгс өдрөөр, тэмдэглэл сараар, мэдлэг тус бүрдээ тусдаа баримтад */
-const SPLIT={words:w=>w.d||'x',journal:j=>(j.date||'x').slice(0,7),notes:n=>n.id||'x',docs:d=>d.id||'x'};
+const SPLIT={words:w=>w.d||'x',journal:j=>(j.date||'x').slice(0,7),notes:n=>n.id||'x',docs:d=>d.id||'x',dream:d=>d.id||'x'};
 const segOk=b=>String(b).replace(/[^\w\-.~:@+]/g,'_')||'x';
 let lastW={},mainSplit=null,colCache={},cloudBytes=0,ready=false,pend=false;
 function checkReady(){if(ready)return;if(mainSplit===false||(mainSplit===true&&Object.keys(SPLIT).every(k=>colCache[k]))){ready=true;if(pend){pend=false;flush()}}}
 function setSync(m,txt){const el=document.getElementById('sync');el.className='sync '+m;el.querySelector('span').textContent=txt}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(flush,700);if(gistOn())gistQueue()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(flush,700);if(gistOn())gistQueue();if(sb&&sbUser){try{localStorage.setItem('az_sb_dirty','1')}catch(e){}clearTimeout(sbT);sbT=setTimeout(()=>{sbT=null;sbPush()},1200)}}
 function mainState(){const o={...S};for(const k in SPLIT)delete o[k];o.split=1;return o}
 function buckets(k){const m={};for(const it of S[k]||[]){const b=segOk(SPLIT[k](it));(m[b]=m[b]||[]).push(it)}const r={};for(const b in m)r[b]=JSON.stringify(m[b]);return r}
 async function flush(){
@@ -1064,7 +1116,7 @@ async function initStore(){
  let had=false;
  try{const s=localStorage.getItem(KEY);if(s){S=merge(JSON.parse(s));had=true}}catch(e){}
  applyPrefs();route();setSync('local','Энэ төхөөрөмжид');
- if(!(window.claude&&claude.use)){if(gistOn())gistSync();return}
+ if(!(window.claude&&claude.use)){sbInit();if(gistOn())gistSync();return}
  try{
   const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
   if(!db||!user)return;
@@ -1091,6 +1143,52 @@ async function initStore(){
   }
  }catch(e){}
 }
+
+
+/* ================= SUPABASE СИНК (сайт дээр) ================= */
+let sb=null,sbUser=null,sbBusy=false,sbDirty=false,sbT=null,sbErr='';
+const lsG=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},lsS=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const sbCfg=()=>{try{return JSON.parse(lsG('az_sb')||'{}')}catch(e){return{}}};
+function sbLib(){return new Promise((res,rej)=>{if(window.supabase&&supabase.createClient)return res();const x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';x.onload=res;x.onerror=()=>rej(new Error('lib'));document.head.appendChild(x)})}
+function sbStatus(){if(ref)return;if(sbUser&&!sbErr)setSync('cloud','Синк хийгдсэн');else if(sbUser)setSync('err',sbErr);else setSync('local','Энэ төхөөрөмжид')}
+async function sbInit(){const c=sbCfg();if(!c.url||!c.key)return;
+ try{await sbLib();sb=supabase.createClient(c.url.trim(),c.key.trim(),{auth:{persistSession:true,autoRefreshToken:true,storageKey:'az_sb_auth'}});
+  const {data}=await sb.auth.getSession();sbUser=data&&data.session?data.session.user:null;sbErr='';
+  if(sbUser)await sbPull(true)}catch(e){sb=null;sbErr='Холбогдож чадсангүй'}
+ sbStatus();if(cur()==='system')route()}
+async function sbPull(force){
+ if(!sb||!sbUser)return;if(!force&&(sbT||sbBusy))return;
+ try{const {data,error}=await sb.from('ws').select('data,rev').eq('user_id',sbUser.id).maybeSingle();if(error)throw error;
+  if(!data){await sbPush();return}
+  const mine=lsG('az_sb_rev'),dirty=lsG('az_sb_dirty')==='1';
+  if(data.rev===mine){if(dirty)await sbPush()}
+  else{if(dirty)lsS('az_bak',JSON.stringify(S));S=merge(JSON.parse(data.data));lsS('az_sb_rev',data.rev);lsS('az_sb_dirty',null);refresh()}
+  sbErr=''}catch(e){sbErr='Синк алдаа'}
+ sbStatus()}
+async function sbPush(){
+ if(!sb||!sbUser)return;if(sbBusy){sbDirty=true;return}sbBusy=true;sbDirty=false;
+ try{const rev=uid();const {error}=await sb.from('ws').upsert({user_id:sbUser.id,data:JSON.stringify(S),rev,updated_at:new Date().toISOString()});if(error)throw error;
+  lsS('az_sb_rev',rev);if(!sbDirty)lsS('az_sb_dirty',null);sbErr=''}catch(e){sbErr='Илгээж чадсангүй'}
+ sbBusy=false;sbStatus();if(sbDirty)sbPush()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sbPull()});
+window.addEventListener('focus',()=>sbPull());
+setInterval(()=>{if(document.visibilityState==='visible'&&!typing())sbPull()},25000);
+function sbPanel(){
+ if(ref)return'';const c=sbCfg();
+ return `<div class="pn studs"><h3><span class="g">⇅</span>Утас ↔ Компьютер синк</h3>
+ ${sbUser?`<p class="muted" style="font-size:12.5px;margin-top:0">Нэвтэрсэн: <b>${esc(sbUser.email||'')}</b>. Энд бичсэн бүхэн автоматаар үүлэнд хадгалагдаж, нөгөө төхөөрөмж дээрээ нээхэд шууд гарч ирнэ.</p>
+  <div class="sw"><div>Төлөв<small>${esc(sbErr||'Хэвийн')}</small></div><button class="btn" data-a="sbNow">Одоо синк хийх</button></div>
+  <button class="btn" data-a="sbOut" style="margin-top:8px">Гарах</button>`
+ :sb?`<p class="muted" style="font-size:12.5px;margin-top:0">Хоёр төхөөрөмж дээрээ <b>ижил имэйл, нууц үгээр</b> нэвтэрнэ. Эхлээд мэдээлэлтэй төхөөрөмж дээрээ нэвтэрээрэй.</p>
+  <input class="in" id="sbE" type="email" placeholder="Имэйл" autocomplete="username" style="width:100%;margin-bottom:8px">
+  <input class="in" id="sbP" type="password" placeholder="Нууц үг (6+ тэмдэгт)" autocomplete="current-password" style="width:100%;margin-bottom:8px">
+  <div class="row" style="flex-wrap:wrap;gap:8px"><button class="btn red" data-a="sbIn">Нэвтрэх</button><button class="btn" data-a="sbUp">Анх бүртгүүлэх</button></div>
+  <details class="how" style="margin-top:10px"><summary>Холболтын тохиргоо</summary><button class="btn" data-a="sbReset" style="margin-top:8px">Supabase холболтыг солих</button></details>`
+ :`<p class="muted" style="font-size:12.5px;margin-top:0">Supabase төслийнхөө <b>Project URL</b> ба <b>anon / publishable key</b>-ийг оруулна. Нэг л удаа хийнэ.</p>
+  <input class="in" id="sbU" placeholder="https://xxxx.supabase.co" value="${esc(c.url||'')}" style="width:100%;margin-bottom:8px">
+  <input class="in" id="sbK" placeholder="anon key" value="${esc(c.key||'')}" style="width:100%;margin-bottom:8px">
+  <button class="btn red" data-a="sbSave">Холбох</button>${sbErr?`<p class="muted" style="font-size:12px">${esc(sbErr)}</p>`:''}`}
+ </div>`}
 
 /* ================= ТУСЛАХ ================= */
 const $=s=>document.querySelector(s);
@@ -1131,7 +1229,7 @@ $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeModal()});
 function cur(){const h=location.hash.slice(1);return NAV.some(n=>n[0]===h)?h:'home'}
 function go(p){if(location.hash.slice(1)!==p)location.hash=p;else route()}
 window.addEventListener('hashchange',()=>route(true));
-function renderNav(){const c=cur();$('#nav').innerHTML=NAV.map(([k,g,l],i)=>`<button class="${k===c?'on':''}" data-go="${k}" title="${l}"><span class="g">${g}</span><span>${l}</span><span class="kbd">${(i+1)%10}</span></button>`).join('')}
+function renderNav(){const c=cur();$('#nav').innerHTML=NAV.map(([k,g,l],i)=>`<button class="${k===c?'on':''}" data-go="${k}" title="${l}"><span class="g">${g}</span><span>${l}</span><span class="kbd">${i<10?(i+1)%10:''}</span></button>`).join('')}
 function route(nav){
  try{cancelAnimationFrame(gAnim)}catch(e){}
  const c=cur();renderNav();
@@ -1154,7 +1252,7 @@ document.addEventListener('change',e=>{if(e.target.id==='wImg'){const max=(IMG_L
 
 /* ================= ХЭСГҮҮД ================= */
 const V={};
-const head=(key,k,t,p,r='')=>{const i=NAV.findIndex(n=>n[0]===key);return `<div class="sh"><div><div class="k"><b>${ROMAN[i]} / X</b>${k}</div><h2>${t}</h2>${p?`<p>${p}</p>`:''}</div><div class="r">${r}</div></div>`};
+const head=(key,k,t,p,r='')=>{const i=NAV.findIndex(n=>n[0]===key);return `<div class="sh"><div><div class="k"><b>${ROMAN[i]} / ${ROMAN[NAV.length-1]}</b>${k}</div><h2>${t}</h2>${p?`<p>${p}</p>`:''}</div><div class="r">${r}</div></div>`};
 
 V.home=()=>{
  const h=new Date().getHours();
@@ -1307,6 +1405,7 @@ V.system=()=>head('system','Өөрийнхөөрөө тохируул','Тохи
   <div class="row" style="margin-bottom:10px"><input class="in" id="myQ" placeholder="Өөрийн ишлэлээ бич (Enter)"></div>
   <div class="qlist">${S.myQuotes.map(q=>`<div class="li"><div class="t">${esc(q.t)}</div><button class="ib" data-a="delQ" data-id="${q.id}">✕</button></div>`).join('')||'<div class="empty" style="padding:14px">Одоогоор хоосон байна</div>'}</div>
  </div>
+ ${sbPanel()}
  <div class="pn studs"><h3><span class="g">⛁</span>Өгөгдөл</h3>
   <p class="muted" style="font-size:12.5px;margin-top:0">${ref?'Бүх мэдээлэл таны claude.ai бүртгэлд хувийн байдлаар хадгалагдаж, төхөөрөмж хооронд автоматаар синк хийгдэнэ. Өөр хэн ч харах боломжгүй.':gistOn()?'Мэдээлэл энэ хөтөчид болон таны GitHub-ийн хувийн Gist-д хадгалагдаж, төхөөрөмж хооронд синк хийгдэнэ.':'Одоогоор зөвхөн энэ хөтөч дээр хадгалагдаж байна. Төхөөрөмж хооронд синк хийхийг хүсвэл доорх «Синк ба AI» хэсгийг тохируулаарай.'}</p>
   <div class="sw"><div>Хадгалсан хэмжээ<small>Үгс өдрөөр, тэмдэглэл сараар тусдаа хадгалагддаг тул хязгаар бараг байхгүй</small></div><span class="tag hot">${Math.max(1,Math.round((cloudBytes||JSON.stringify(S).length)/1024))} KB</span></div>
@@ -1398,6 +1497,13 @@ const A={
  scan:(_,el)=>{S.scan=el.checked;applyPrefs();save()},
  exp:async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));toast('Нөөц хуулагдлаа')}catch(e){$('#imp').style.display='block';$('#impT').value=JSON.stringify(S);$('#impT').select();toast('Доорх текстийг гараар хуулна уу')}},
  impShow:()=>{$('#imp').style.display='block';$('#impT').value=''},
+ sbSave:async()=>{const u=($('#sbU').value||'').trim(),k=($('#sbK').value||'').trim();if(!/^https:\/\/.+/.test(u)||k.length<20){toast('URL эсвэл key буруу байна');return}lsS('az_sb',JSON.stringify({url:u,key:k}));toast('Холбож байна…');await sbInit();if(sb)toast('Холбогдлоо. Одоо нэвтэрнэ үү');route()},
+ sbReset:()=>{lsS('az_sb',null);sb=null;sbUser=null;route()},
+ sbIn:async()=>{const e=$('#sbE').value.trim(),p=$('#sbP').value;if(!e||!p){toast('Имэйл, нууц үгээ бичнэ үү');return}const {data,error}=await sb.auth.signInWithPassword({email:e,password:p});if(error){toast(/confirm/i.test(error.message)?'Имэйлээ баталгаажуулаагүй байна':'Имэйл эсвэл нууц үг буруу');return}sbUser=data.user;await sbPull(true);toast('Нэвтэрлээ');route()},
+ sbUp:async()=>{const e=$('#sbE').value.trim(),p=$('#sbP').value;if(!e||p.length<6){toast('Нууц үг 6-аас дээш тэмдэгт байна');return}const {data,error}=await sb.auth.signUp({email:e,password:p});if(error){toast(error.message);return}if(!data.session){toast('Имэйл рүү ирсэн линкээр баталгаажуулаад Нэвтрэх дарна уу');return}sbUser=data.user;await sbPull(true);toast('Бүртгэл үүслээ');route()},
+ sbOut:async()=>{try{await sb.auth.signOut()}catch(e){}sbUser=null;lsS('az_sb_rev',null);lsS('az_sb_dirty',null);sbStatus();route()},
+ sbNow:async()=>{if(lsG('az_sb_dirty')==='1')await sbPush();else await sbPull(true);toast(sbErr||'Синк хийгдлээ')},
+
  imp:()=>{try{const o=JSON.parse($('#impT').value);if(!o||!Array.isArray(o.tasks))throw 0;S=merge(o);applyPrefs();save();route();toast('Амжилттай сэргээлээ')}catch(e){toast('Нөөцийн формат буруу байна')}},
  reset:(_,b)=>confirmDel(b,()=>{S=starter();applyPrefs();save();route();toast('Шинээр эхэллээ')}),
  pomoGo:()=>pomoToggle(),pomoReset:()=>{pomoStop();pomo.left=pomo.len;paintPomo()},
@@ -2501,6 +2607,182 @@ function syncPanel(){
 }
 
 initFX();
+/* ================= МӨНГӨ · БИЕ БЯЛДАР · МӨРӨӨДӨЛ ================= */
+const WON=n=>'₩'+Math.round(+n||0).toLocaleString('ko-KR');
+const numIn=v=>+(String(v||'').replace(/[^\d.\-]/g,''))||0;
+const OUTC=[['food','🍜','Хоол'],['rent','⌂','Түрээс'],['bus','🚇','Тээвэр'],['shop','🛒','Дэлгүүр'],['study','✎','Хичээл'],['home','🛏','Гэр ахуй'],['fun','✦','Зугаа'],['health','✚','Эрүүл мэнд'],['phone','☏','Утас, интернэт'],['other','·','Бусад']];
+const INC=[['pay','₩','Цалин'],['part','⚒','Part-time'],['gift','✉','Гэрээс, бэлэг'],['oth','·','Бусад']];
+const catOf=(t,c)=>(t==='in'?INC:OUTC).find(x=>x[0]===c)||['other','·','Бусад'];
+const ymOf=(off=0)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+off);return d.toISOString().slice(0,7)};
+const ymLbl=ym=>{const [y,m]=ym.split('-');return `${y} оны ${+m}-р сар`};
+function ensX(){
+ if(!S.money||typeof S.money!=='object')S.money={};const M=S.money;
+ if(!Array.isArray(M.tx))M.tx=[];if(!Array.isArray(M.goals))M.goals=[{id:uid(),t:'Ширээ авах',target:300000,saved:0,ic:'🪑'}];if(M.budget==null)M.budget=0;
+ if(!S.fit||typeof S.fit!=='object')S.fit={};const F=S.fit;
+ if(!Array.isArray(F.logs))F.logs=[];if(!Array.isArray(F.body))F.body=[];if(F.wk==null)F.wk=4;
+ if(!Array.isArray(S.dream))S.dream=[];
+}
+/* SVG графикууд */
+function lineSVG(pts,opt={}){
+ if(pts.length<1)return '<div class="empty">Мэдээлэл алга</div>';
+ const W=600,H=opt.h||180,P=28,ys=pts.map(p=>p.y),mn=Math.min(...ys),mx=Math.max(...ys),rg=mx-mn||1;
+ const X=i=>pts.length===1?W/2:P+i*(W-2*P)/(pts.length-1),Y=v=>H-P-(v-mn)/rg*(H-2*P);
+ const line=pts.map((p,i)=>`${X(i).toFixed(1)},${Y(p.y).toFixed(1)}`).join(' ');
+ const area=`${X(0)},${H-P} ${line} ${X(pts.length-1)},${H-P}`;
+ const step=Math.ceil(pts.length/6);
+ return `<svg class="mz-ch" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="mzg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".35"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs>
+ ${[0,.5,1].map(f=>`<line x1="${P}" x2="${W-P}" y1="${P+f*(H-2*P)}" y2="${P+f*(H-2*P)}" stroke="#ffffff14"/><text x="2" y="${P+f*(H-2*P)-4}" class="mz-ax">${+(mx-f*rg).toFixed(1)}</text>`).join('')}
+ <polygon points="${area}" fill="url(#mzg)"/><polyline points="${line}" fill="none" stroke="var(--acc)" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
+ ${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.y)}" r="4" fill="#050304" stroke="var(--acc)" stroke-width="2" vector-effect="non-scaling-stroke"/>${i%step===0||i===pts.length-1?`<text x="${X(i)}" y="${H-8}" text-anchor="middle" class="mz-ax">${esc(p.x)}</text>`:''}`).join('')}</svg>`;
+}
+function barsSVG(rows){ /* rows:[{x,a,b}] a=орлого b=зарлага */
+ const W=600,H=170,P=24,mx=Math.max(1,...rows.flatMap(r=>[r.a,r.b])),bw=(W-2*P)/rows.length;
+ return `<svg class="mz-ch" viewBox="0 0 ${W} ${H}">${rows.map((r,i)=>{const x=P+i*bw,ha=(r.a/mx)*(H-2*P),hb=(r.b/mx)*(H-2*P);
+  return `<rect x="${x+bw*.18}" y="${H-P-ha}" width="${bw*.3}" height="${ha}" fill="#cfd2da" opacity=".55"/><rect x="${x+bw*.52}" y="${H-P-hb}" width="${bw*.3}" height="${hb}" fill="var(--acc)"/><text x="${x+bw/2}" y="${H-6}" text-anchor="middle" class="mz-ax">${esc(r.x)}</text>`}).join('')}
+ <line x1="${P}" x2="${W-P}" y1="${H-P}" y2="${H-P}" stroke="#ffffff22"/></svg>`;
+}
+const kpi=(l,v,s='',hot)=>`<div class="mz-k ${hot?'hot':''}"><small>${l}</small><b>${v}</b>${s?`<i>${s}</i>`:''}</div>`;
+
+/* ---------- МӨНГӨ ---------- */
+V.money=()=>{ensX();const M=S.money,ym=ymOf(ui.mOff||0);
+ const tx=M.tx.filter(t=>(t.d||'').slice(0,7)===ym).sort((a,b)=>b.d<a.d?-1:b.d>a.d?1:0);
+ const inc=tx.filter(t=>t.type==='in').reduce((s,t)=>s+t.amt,0),out=tx.filter(t=>t.type!=='in').reduce((s,t)=>s+t.amt,0);
+ const byC={};tx.filter(t=>t.type!=='in').forEach(t=>byC[t.cat]=(byC[t.cat]||0)+t.amt);
+ const cats=Object.entries(byC).sort((a,b)=>b[1]-a[1]);const mxC=cats.length?cats[0][1]:1;
+ const days=new Date(+ym.slice(0,4),+ym.slice(5),0).getDate(),isCur=!(ui.mOff||0),dayN=isCur?new Date().getDate():days;
+ const six=[...Array(6)].map((_,i)=>{const k=ymOf((ui.mOff||0)-5+i);const L=M.tx.filter(t=>(t.d||'').slice(0,7)===k);return{x:+k.slice(5)+'-р',a:L.filter(t=>t.type==='in').reduce((s,t)=>s+t.amt,0),b:L.filter(t=>t.type!=='in').reduce((s,t)=>s+t.amt,0)}});
+ const ty=ui.mType||'out',C=ty==='in'?INC:OUTC,sc=ui.mCat&&C.some(c=>c[0]===ui.mCat)?ui.mCat:C[0][0];
+ const groups={};tx.forEach(t=>(groups[t.d]=groups[t.d]||[]).push(t));
+ const bud=+M.budget||0;
+ return head('money','Алт ба цус','Мөнгө','Орсон, гарсан вон бүрээ бүртгэ. Хуримтлал бол ирээдүйн өөрт өгөх бэлэг.',`<button class="btn" data-a="mGoalNew">+ Хуримтлалын зорилго</button>`)+
+ `<div class="mz-mon"><button class="ib" data-a="mOff" data-id="-1">‹</button><b>${ymLbl(ym)}</b><button class="ib" data-a="mOff" data-id="1" ${isCur?'disabled':''}>›</button></div>
+ <div class="mz-kp">${kpi('Орлого',WON(inc))}${kpi('Зарлага',WON(out),'Өдөрт дунджаар '+WON(out/Math.max(1,dayN)),true)}${kpi('Үлдэгдэл',WON(inc-out),inc?Math.round((inc-out)/inc*100)+'% хэмнэсэн':'')}${kpi('Сарын төсөв',bud?WON(bud):'—',bud?(out>bud?'Хэтэрсэн '+WON(out-bud):'Үлдсэн '+WON(bud-out)):'<a data-a="mBud">Тогтоох</a>')}</div>
+ ${bud?`<div class="bar mz-bud" data-a="mBud" title="Төсөв засах"><i style="width:${Math.min(100,out/bud*100)}%;${out>bud?'filter:hue-rotate(-20deg) saturate(2)':''}"></i></div>`:''}
+ <div class="grid g2" style="margin-top:14px">
+ <div class="pn studs"><h3><span class="g">✚</span>Шинэ бүртгэл</h3>
+  <div class="seg mz-seg"><button class="${ty==='out'?'on':''}" data-a="mType" data-id="out">− Зарлага</button><button class="${ty==='in'?'on':''}" data-a="mType" data-id="in">+ Орлого</button></div>
+  <input class="in mz-amt" id="mAmt" inputmode="numeric" placeholder="₩ 0" autocomplete="off">
+  <div class="mz-qa">${[1000,5000,10000,50000].map(v=>`<button class="chip" data-a="mQuick" data-id="${v}">+${v.toLocaleString('ko-KR')}</button>`).join('')}</div>
+  <div class="mz-cats">${C.map(([k,g,l])=>`<button class="${k===sc?'on':''}" data-a="mCat" data-id="${k}"><span>${g}</span>${l}</button>`).join('')}</div>
+  <div class="row" style="gap:8px"><input class="in" id="mNote" placeholder="Тэмдэглэл (заавал биш)" style="flex:1"><input class="in" id="mDate" type="date" value="${isCur?TODAY():ym+'-01'}" style="width:150px"></div>
+  <button class="btn red" data-a="mAdd" style="width:100%;margin-top:10px">Бүртгэх</button></div>
+ <div class="pn studs"><h3><span class="g">◔</span>Юунд зарцуулав</h3>
+  ${cats.length?cats.map(([c,v])=>{const k=catOf('out',c);return `<div class="mz-cr"><span class="mz-ci">${k[1]}</span><div style="flex:1"><div class="row" style="justify-content:space-between"><span>${k[2]}</span><b>${WON(v)}</b></div><div class="bar"><i style="width:${v/mxC*100}%"></i></div></div><small>${out?Math.round(v/out*100):0}%</small></div>`}).join(''):'<div class="empty">Энэ сард зарлага бүртгээгүй байна</div>'}
+  <div class="lbl" style="margin:16px 0 4px">Сүүлийн 6 сар · <span style="color:#cfd2da">■ орлого</span> <span style="color:var(--acc)">■ зарлага</span></div>${barsSVG(six)}</div>
+ </div>
+ <div class="pn studs" style="margin-top:14px"><h3><span class="g">☩</span>Хуримтлалын зорилго</h3>
+  <div class="mz-goals">${M.goals.map(g=>{const p=g.target?Math.min(100,Math.round(g.saved/g.target*100)):0;return `<div class="mz-goal ${p>=100?'won':''}"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><span class="mz-gi">${esc(g.ic||'✦')}</span><b>${esc(g.t)}</b></div><button class="ib" data-a="mGoalEd" data-id="${g.id}" title="Засах">✎</button></div>
+   <div class="mz-gv"><b>${WON(g.saved)}</b> / ${WON(g.target)}</div><div class="bar" style="height:9px"><i style="width:${p}%"></i></div>
+   <div class="row" style="justify-content:space-between;margin-top:8px"><small>${p>=100?'✠ Биелсэн!':p+'% · дутуу '+WON(g.target-g.saved)}${g.by?' · '+esc(g.by)+' хүртэл':''}</small><div class="row" style="gap:6px"><button class="chip" data-a="mGoalAdd" data-id="${g.id}|-1">−</button><button class="chip on" data-a="mGoalAdd" data-id="${g.id}|1">+ Нэмэх</button></div></div></div>`}).join('')||'<div class="empty">Зорилго нэмээрэй</div>'}</div></div>
+ <div class="pn studs" style="margin-top:14px"><h3><span class="g">☰</span>Гүйлгээ · ${tx.length}</h3>
+  ${Object.keys(groups).map(d=>{const L=groups[d],net=L.reduce((s,t)=>s+(t.type==='in'?t.amt:-t.amt),0);return `<div class="mz-day"><div class="mz-dh"><span>${fmtD(d)} · ${WDS[new Date(d+'T00:00').getDay()]}</span><span class="${net<0?'neg':'pos'}">${net<0?'−':'+'}${WON(Math.abs(net))}</span></div>
+   ${L.map(t=>{const k=catOf(t.type,t.cat);return `<div class="mz-tx"><span class="mz-ci">${k[1]}</span><div style="flex:1;min-width:0"><b>${k[2]}</b>${t.note?`<small>${esc(t.note)}</small>`:''}</div><span class="${t.type==='in'?'pos':'neg'}">${t.type==='in'?'+':'−'}${WON(t.amt)}</span><button class="ib" data-a="mDel" data-id="${t.id}" title="Устгах">✕</button></div>`}).join('')}</div>`}).join('')||'<div class="empty">Гүйлгээ алга. Дээрээс эхний бүртгэлээ хий.</div>'}
+ </div>`;
+};
+
+/* ---------- БИЕ БЯЛДАР ---------- */
+const FK={str:['⚔','Хүч'],bike:['⚙','Дугуй'],run:['➶','Гүйлт'],stretch:['☽','Сунгалт · шпагат'],dance:['♪','Бүжиг'],other:['✦','Бусад']};
+const BM=[['w','Жин','кг'],['waist','Бүсэлхий','см'],['chest','Цээж','см'],['arm','Гар','см'],['thigh','Гуя','см'],['split','Шпагат газраас','см']];
+const wkStart=(d=new Date())=>{const x=new Date(d);const k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);return dkey(x)};
+V.fit=()=>{ensX();const F=S.fit,logs=[...F.logs].sort((a,b)=>b.d<a.d?-1:b.d>a.d?1:0);
+ const ws=wkStart(),wk=[...Array(7)].map((_,i)=>{const d=new Date(ws+'T00:00');d.setDate(d.getDate()+i);return dkey(d)});
+ const trained=new Set(F.logs.map(l=>l.d)),wkN=wk.filter(d=>trained.has(d)).length;
+ const ym=TODAY().slice(0,7),km=F.logs.filter(l=>(l.d||'').slice(0,7)===ym).reduce((s,l)=>s+(+l.km||0),0),mins=F.logs.filter(l=>(l.d||'').slice(0,7)===ym).reduce((s,l)=>s+(+l.min||0),0);
+ const body=[...F.body].sort((a,b)=>a.d<b.d?-1:1),met=ui.fMet||'w',mm=BM.find(b=>b[0]===met);
+ const pts=body.filter(b=>b[met]!==''&&b[met]!=null&&!isNaN(+b[met])).map(b=>({x:fmtD(b.d),y:+b[met]}));
+ const lastW=[...body].reverse().find(b=>+b.w),firstW=body.find(b=>+b.w);
+ let st=0;{const wkset=new Set(F.logs.map(l=>wkStart(new Date(l.d+'T00:00'))));let d=new Date(ws+'T00:00');if(wkN<1)d.setDate(d.getDate()-7);while(wkset.has(dkey(d))){st++;d.setDate(d.getDate()-7)}}
+ const pr={};F.logs.filter(l=>l.kind==='str'&&l.name&&+l.kg).forEach(l=>{const k=l.name.trim().toLowerCase();if(!pr[k]||+l.kg>pr[k].kg)pr[k]={n:l.name,kg:+l.kg,d:l.d}});
+ const splits=body.filter(b=>b.split!==''&&b.split!=null&&!isNaN(+b.split));
+ return head('fit','Махан бие бол зэвсэг','Бие бялдар','Дасгал, дугуй, сунгалт бүрээ бүртгэ. Бие чинь хийсэн бүхнийг чинь санадаг.',`<button class="btn" data-a="fBody">+ Хэмжээ</button><button class="btn red" data-a="fLog">+ Дасгал</button>`)+
+ `<div class="mz-kp">${kpi('Энэ долоо хоног',wkN+' / '+F.wk,wkN>=F.wk?'✠ Зорилго биелсэн':'Дахиад '+(F.wk-wkN)+' өдөр',wkN>=F.wk)}${kpi('Дугуй, гүйлт · энэ сар',(+km.toFixed(1))+' км',mins?mins+' минут хөдөлсөн':'')}${kpi('Жин',lastW?(+lastW.w)+' кг':'—',lastW&&firstW&&lastW!==firstW?((lastW.w-firstW.w>0?'+':'')+(+(lastW.w-firstW.w).toFixed(1))+' кг эхнээс'):'')}${kpi('Цуваа',st+' долоо хоног','Тасралтгүй дасгал хийсэн')}</div>
+ <div class="pn studs" style="margin-top:14px"><h3><span class="g">▦</span>Энэ долоо хоног</h3>
+  <div class="mz-wk">${wk.map(d=>{const L=F.logs.filter(l=>l.d===d);return `<button class="mz-wd ${L.length?'on':''} ${d===TODAY()?'today':''}" data-a="fLog" data-id="${d}"><small>${WDS[new Date(d+'T00:00').getDay()]}</small><b>${+d.slice(8)}</b><span>${L.map(l=>FK[l.kind]?FK[l.kind][0]:'✦').join('')||'+'}</span></button>`}).join('')}</div>
+  <div class="sw" style="margin-top:10px"><div>Долоо хоногийн зорилт<small>Хэдэн өдөр дасгал хийх вэ</small></div><div class="chips">${[2,3,4,5,6].map(n=>`<button class="chip ${F.wk==n?'on':''}" data-a="fWk" data-id="${n}">${n}</button>`).join('')}</div></div></div>
+ <div class="grid g2" style="margin-top:14px">
+ <div class="pn studs"><h3><span class="g">⚔</span>Сүүлийн дасгалууд</h3>
+  ${logs.slice(0,ui.fAll?999:12).map(l=>{const k=FK[l.kind]||FK.other;const bits=[l.sets&&l.reps?l.sets+'×'+l.reps:l.reps?l.reps+' удаа':'',+l.kg?l.kg+' кг':'',+l.km?l.km+' км':'',+l.min?l.min+' мин':''].filter(Boolean).join(' · ');
+   return `<div class="mz-tx" data-a="fLogEd" data-id="${l.id}" style="cursor:pointer"><span class="mz-ci">${k[0]}</span><div style="flex:1;min-width:0"><b>${esc(l.name||k[1])}</b><small>${fmtD(l.d)} · ${bits||k[1]}${l.note?' · '+esc(l.note):''}</small></div></div>`}).join('')||'<div class="empty">Эхний дасгалаа бүртгээрэй</div>'}
+  ${logs.length>12&&!ui.fAll?`<button class="btn ghost" data-a="fAll" style="width:100%;margin-top:8px">Бүгдийг харах · ${logs.length}</button>`:''}</div>
+ <div class="pn studs"><h3><span class="g">♛</span>Хувийн рекорд</h3>
+  ${Object.values(pr).sort((a,b)=>b.kg-a.kg).slice(0,8).map(p=>`<div class="mz-cr"><span class="mz-ci">⚔</span><div style="flex:1">${esc(p.n)}<small style="display:block;color:var(--ash);font:10px var(--mono)">${fmtD(p.d)}</small></div><b>${p.kg} кг</b></div>`).join('')||'<div class="empty">Жинтэй дасгал бүртгэхэд энд рекорд чинь гарна</div>'}
+  ${splits.length?`<div class="lbl" style="margin:16px 0 6px">Шпагатын явц</div><div class="mz-split"><div><small>Эхэнд</small><b>${+splits[0].split} см</b></div><span>→</span><div><small>Одоо</small><b>${+splits[splits.length-1].split} см</b></div><div><small>Газарт хүртэл</small><b>${Math.max(0,+splits[splits.length-1].split)} см</b></div></div>`:''}</div>
+ </div>
+ <div class="pn studs" style="margin-top:14px"><h3><span class="g">◈</span>Биеийн хэмжээ</h3>
+  <div class="chips" style="margin-bottom:10px">${BM.map(([k,l])=>`<button class="chip ${met===k?'on':''}" data-a="fMet" data-id="${k}">${l}</button>`).join('')}</div>
+  ${pts.length?lineSVG(pts):`<div class="empty">${mm[1]} бүртгээгүй байна. Сард нэг удаа “+ Хэмжээ” дарж тэмдэглээрэй.</div>`}
+  ${body.length?`<div style="overflow-x:auto;margin-top:12px"><table class="mz-tb"><tr><th>Огноо</th>${BM.map(b=>`<th>${b[1]}</th>`).join('')}<th></th></tr>${[...body].reverse().map(b=>`<tr><td>${fmtD(b.d)}</td>${BM.map(([k])=>`<td>${b[k]!==''&&b[k]!=null?esc(b[k]):'·'}</td>`).join('')}<td><button class="ib" data-a="fBodyEd" data-id="${b.id}">✎</button></td></tr>`).join('')}</table></div>`:''}
+ </div>`;
+};
+
+/* ---------- МӨРӨӨДЛИЙН САМБАР ---------- */
+async function dreamImg(f){
+ const url=URL.createObjectURL(f);const img=new Image();img.src=url;await img.decode();
+ const M=820,sc=Math.min(1,M/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');
+ c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+ let q=.8,d=c.toDataURL('image/jpeg',q);while(d.length>200000&&q>.4){q-=.1;d=c.toDataURL('image/jpeg',q)}return d;
+}
+V.dream=()=>{ensX();const D=S.dream,f=ui.dF||'all',L=D.filter(x=>f==='all'||x.type===f);
+ return head('dream','Харанхуйд асах гэрэл','Мөрөөдөл','Хүсдэг амьдрал, хүрэх газар, болох хүнээ нэг ханан дээр өлгө. Өдөр бүр харж бай.',`<label class="btn" style="cursor:pointer">+ Зураг<input type="file" id="dImg" accept="image/*" multiple hidden></label><button class="btn" data-a="dQuote">+ Ишлэл</button><button class="btn red" data-a="dGoal">+ Мөрөөдөл</button>`)+
+ `<div class="chips" style="margin-bottom:14px">${[['all','Бүгд'],['img','Зураг'],['goal','Мөрөөдөл'],['quote','Ишлэл']].map(([k,l])=>`<button class="chip ${f===k?'on':''}" data-a="dF" data-id="${k}">${l} · ${k==='all'?D.length:D.filter(x=>x.type===k).length}</button>`).join('')}</div>
+ ${L.length?`<div class="mz-board">${L.map(x=>{
+  const tools=`<div class="mz-dt"><button class="ib" data-a="dMove" data-id="${x.id}|-1" title="Урагш">‹</button><button class="ib" data-a="dMove" data-id="${x.id}|1" title="Хойш">›</button><button class="ib" data-a="dEd" data-id="${x.id}" title="Засах">✎</button></div>`;
+  if(x.type==='img')return `<figure class="mz-dc mz-di">${tools}<img src="${x.src}" alt="" loading="lazy" data-a="dView" data-id="${x.id}">${x.t?`<figcaption>${esc(x.t)}</figcaption>`:''}</figure>`;
+  if(x.type==='quote')return `<figure class="mz-dc mz-dq">${tools}<div class="q">“${esc(x.t)}”</div>${x.s?`<small>— ${esc(x.s)}</small>`:''}</figure>`;
+  return `<figure class="mz-dc mz-dg ${x.done?'won':''}">${tools}<span class="mz-dyr">${esc(x.by||'∞')}</span><b>${esc(x.t)}</b>${x.why?`<p>${esc(x.why)}</p>`:''}<button class="chip ${x.done?'on':''}" data-a="dDone" data-id="${x.id}">${x.done?'✠ Биелсэн':'Биелүүлэх'}</button></figure>`;
+ }).join('')}</div>`:`<div class="empty" style="padding:48px 20px">Самбар хоосон байна.<br>Хүсдэг өрөө, хот, сургууль, бие бялдар… юу ч байсан зургаа нэм.</div>`}`;
+};
+
+Object.assign(A,{
+ mOff:id=>{ui.mOff=Math.min(0,(ui.mOff||0)+ +id);route()},
+ mType:id=>{ui.mType=id;ui.mCat='';route()},
+ mCat:id=>{ui.mCat=id;const a=$('#mAmt').value,n=$('#mNote').value,d=$('#mDate').value;route();$('#mAmt').value=a;$('#mNote').value=n;$('#mDate').value=d},
+ mQuick:id=>{const e=$('#mAmt');e.value=(numIn(e.value)+ +id).toLocaleString('ko-KR')},
+ mAdd:()=>{ensX();const amt=numIn($('#mAmt').value);if(amt<=0){toast('Дүнгээ оруулна уу');$('#mAmt').focus();return}
+  const ty=ui.mType||'out',C=ty==='in'?INC:OUTC,cat=ui.mCat&&C.some(c=>c[0]===ui.mCat)?ui.mCat:C[0][0];
+  S.money.tx.push({id:uid(),d:$('#mDate').value||TODAY(),type:ty,amt,cat,note:$('#mNote').value.trim()});save();route();toast((ty==='in'?'+':'−')+WON(amt)+' бүртгэгдлээ')},
+ mDel:(id,b)=>confirmDel(b,()=>{S.money.tx=S.money.tx.filter(t=>t.id!==id);save();route()}),
+ mBud:()=>openForm('Сарын төсөв',[{k:'b',label:'Сард зарцуулах дээд хэмжээ (₩)',type:'number',ph:'800000',opt:true}],{b:S.money.budget||''},o=>{S.money.budget=numIn(o.b)}),
+ mGoalNew:()=>openForm('Хуримтлалын зорилго',[{k:'t',label:'Юунд хуримтлуулах вэ',ph:'Ширээ авах'},{k:'target',label:'Зорилтот дүн (₩)',type:'number',ph:'300000'},{k:'saved',label:'Одоо байгаа (₩)',type:'number',opt:true},{k:'ic',label:'Дүрс (emoji)',ph:'🪑'},{k:'by',label:'Хэзээ хүртэл',ph:'2027 оны 3-р сар'}],{},o=>{ensX();S.money.goals.push({id:uid(),t:o.t,target:numIn(o.target),saved:numIn(o.saved),ic:o.ic||'✦',by:o.by})}),
+ mGoalEd:id=>{const g=S.money.goals.find(x=>x.id===id);if(!g)return;openForm('Зорилго засах',[{k:'t',label:'Нэр'},{k:'target',label:'Зорилтот дүн (₩)',type:'number'},{k:'saved',label:'Хуримтлуулсан (₩)',type:'number'},{k:'ic',label:'Дүрс'},{k:'by',label:'Хэзээ хүртэл'}],g,o=>{Object.assign(g,{t:o.t,target:numIn(o.target),saved:numIn(o.saved),ic:o.ic||'✦',by:o.by})},()=>{S.money.goals=S.money.goals.filter(x=>x.id!==id)})},
+ mGoalAdd:id=>{const [gid,sg]=id.split('|'),g=S.money.goals.find(x=>x.id===gid);if(!g)return;openForm(sg>0?g.t+' · нэмэх':g.t+' · хасах',[{k:'a',label:'Дүн (₩)',type:'number',ph:'10000'}],{},o=>{const was=g.saved;g.saved=Math.max(0,g.saved+(sg>0?1:-1)*numIn(o.a));if(was<g.target&&g.saved>=g.target)setTimeout(()=>toast('✠ '+g.t+' — зорилго биеллээ!'),300)})},
+ fWk:id=>{S.fit.wk=+id;save();route()},
+ fMet:id=>{ui.fMet=id;route()},
+ fAll:()=>{ui.fAll=1;route()},
+ fLog:(id,b,e)=>{const d=typeof id==='string'&&/^\d{4}-/.test(id)?id:TODAY();fForm({d,kind:ui.fLastK||'str'})},
+ fLogEd:id=>{const l=S.fit.logs.find(x=>x.id===id);if(l)fForm(l)},
+ fBody:()=>bForm({d:TODAY()}),
+ fBodyEd:id=>{const b=S.fit.body.find(x=>x.id===id);if(b)bForm(b)},
+ dF:id=>{ui.dF=id;route()},
+ dQuote:()=>openForm('Ишлэл',[{k:'t',label:'Ишлэл',type:'textarea',ph:'Чи хэн болохоо өөрөө сонгоно.'},{k:'s',label:'Хэний үг',opt:true}],{},o=>{ensX();S.dream.push({id:uid(),type:'quote',t:o.t,s:o.s})}),
+ dGoal:()=>openForm('Мөрөөдөл',[{k:'t',label:'Мөрөөдөл',ph:'Японд магистр сурах'},{k:'by',label:'Хэзээ',ph:'2030',opt:true},{k:'why',label:'Яагаад чамд чухал вэ',type:'textarea',opt:true}],{},o=>{ensX();S.dream.push({id:uid(),type:'goal',t:o.t,by:o.by,why:o.why})}),
+ dEd:id=>{const x=S.dream.find(y=>y.id===id);if(!x)return;const del=()=>{S.dream=S.dream.filter(y=>y.id!==id)};
+  if(x.type==='img')openForm('Зураг',[{k:'t',label:'Тайлбар',opt:true}],x,o=>{x.t=o.t},del);
+  else if(x.type==='quote')openForm('Ишлэл',[{k:'t',label:'Ишлэл',type:'textarea'},{k:'s',label:'Хэний үг',opt:true}],x,o=>{x.t=o.t;x.s=o.s},del);
+  else openForm('Мөрөөдөл',[{k:'t',label:'Мөрөөдөл'},{k:'by',label:'Хэзээ',opt:true},{k:'why',label:'Яагаад чухал вэ',type:'textarea',opt:true}],x,o=>{Object.assign(x,o)},del)},
+ dMove:id=>{const [i,dir]=id.split('|'),D=S.dream,k=D.findIndex(x=>x.id===i),j=k+ +dir;if(k<0||j<0||j>=D.length)return;[D[k],D[j]]=[D[j],D[k]];save();route()},
+ dDone:id=>{const x=S.dream.find(y=>y.id===id);if(!x)return;x.done=!x.done;save();route();if(x.done)toast('✠ Мөрөөдөл биеллээ!')},
+ dView:id=>{const x=S.dream.find(y=>y.id===id);if(!x)return;$('#md').innerHTML=`<img src="${x.src}" style="width:100%;display:block">${x.t?`<p style="font:italic 18px var(--serif);margin:12px 0 0">${esc(x.t)}</p>`:''}<div class="acts"><span class="sp"></span><button class="btn" onclick="closeModal()">Хаах</button></div>`;$('#ov').classList.add('show')},
+});
+function fForm(l){const isNew=!l.id;
+ openForm(isNew?'Шинэ дасгал':'Дасгал засах',[
+  {k:'kind',label:'Төрөл',type:'select',opts:Object.entries(FK).map(([k,v])=>[k,v[0]+' '+v[1]])},
+  {k:'name',label:'Дасгалын нэр',ph:'Түлхэлт, суулт, дугуй…',opt:true},
+  {k:'sets',label:'Сет',type:'number',opt:true},{k:'reps',label:'Давталт',type:'number',opt:true},
+  {k:'kg',label:'Жин (кг)',type:'number',opt:true},{k:'km',label:'Зай (км)',type:'number',opt:true},
+  {k:'min',label:'Хугацаа (мин)',type:'number',opt:true},{k:'d',label:'Огноо',type:'date'},
+  {k:'note',label:'Тэмдэглэл',opt:true}],l,
+  o=>{ensX();ui.fLastK=o.kind;if(isNew)S.fit.logs.push({id:uid(),...o,d:o.d||TODAY()});else Object.assign(l,o);toast('Дасгал бүртгэгдлээ ⚔')},
+  isNew?null:()=>{S.fit.logs=S.fit.logs.filter(x=>x.id!==l.id)});
+ $('#fm').classList.add('mz-f2')}
+function bForm(b){const isNew=!b.id;
+ openForm(isNew?'Биеийн хэмжээ':'Хэмжээ засах',[{k:'d',label:'Огноо',type:'date'},...BM.map(([k,l,u])=>({k,label:l+' ('+u+')',type:'number',opt:true}))],b,
+  o=>{ensX();const r={...o};BM.forEach(([k])=>{r[k]=r[k]===''?'':+r[k]});if(isNew)S.fit.body.push({id:uid(),...r,d:r.d||TODAY()});else Object.assign(b,r)},
+  isNew?null:()=>{S.fit.body=S.fit.body.filter(x=>x.id!==b.id)});
+ $('#fm').classList.add('mz-f2')}
+document.addEventListener('change',async e=>{if(e.target.id!=='dImg')return;const fs=[...e.target.files].filter(f=>/^image\//.test(f.type));if(!fs.length)return;toast('Зураг боловсруулж байна…');
+ ensX();for(const f of fs.slice(0,8)){try{S.dream.push({id:uid(),type:'img',src:await dreamImg(f),t:''})}catch(err){toast('Энэ зургийг уншиж чадсангүй')}}save();route();toast(fs.length+' зураг нэмэгдлээ')});
+
 initStore();
 showIntro();
 initAI();

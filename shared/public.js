@@ -17,7 +17,7 @@
    return `<p>${inl(b).replace(/\n/g,'<br>')}</p>`}).join('');
  }
  const strip=s=>String(s||'').replace(/[#>*_`\[\]]/g,'').replace(/\s+/g,' ').trim();
- const KL={writing:'Зохиол',page:'Хуудас',dream:'Мөрөөдөл'};
+ const KL={writing:'Зохиол',page:'Хуудас',dream:'Мөрөөдөл',moment:'Дурсамж'};
  let ITEMS=[];
  function openItem(id){
   const it=ITEMS.find(x=>x.id===id);if(!it||typeof ov==='undefined')return;const cv=safeImg(it.cover);
@@ -40,6 +40,7 @@
   if(Array.isArray(stats)&&stats.length){const home=document.querySelector('#v-home .grid.g4');if(home){const g=document.createElement('div');g.className='grid g4 live-stats';g.style.marginTop='14px';
    g.innerHTML=stats.map(s=>`<div class="pn studs stat"><span class="lbl">${E(s.label)}</span><b>${E((+s.value||0).toLocaleString())}</b><small>Workspace-аас шууд</small></div>`).join('');home.after(g)}}
   section(document.getElementById('v-writing'),'Workspace-аас',ITEMS.filter(x=>x.kind==='writing'||x.kind==='page'));
+  section(document.getElementById('v-media'),'Дурсамж',ITEMS.filter(x=>x.kind==='moment'));
   section(document.getElementById('v-media'),'Мөрөөдлийн самбар',ITEMS.filter(x=>x.kind==='dream'));
  });
 })();

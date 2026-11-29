@@ -931,3 +931,58 @@ body.locked #gate{display:grid;place-items:center;min-height:100vh;padding:24px 
 .gate-err{color:var(--glow);font-size:12.5px}
 .gate-link{all:unset;cursor:pointer;font:600 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dust);margin-top:4px}
 .gate-link:hover{color:var(--bone)}
+
+/* ===== Дурсамжийн альбом ===== */
+.mo-bar{gap:8px;flex-wrap:wrap;margin-bottom:14px}.mo-bar .chips{margin:0}
+.mo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.mo-tile{position:relative;aspect-ratio:1;overflow:hidden;cursor:pointer;border:1px solid var(--line2);background:#0b0709;transition:transform .2s,border-color .2s}
+.mo-tile:hover{transform:translateY(-2px);border-color:var(--acc)}
+.mo-tile img{width:100%;height:100%;object-fit:cover;display:block}
+.mo-tile.txt{background:linear-gradient(160deg,color-mix(in srgb,var(--mc) 18%,#0b0709),#050304);padding:14px}
+.mo-tile.txt p{margin:0;font:500 13px/1.6 var(--serif);color:var(--ash);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.mo-tbig{display:grid;place-items:center;height:100%;font-size:42px;opacity:.7}
+.mo-cap{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(0deg,#000d,transparent)}
+.mo-cap b{display:block;font:700 13px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mo-cap small{font:600 9.5px var(--mono);color:var(--ash);letter-spacing:.06em}
+.mo-n{position:absolute;top:6px;right:6px;font:700 10px var(--mono);background:#000a;padding:2px 6px;border:1px solid var(--line2)}
+.mo-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.mo-cal small{text-align:center;font:600 9px var(--mono);color:var(--dust)}
+.mo-cd{all:unset;position:relative;aspect-ratio:1;border:1px solid var(--line);background:#0006;cursor:pointer;overflow:hidden}
+.mo-cd b{position:absolute;top:4px;left:6px;font:700 12px var(--mono);z-index:2;text-shadow:0 1px 3px #000}
+.mo-cd.has{border-color:color-mix(in srgb,var(--mc) 70%,transparent)}.mo-cd.t{outline:1px dashed var(--bone);outline-offset:-3px}
+.mo-cd i{position:absolute;right:4px;bottom:4px;font:700 9px var(--mono);background:var(--acc);color:#000;padding:0 4px;z-index:2}
+.mo-cbg{position:absolute;inset:0;background:center/cover no-repeat;opacity:.8}
+.mo-yr{font:700 34px var(--goth);margin:18px 0 4px;color:var(--acc)}.mo-yr:first-child{margin-top:0}
+.mo-mo{font:600 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ash);margin:12px 0 6px}
+.mo-tl{display:flex;gap:12px;align-items:center;padding:8px;border-left:2px solid var(--mc);margin:0 0 6px 6px;cursor:pointer;background:#0004}
+.mo-tl:hover{background:#ffffff08}.mo-tl img,.mo-tl0{width:54px;height:54px;object-fit:cover;flex:none;border:1px solid var(--line2)}
+.mo-tl0{display:grid;place-items:center;font-size:22px}.mo-tl b{display:block}.mo-tl small{color:var(--ash);font-size:11.5px}
+#mmap{height:min(62vh,560px);border:1px solid var(--line2);background:#0b0709}
+.mo-pin i{display:block;width:14px;height:14px;transform:rotate(45deg);background:var(--acc);border:2px solid #fff;box-shadow:0 0 10px var(--acc)}
+.mo-pop{cursor:pointer;min-width:140px}.mo-pop img{width:100%;height:90px;object-fit:cover;display:block;margin-bottom:6px}.mo-pop b{display:block}.mo-pop small{color:#666}
+.mo-ed{margin-top:12px}
+.mo-ph{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.mo-th{position:relative;width:86px;height:86px}.mo-th img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;border:1px solid var(--line2)}
+.mo-th .ib{position:absolute;top:2px;right:2px;width:22px;height:22px;font-size:10px;background:#000c}
+.mo-add{width:86px;height:86px;border:1px dashed var(--line2);display:grid;place-content:center;text-align:center;cursor:pointer;color:var(--ash)}
+.mo-add span{font-size:24px;line-height:1}.mo-add small{font:600 9px var(--mono)}
+.mo-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.mo-rec{display:flex;align-items:center;gap:10px}.mo-rec i{width:10px;height:10px;border-radius:50%;background:var(--acc);animation:blink 1s infinite}.mo-rec b{font:700 16px var(--mono)}
+.wave{display:flex;align-items:center;gap:8px}.wave svg{flex:1;height:40px;min-width:0}.wave rect{fill:#ffffff40}.wave rect.on{fill:var(--acc)}
+.mo-vid{width:100%;max-height:260px;background:#000;border:1px solid var(--line2)}
+.mo-emb{width:100%;border:0;margin-top:4px}.mo-emb.sp{height:80px}.mo-emb.yt{aspect-ratio:16/9;height:auto}
+.mo-lockv{text-align:center;padding:40px 20px}.mo-lk{font-size:54px}
+.mo-otd .sp{flex:1}.mo-otd h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mo-otdl{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.mo-otdi{display:flex;gap:10px;align-items:center;min-width:240px;cursor:pointer;border:1px solid var(--line2);padding:8px;background:#0006}
+.mo-otdi img{width:64px;height:64px;object-fit:cover}.mo-otdi b{display:block;margin-top:4px}
+.mo-full{text-align:center}.mo-full img{max-width:100%;max-height:78vh;display:block;margin:0 auto 10px}
+.mp-miss{opacity:.35}
+#cine{position:fixed;inset:0;z-index:300;background:#000;color:#fff}
+.cn-st,.cn-im{position:absolute;inset:0}.cn-im{background:center/contain no-repeat;opacity:0;transform:scale(1.02);transition:opacity 1.2s,transform 6s linear}
+.cn-im.in{opacity:1;transform:scale(1.09)}
+.cn-cap{position:absolute;left:24px;bottom:24px;text-shadow:0 2px 8px #000}.cn-cap b{display:block;font:700 26px var(--goth)}.cn-cap small{font:600 11px var(--mono);letter-spacing:.1em}
+.cn-ttl{position:absolute;top:20px;left:24px;font:600 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.cn-ctl{position:absolute;top:14px;right:14px;display:flex;gap:6px}
+.cn-mus{position:absolute;right:14px;bottom:14px;width:300px;height:80px;border:0;opacity:.85}.cn-mus.yt{width:1px;height:1px;opacity:0}
+@media (max-width:860px){.mo-row{grid-template-columns:1fr}.mo-grid{grid-template-columns:repeat(3,1fr);gap:4px}.mo-cap{padding:16px 6px 5px}.mo-cap b{font-size:11px}.cn-mus{width:calc(100% - 28px)}}
+.mo-tile.txt p{max-height:calc(100% - 46px)}
+@media (max-width:860px){.mo-tile.txt{padding:8px}.mo-tile.txt p{font-size:11px;-webkit-line-clamp:3}}

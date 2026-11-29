@@ -1,0 +1,50 @@
+# AZATH0TH · Долоо хоног бүрийн автомат нөөц.
+# Энэ файлыг ХУВИЙН (private) «azath0th-backups» репогийн .github/workflows/backup.yml болгон хуулна.
+# Secrets: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (Settings → Secrets and variables → Actions).
+name: AZATH0TH backup
+on:
+  schedule:
+    - cron: "23 18 * * 6"   # Ням гараг 03:23 (Сөүлийн цагаар)
+  workflow_dispatch:
+    inputs:
+      media:
+        description: "Зураг, дуу, видеог zip болгож Release-д хавсаргах"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Өгөгдлийг JSON болгох
+        run: node backup.mjs
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backups
+          git diff --cached --quiet || git commit -m "backup $(date -u +%F)"
+          git push
+      - name: Медиа (сарын эхний долоо хоногт эсвэл гараар)
+        if: ${{ github.event_name == 'schedule' || inputs.media }}
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          MANUAL: ${{ inputs.media }}
+        run: |
+          if [ "$MANUAL" != "true" ] && [ "$(date -u +%-d)" -gt 7 ]; then echo "Энэ долоо хоногт медиа нөөцлөхгүй"; exit 0; fi
+          node backup.mjs --media
+          if [ ! -d media ]; then echo "Медиа алга"; exit 0; fi
+          TAG="media-$(date -u +%Y-%m-%d)"
+          zip -qr "$TAG.zip" media
+          gh release create "$TAG" "$TAG.zip" --title "Медиа нөөц $(date -u +%Y-%m)" --notes "Supabase Storage (memories, public) — $(date -u +%F)"

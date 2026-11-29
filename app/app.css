@@ -1026,3 +1026,7 @@ body.locked #gate{display:grid;place-items:center;min-height:100vh;padding:24px 
 .ai-out{margin-top:6px;min-height:20px;max-height:55vh;overflow:auto}.ai-wait{animation:blink 1.2s infinite}
 .rm-row{gap:6px;flex-wrap:wrap;align-items:center;margin:-4px 0 10px;font:600 11px var(--mono);color:var(--ash)}.rm-row .sp{flex:1}
 .rm-sub{padding-left:14px;border-left:1px solid var(--line2);margin-bottom:6px}
+
+/* ===== Экспорт ===== */
+.ex-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ex-grid .btn{justify-content:center;text-align:center}
+@media (max-width:560px){.ex-grid{grid-template-columns:1fr}}

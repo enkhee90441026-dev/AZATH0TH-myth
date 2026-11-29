@@ -122,7 +122,7 @@ function sideHTML(d){
   <button class="btn" style="width:100%;margin-top:14px" data-a="delDoc">Тэмдэглэл устгах</button>`;
  }else{
   body=`<p class="muted sm-note" style="margin-top:0">Муза энэ ертөнцийн бүх тэмдэглэлийн нэрс, одоогийн тэмдэглэл, түүнтэй холбогдсон тэмдэглэлүүдийг ой санамж болгон уншиж хариулна.</p>
-  ${!SMP?(HOSTED?'<div class="empty">Муза claude.ai дээр нээгдсэн үед ажиллана.</div>':'<div class="empty">Муза ажиллуулахын тулд <button class="btn sm" data-go="system">Тохиргоо → Синк ба AI</button> хэсэгт Anthropic API түлхүүрээ оруулна уу.</div>'):`
+  ${!SMP?(HOSTED?'<div class="empty">Муза claude.ai дээр нээгдсэн үед ажиллана.</div>':'<div class="empty">Муза ажиллуулахын тулд нэвтэрсэн байх шаардлагатай.</div>'):`
   <div class="mgrid"><button class="btn sm" data-a="muse" data-id="check">⚖ Зөрчил шалгах</button><button class="btn sm" data-a="muse" data-id="next">➜ Дараагийн үзэгдэл</button><button class="btn sm" data-a="muse" data-id="style">✒ Найруулга сайжруулах</button><button class="btn sm" data-a="muse" data-id="deepen">◈ Гүнзгийрүүлэх</button></div>
   <div class="row" style="margin-top:8px"><input class="in" id="museQ" placeholder="Музагаас асуух… (Enter)" value="${esc(ui.museQ||'')}"></div>
   ${ui.museBusy?`<div class="scanning"><i></i>Ертөнцийн ой санамжийг уншиж байна…<button class="btn sm" data-a="museStop" style="margin-left:auto">Зогсоох</button></div>`:''}

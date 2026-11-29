@@ -36,6 +36,8 @@ function gateInit(){
  return new Promise(async res=>{
   gateDone=res;
   try{
+   /* Офлайн бөгөөд энэ төхөөрөмж дээр өмнө нь нэвтэрсэн бол шууд нээнэ (PWA) */
+   if(!navigator.onLine&&lsG('az_sb_auth')){try{await gateClient();const {data}=await sb.auth.getSession();if(data&&data.session)sbUser=data.session.user}catch(e){}gateOpen();return}
    if(!await gateClient()){gateShow('cfg');return}
    const {data}=await sb.auth.getSession();
    if(data&&data.session){sbUser=data.session.user;gateOpen();return}

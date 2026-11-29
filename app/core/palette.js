@@ -2,7 +2,7 @@
    Энгийн (classic) script: бүх файл index.html-д заасан дарааллаар нэг глобал орчинд ачаалагдана. */
 /* командын цонх */
 let palIx=0,palItems=[];
-const CMDS=()=>[
+let CMDS=()=>[
  ...NAV.map(([k,g,l])=>({g,l:l+' хэсэг рүү очих',f:()=>go(k)})),
  {g:'+',l:'Шинэ даалгавар',f:A.newTask},{g:'☾',l:'Шинэ тэмдэглэл',f:()=>A.newJournal()},{g:'❖',l:'Шинэ мэдлэг',f:A.newNote},
  {g:'☩',l:'Шинэ зорилго',f:A.newGoal},{g:'◈',l:'Шинэ төсөл',f:A.newProj},{g:'↗',l:'Шинэ холбоос',f:A.newLink},

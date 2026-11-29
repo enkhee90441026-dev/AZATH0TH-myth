@@ -50,13 +50,11 @@ Object.assign(A,{
   route()},
  ghSync:async()=>{await gistSync();route()},
  ghOff:()=>{if(!confirm('Gist синкийг салгах уу? Энэ төхөөрөмж дээрх өгөгдөл хэвээр үлдэнэ, Gist ч устахгүй.'))return;[GTOK,GID,GSEEN].forEach(k=>LS.set(k,''));setSync('local','Энэ төхөөрөмжид');route()},
- aiSave:()=>{const i=$('#aiKey'),k=i?i.value.trim():'';if(!/^sk-ant-/.test(k)){toast('Anthropic API түлхүүр sk-ant- гэж эхэлнэ');return}LS.set(AKEY,k);enableLocalAI();route();toast('Claude AI асаалттай')},
- aiOff:()=>{LS.set(AKEY,'');enableLocalAI();route();toast('API түлхүүр устгагдлаа')},
-});
+ });
 function syncPanel(){
  if(HOSTED)return '';
- const gid=LS.get(GID),ak=LS.get(AKEY);
- return `<div class="pn studs"><h3><span class="g">☁</span>Синк ба AI</h3>
+ const gid=LS.get(GID);
+ return `<div class="pn studs"><h3><span class="g">☁</span>GitHub Gist синк</h3>
   <p class="muted" style="font-size:12.5px;margin-top:0">Хуудсыг claude.ai-гаас гадуур (GitHub Pages, Vercel, өөрийн домэйн) нээсэн үед төхөөрөмж хооронд синк хийх, AI ашиглахын тулд энд тохируулна. Түлхүүрүүд зөвхөн энэ хөтөчид хадгалагдах бөгөөд нөөц хуулбар, Gist-д ордоггүй.</p>
   <div class="lbl" style="margin:12px 0 8px">GitHub Gist синк</div>
   ${gistOn()?`<div class="sw"><div>Холбогдсон<small>${gid?'Хувийн Gist · '+esc(gid.slice(0,8))+'…':'Gist үүсээгүй байна'}${gLast?' · сүүлд '+new Date(gLast).toLocaleTimeString():''}</small></div><span class="tag hot">ON</span></div>
@@ -67,13 +65,6 @@ function syncPanel(){
    <p>2. <b>Account permissions → Gists → Read and write</b> эрхийг л сонгоно (өөр эрх хэрэггүй). Хугацааг өөрөө сонгоно.</p>
    <p>3. Үүссэн token-оо энд буулгаж <b>Холбох</b>-ыг дарна. Өгөгдөл тань таны GitHub бүртгэлийн хувийн (secret) Gist-д хадгалагдана.</p>
    <p>Өөр төхөөрөмж дээр ижил token-оо оруулахад тэр Gist-ийг өөрөө олж, мэдээллээ татна.</p></details>
-  <div class="orn">✦</div>
-  <div class="lbl" style="margin-bottom:8px">Claude AI · Муза (зохиолын туслах)</div>
-  ${ak?`<div class="sw"><div>API түлхүүр хадгалагдсан<small>${esc(ak.slice(0,10))}…${esc(ak.slice(-4))} · ${AI_MODEL}</small></div><button class="btn sm" data-a="aiOff">Устгах</button></div>`
-  :`<div class="row" style="gap:6px"><input class="in" id="aiKey" type="password" autocomplete="off" placeholder="sk-ant-…"><button class="btn sm red" data-a="aiSave">Хадгалах</button></div>`}
-  <details class="how" style="margin-top:10px"><summary>API түлхүүр хэрхэн авах вэ?</summary>
-   <p>1. <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com → API keys</a> дээр шинэ түлхүүр үүсгэнэ.</p>
-   <p>2. Billing хэсэгт кредит нэмж, <b>сарын зарцуулалтын хязгаар</b> тогтоогоорой. Хэрэглэсэн хэмжээгээрээ төлбөр гарна.</p>
-   <p>3. Түлхүүр энэ хөтөчид л хадгалагдана. Бусадтай хуваалцдаг компьютер дээр бүү оруул.</p></details>
+  <p class="muted" style="font-size:12px;margin:12px 0 0">✦ AI туслах ба Муза одоо Supabase Edge Function-аар ажиллана — Claude API түлхүүр энэ хөтөчид хадгалагддаггүй.</p>
  </div>`;
 }

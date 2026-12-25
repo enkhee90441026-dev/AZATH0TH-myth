@@ -44,8 +44,8 @@ Deno.serve(async (req) => {
       if (!cs || req.headers.get("x-cron-secret") !== cs) return json({ error: "unauthorized" }, 401);
       await vapid();
       const { data: rows } = await admin.from("reminders").select("user_id,tz,prefs,last_sent");
-      let total = 0;
-      for (const r of rows || []) {
+      let total = 0, failed = 0;
+      for (const r of rows || []) try {
         const lp = localParts(r.tz || "Asia/Seoul");
         const { data: w } = await admin.from("ws").select("data").eq("user_id", r.user_id).maybeSingle();
         let S: any = {};
@@ -57,8 +57,8 @@ Deno.serve(async (req) => {
         const last = { ...(r.last_sent || {}) };
         for (const m of msgs) last[m.type] = lp.date;
         await admin.from("reminders").update({ last_sent: last }).eq("user_id", r.user_id);
-      }
-      return json({ ok: true, sent: total });
+      } catch (e) { failed++; console.error("reminder failed", String((e as Error)?.message || e)); } // нэг хүний буруу тохиргоо бусдыг зогсоохгүй
+      return json({ ok: true, sent: total, failed });
     }
     if (body.action === "test") {
       const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");

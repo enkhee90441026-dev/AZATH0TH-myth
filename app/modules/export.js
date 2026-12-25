@@ -36,7 +36,7 @@ function parseCSV(t){t=t.replace(/^﻿/,'');const rows=[];let row=[],cell='',q=f
 /* ---------- Markdown ---------- */
 const slug=s=>String(s||'').replace(/[\\/:*?"<>|#\n\r\t]+/g,'-').replace(/\s+/g,' ').trim().slice(0,60)||'нэргүй';
 function fm(o){return '---\n'+Object.entries(o).filter(([,v])=>v!==undefined&&v!==''&&!(Array.isArray(v)&&!v.length)).map(([k,v])=>k+': '+(typeof v==='object'?JSON.stringify(v):String(v).replace(/\n/g,' '))).join('\n')+'\n---\n'}
-function parseMD(t){const m=/^---\n([\s\S]*?)\n---\n?/.exec(t);const meta={};let body=t;
+function parseMD(t){t=String(t||'').replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');const m=/^---\n([\s\S]*?)\n---\n?/.exec(t);const meta={};let body=t;
  if(m){body=t.slice(m[0].length);m[1].split('\n').forEach(l=>{const i=l.indexOf(':');if(i<1)return;const k=l.slice(0,i).trim(),v=l.slice(i+1).trim();try{meta[k]=/^[\[{]/.test(v)?JSON.parse(v):v}catch(e){meta[k]=v}})}
  let title='';const h=/^# (.*)\n?/.exec(body);if(h){title=h[1].trim();body=body.slice(h[0].length).replace(/^\n/,'')}return {meta,title,body}}
 function mdFiles(){const F=[],used=new Set(),uniq=p=>{let q=p,i=2;while(used.has(q))q=p.replace(/\.md$/,`-${i++}.md`);used.add(q);return q};
@@ -89,7 +89,7 @@ document.addEventListener('change',async e=>{if(e.target.id!=='exIn')return;cons
   if(/\.json$/i.test(f.name)||f.type==='application/json'){let o=JSON.parse(await f.text());if(o&&o.tables&&Array.isArray(o.tables.ws)&&o.tables.ws[0])o=o.tables.ws[0].data; /* автомат нөөцийн файл */
    if(!o||!Array.isArray(o.tasks))throw new Error('json');
    if(!confirm('JSON нөөцөөр одоогийн бүх өгөгдлийг солих уу? (Одоогийн төлөв az_bak_import нэрээр нөөцлөгдөнө)'))return;
-   try{localStorage.setItem('az_bak_import',JSON.stringify(S))}catch(_){}S=merge(o);applyPrefs();save();route();toast('JSON-оос сэргээлээ')}
+   if(!bakOr())return;S=merge(o);applyPrefs();save();route();toast('JSON-оос сэргээлээ')}
   else if(/\.zip$/i.test(f.name)){const r=importMD(await unzipFiles(await f.arrayBuffer()));save();route();toast(`Markdown: ${r.add} шинэ, ${r.upd} шинэчилсэн`)}
   else if(/\.md$/i.test(f.name)){const r=importMD([{name:'pages/'+f.name,text:await f.text()}]);save();route();toast(`Markdown: ${r.add} шинэ, ${r.upd} шинэчилсэн`)}
   else if(/\.csv$/i.test(f.name)){const r=importCSV(await f.text());if(!r)throw new Error('csv');save();route();toast(`${r.kind}: ${r.add} мөр нэмэгдлээ`)}

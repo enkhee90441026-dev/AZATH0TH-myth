@@ -97,7 +97,18 @@ const segOk=b=>String(b).replace(/[^\w\-.~:@+]/g,'_')||'x';
 let lastW={},mainSplit=null,colCache={},cloudBytes=0,ready=false,pend=false;
 function checkReady(){if(ready)return;if(mainSplit===false||(mainSplit===true&&Object.keys(SPLIT).every(k=>colCache[k]))){ready=true;if(pend){pend=false;flush()}}}
 function setSync(m,txt){const el=document.getElementById('sync');el.className='sync '+m;el.querySelector('span').textContent=txt}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(flush,700);if(gistOn())gistQueue();if(sb&&sbUser){try{localStorage.setItem('az_sb_dirty','1')}catch(e){}clearTimeout(sbT);sbT=setTimeout(()=>{sbT=null;sbPush()},1200)}if(typeof pubQueue==='function')pubQueue();if(typeof moAfterSave==='function')moAfterSave()}
+/* Төхөөрөмж дээр бичих. Зай дүүрвэл хуучин нөөцүүдийг хуучнаас нь эхэлж чөлөөлнө; тэгээд ч багтахгүй бол чимээгүй өнгөрөхгүй, хэлнэ. */
+let lsFull=false;
+function persist(){const raw=JSON.stringify(S);
+ for(;;){try{localStorage.setItem(KEY,raw);lsFull=false;return true}catch(e){
+  const old=Object.keys(localStorage).filter(k=>/^az_bak_/.test(k)).sort()[0];
+  if(old){localStorage.removeItem(old);continue}
+  if(!lsFull){lsFull=true;setTimeout(()=>toast('⚠ Энэ төхөөрөмжийн хадгалах зай дүүрлээ. Тохиргоо → Экспортоор нөөцлөөрэй'),50)}
+  return false}}}
+/* Бүх өгөгдлийг солихын өмнөх нөөц. Багтахгүй бол false — тэр үед солих үйлдлийг хийхгүй. */
+function bakState(k,raw){try{localStorage.setItem(k,raw||JSON.stringify(S));return true}catch(e){return false}}
+const bakOr=()=>bakState('az_bak_import')||(toast('Нөөц хийх зай алга. Эхлээд «⇩ Бүгд · JSON»-оор татаж авна уу'),false);
+function save(){persist();clearTimeout(saveT);saveT=setTimeout(flush,700);if(gistOn())gistQueue();if(!HOSTED)lsS('az_sb_dirty','1');if(sb&&sbUser){clearTimeout(sbT);sbT=setTimeout(()=>{sbT=null;sbPush()},1200)}if(typeof pubQueue==='function')pubQueue();if(typeof moAfterSave==='function')moAfterSave()}
 function mainState(){const o={...S};for(const k in SPLIT)delete o[k];o.split=1;return o}
 function buckets(k){const m={};for(const it of S[k]||[]){const b=segOk(SPLIT[k](it));(m[b]=m[b]||[]).push(it)}const r={};for(const b in m)r[b]=JSON.stringify(m[b]);return r}
 async function flush(){
@@ -131,10 +142,11 @@ function applyCol(k){
  if(JSON.stringify(S[k])===JSON.stringify(arr))return false;
  S[k]=k==='words'?arr.map(normW):arr;return true;
 }
-function refresh(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}applyPrefs();if(!modalOpen()&&!typing()&&!(ui.sess&&cur()==='words'))route()}
+function refresh(){persist();applyPrefs();if(!modalOpen()&&!typing()&&!(ui.sess&&cur()==='words'))route()}
 async function initStore(){
- let had=false;
+ let had=false;sbOwner();
  try{const s=localStorage.getItem(KEY);if(s){S=merge(JSON.parse(s));had=true}}catch(e){}
+ if(!had)sbFresh=JSON.stringify(S);
  applyPrefs();route();setSync('local','Энэ төхөөрөмжид');
  if(!(window.claude&&claude.use)){sbInit();if(gistOn())gistSync();return}
  try{

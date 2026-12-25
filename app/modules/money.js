@@ -6,7 +6,7 @@ const numIn=v=>+(String(v||'').replace(/[^\d.\-]/g,''))||0;
 const OUTC=[['food','🍜','Хоол'],['rent','⌂','Түрээс'],['bus','🚇','Тээвэр'],['shop','🛒','Дэлгүүр'],['study','✎','Хичээл'],['home','🛏','Гэр ахуй'],['fun','✦','Зугаа'],['health','✚','Эрүүл мэнд'],['phone','☏','Утас, интернэт'],['other','·','Бусад']];
 const INC=[['pay','₩','Цалин'],['part','⚒','Part-time'],['gift','✉','Гэрээс, бэлэг'],['oth','·','Бусад']];
 const catOf=(t,c)=>(t==='in'?INC:OUTC).find(x=>x[0]===c)||['other','·','Бусад'];
-const ymOf=(off=0)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+off);return d.toISOString().slice(0,7)};
+const ymOf=(off=0)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+off);return dkey(d).slice(0,7)};
 const ymLbl=ym=>{const [y,m]=ym.split('-');return `${y} оны ${+m}-р сар`};
 function ensX(){
  if(!S.money||typeof S.money!=='object')S.money={};const M=S.money;

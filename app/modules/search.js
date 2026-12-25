@@ -10,7 +10,7 @@ function srchIndex(){const R=[],add=(sec,t,text,date,tags,f)=>R.push({sec,t:Stri
  S.tasks.forEach(x=>add('task',x.t,[x.tag,x.note].join(' '),x.due,x.tag?[x.tag]:[],()=>A.editTask(x.id)));
  S.journal.forEach(j=>{if(!moOpen(j))return;add('moment',j.t||fmtD(j.date),[j.body,j.place,moCols(j).join(' '),(j.people||[]).map(id=>(pFind(id)||{}).name).join(' ')].join(' '),j.date,tagsOf(j.body||''),()=>A.jOpen(j.id))});
  S.notes.forEach(n=>{if(n.trashed)return;add('page',n.t,n.body,(n.u?dkey(new Date(n.u)):''),(n.tags||'').split(',').map(s=>s.trim()).filter(Boolean),()=>A.pgOpen(n.id))});
- (S.docs||[]).forEach(d=>add('doc',d.t,d.body,d.u?dkey(new Date(d.u)):'',tagsOf(d.body||''),()=>A.openDoc(d.id)));
+ (S.docs||[]).forEach(d=>add('doc',d.t,d.body,d.u?dkey(new Date(d.u)):'',tagsOf(d.body||''),()=>docView(d)));
  S.projects.forEach(p=>add('proj',p.t,[p.desc,p.next].join(' '),p.due,[],()=>go('projects')));
  S.goals.forEach(g=>add('goal',g.t,(g.steps||[]).map(s=>s.t).join(' '),'',[],()=>go('goals')));
  (S.people||[]).forEach(p=>add('people',p.name,[p.who,p.metPlace,p.contact,(p.notes||[]).map(n=>n.t).join(' ')].join(' '),p.metDate,[],()=>A.pOpen(p.id)));
@@ -21,6 +21,10 @@ function srchIndex(){const R=[],add=(sec,t,text,date,tags,f)=>R.push({sec,t:Stri
  (S.capsules||[]).forEach(c=>{if(capOpen(c))add('capsule',c.t||'Ирээдүйн өөртөө',c.body,c.openAt,[],()=>go('capsule'))});
  S.links.forEach(l=>add('link',l.t,[l.url,l.cat].join(' '),'',l.cat?[l.cat]:[],()=>go('links')));
  return R}
+/* Бичих самбарыг хассан тул олдсон зохиолыг унших цонхонд нээнэ */
+function docView(d){$('#md').innerHTML=`<h3>✒ ${esc(d.t||'Гарчиггүй')}</h3><div class="md-view" style="max-height:62vh;overflow:auto">${md(d.body||'',null)||'<p class="muted">Хоосон</p>'}</div>
+ <div class="acts"><button class="btn" id="dvC">Хуулах</button><span class="sp"></span><button class="btn red" id="dvX">Хаах</button></div>`;$('#ov').classList.add('show');$('#dvX').onclick=closeModal;
+ $('#dvC').onclick=async()=>{try{await navigator.clipboard.writeText((d.t?'# '+d.t+'\n\n':'')+(d.body||''));toast('Хууллаа')}catch(e){toast('Хуулж чадсангүй')}}}
 function srchRun(raw){let q=raw.trim().toLowerCase(),sec='',tag='',date='';
  q=q.replace(/(?:^|\s)in:(\S+)/,(m,s)=>{sec=SRCH_ALIAS[s]||'';return ' '}).replace(/(?:^|\s)#(\S+)/,(m,t)=>{tag=t;return ' '}).replace(/(?:^|\s)(\d{4}(?:-\d{2}(?:-\d{2})?)?)(?=\s|$)/,(m,d)=>{date=d;return ' '}).trim();
  const words=q.split(/\s+/).filter(Boolean);

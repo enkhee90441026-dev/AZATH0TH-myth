@@ -6,7 +6,9 @@
  const base=C.supabaseUrl.replace(/\/+$/,'')+'/rest/v1/',H=/^sb_/.test(C.supabaseAnonKey)?{apikey:C.supabaseAnonKey}:{apikey:C.supabaseAnonKey,Authorization:'Bearer '+C.supabaseAnonKey};
  const get=q=>fetch(base+q,{headers:H}).then(r=>r.ok?r.json():[]).catch(()=>[]);
  const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const safeImg=u=>/^(data:image\/(png|jpe?g|webp|gif);base64,|https:\/\/)/i.test(u||'')?u:'';
+ /* CSS url('…') дотор ч орох тул хашилт, хаалт, зай, мөр таслалтгүй болгоно */
+ const safeImg=u=>{u=String(u||'');if(/^data:image\/(png|jpe?g|webp|gif);base64,[a-z0-9+\/=]+$/i.test(u))return u;
+  if(!/^https:\/\//i.test(u))return '';try{return new URL(u).href.replace(/['"()\\\s]/g,c=>'%'+c.charCodeAt(0).toString(16).padStart(2,'0'))}catch(e){return ''}};
  /* Энгийн, аюулгүй Markdown: эхлээд бүгдийг escape хийгээд дараа нь цөөн тэмдэглэгээг хөрвүүлнэ */
  function mdLite(src){
   const inl=s=>E(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(m,a,b)=>E(b||a));
@@ -23,7 +25,7 @@
   const it=ITEMS.find(x=>x.id===id);if(!it||typeof ov==='undefined')return;const cv=safeImg(it.cover);
   md.innerHTML=`<button class="x" id="x" aria-label="Хаах">✕</button>${cv?`<div class="shot"><img src="${E(cv)}" alt="" style="width:100%;height:100%;object-fit:cover"></div>`:''}
    <div class="mb"><span class="tag hot">${KL[it.kind]||''}</span><h3>${E(it.title)}</h3><div class="live-md">${mdLite(it.body)||'<p class="muted">—</p>'}</div></div>`;
-  ov.classList.add('show');const x=document.getElementById('x');if(x)x.onclick=()=>ov.classList.remove('show');
+  openOv(it.title);
  }
  document.addEventListener('click',e=>{const c=e.target.closest('[data-live]');if(c)openItem(c.dataset.live)});
  document.addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest&&e.target.closest('[data-live]');if(c)openItem(c.dataset.live)}});

@@ -4,6 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AZATH0TH — Портфолио</title>
+<meta name="description" content="Зохиолч, вэб дизайнер, контент бүтээгч. Замын-Үүдээс гаралтай, одоо Сөүлд суралцаж буй AZATH0TH-ийн төсөл, бичвэр, медиа бүтээлүүд.">
+<link rel="canonical" href="https://enkhee90441026-dev.github.io/AZATH0TH-myth/">
+<link rel="icon" type="image/png" sizes="64x64" href="img/icons/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icons/app-192.png">
+<link rel="apple-touch-icon" href="img/icons/app-apple-180.png">
+<meta name="theme-color" content="#03060b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AZATH0TH">
+<meta property="og:locale" content="mn_MN">
+<meta property="og:title" content="AZATH0TH — Портфолио">
+<meta property="og:description" content="Зохиолч, вэб дизайнер, контент бүтээгч. Замын-Үүдээс гаралтай, одоо Сөүлд суралцаж буй AZATH0TH-ийн төсөл, бичвэр, медиа бүтээлүүд.">
+<meta property="og:url" content="https://enkhee90441026-dev.github.io/AZATH0TH-myth/">
+<meta property="og:image" content="https://enkhee90441026-dev.github.io/AZATH0TH-myth/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Unicase:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;600;800&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=UnifrakturMaguntia&family=Noto+Serif+KR:wght@600&display=swap">
 <style>
@@ -239,7 +255,9 @@ h1.glitch:after{color:#ff2a6a;clip-path:inset(58% 0 0 0);animation:gl 2.9s infin
 .contact h2 em{font-style:normal;color:var(--acc)}
 .contact p{color:var(--ash);max-width:480px;margin:0 auto 24px}
 .lk{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);background:#0008;text-decoration:none;transition:.15s;text-align:left}
+.lk[hidden]{display:none}
 .lk:hover{border-color:var(--acc)}
+[data-id]:focus-visible,[data-live]:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .lk .ic{width:34px;height:34px;display:grid;place-items:center;background:var(--steel);color:#111;font:800 13px var(--punk);flex:none}
 .lk .t{flex:1;min-width:0}
 .lk .t b{display:block;font-size:14px}
@@ -558,9 +576,9 @@ h1.glitch{font-size:clamp(34px,4.4vw,58px)!important;margin:10px 0 12px!importan
       <span class="tape">Холбоо</span>
       <h2>Хамтдаа <em>бүтээе</em></h2>
       <p>Хамтын ажиллагаа, медиа төсөл эсвэл зүгээр л ярилцах бол холбогдоорой.</p>
-      <div class="grid g3" style="max-width:860px;margin:0 auto">
-        <div class="lk"><span class="ic">@</span><span class="t"><small>Имэйл</small><b id="email">your@email.com</b></span><button class="btn sm" data-copy="email">Хуулах</button></div>
-        <div class="lk"><span class="ic">IG</span><span class="t"><small>Instagram</small><b id="ig">@your_handle</b></span><button class="btn sm" data-copy="ig">Хуулах</button></div>
+      <div class="grid g3" id="links" style="max-width:860px;margin:0 auto;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))">
+        <div class="lk" hidden><span class="ic">@</span><span class="t"><small>Имэйл</small><b id="email"></b></span><button class="btn sm" data-copy="email">Хуулах</button></div>
+        <div class="lk" hidden><span class="ic">IG</span><span class="t"><small>Instagram</small><b id="ig"></b></span><button class="btn sm" data-copy="ig">Хуулах</button></div>
         <a class="lk" href="https://oguul.xyz" target="_blank" rel="noopener"><span class="ic">Ө</span><span class="t"><small>Сайт</small><b>oguul.xyz ↗</b></span></a>
       </div>
     </div>
@@ -569,7 +587,7 @@ h1.glitch{font-size:clamp(34px,4.4vw,58px)!important;margin:10px 0 12px!importan
   <footer><span>© 2026 <em>AZATH0TH</em></span><span>Сөүл ↔ Улаанбаатар</span></footer>
 </main>
 
-<div class="ov" id="ov"><div class="md" id="md"></div></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Дэлгэрэнгүй"><div class="md" id="md"></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -677,26 +695,28 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 document.addEventListener('keydown',e=>{
   if(e.target.matches('input,textarea'))return;
-  if(e.key==='Escape')closeP();
+  if(e.key==='Escape'){closeP();return}
+  if(ov.classList.contains('show'))return;
   const k=Object.keys(NAMES)[+e.key-1];if(k&&!e.metaKey&&!e.ctrlKey)show(k);
 });
 
 /* works */
 const grid=$('#worksGrid');
-const card=p=>`<article class="pn work" data-cat="${p.cat}" data-id="${p.id}" tabindex="0">
+const card=p=>`<article class="pn work" data-cat="${p.cat}" data-id="${p.id}" tabindex="0" role="button" aria-label="${p.title}: дэлгэрэнгүй">
   <div class="shot">${mock(p.mock)}</div>
   <div class="body"><span class="tag hot">${p.tag}</span>${p.live?`<span class="live"><i></i>${p.live}</span>`:''}
   <h4>${p.title}</h4><p>${p.short}</p><span class="more">Дэлгэрэнгүй →</span></div></article>`;
 grid.innerHTML=P.map(card).join('');
-$('#featured').innerHTML=P.slice(0,3).map(p=>`<div class="li" style="cursor:pointer" data-id="${p.id}"><span class="g">◆</span><span class="t"><b>${p.title}</b> <span class="muted" style="font-size:12.5px">— ${p.short}</span></span>${p.live?`<span class="live"><i></i>Амьд</span>`:'<small>Хувийн</small>'}</div>`).join('');
+$('#featured').innerHTML=P.slice(0,3).map(p=>`<div class="li" style="cursor:pointer" data-id="${p.id}" tabindex="0" role="button"><span class="g">◆</span><span class="t"><b>${p.title}</b> <span class="muted" style="font-size:12.5px">— ${p.short}</span></span>${p.live?`<span class="live"><i></i>Амьд</span>`:'<small>Хувийн</small>'}</div>`).join('');
 $('#featured').addEventListener('click',e=>{const l=e.target.closest('[data-id]');if(l)openP(l.dataset.id)});
+$('#featured').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const l=e.target.closest('[data-id]');if(l){e.preventDefault();openP(l.dataset.id)}});
 $('#filters').addEventListener('click',e=>{
   const b=e.target.closest('.chip');if(!b)return;
   $$('#filters .chip').forEach(c=>c.classList.toggle('on',c===b));
   grid.querySelectorAll('.work').forEach(w=>w.classList.toggle('hide',b.dataset.f!=='all'&&w.dataset.cat!==b.dataset.f));
 });
 grid.addEventListener('click',e=>{const w=e.target.closest('.work');if(w)openP(w.dataset.id)});
-grid.addEventListener('keydown',e=>{if(e.key==='Enter'){const w=e.target.closest('.work');if(w)openP(w.dataset.id)}});
+grid.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const w=e.target.closest('.work');if(w){e.preventDefault();openP(w.dataset.id)}});
 
 /* modal */
 const ov=$('#ov'),md=$('#md');
@@ -710,9 +730,24 @@ function openP(id){
     <ul>${p.pts.map(t=>`<li>${t}</li>`).join('')}</ul>
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="flex:1">${p.tools.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
     ${p.url?`<a class="btn acc" href="${p.url}" target="_blank" rel="noopener">${p.live} ↗</a>`:''}</div></div>`;
-  ov.classList.add('show');$('#x').onclick=closeP;
+  openOv(p.title);
 }
-function closeP(){ov.classList.remove('show')}
+/* Цонх нээгдэхэд фокус дотор нь орж, хаагдахад нээсэн газартаа буцна */
+let ovBack=null;
+function openOv(t){
+  ovBack=document.activeElement;ov.setAttribute('aria-label',t||'Дэлгэрэнгүй');ov.classList.add('show');ov.scrollTop=0;
+  const x=$('#x');x.onclick=closeP;x.focus({preventScroll:true});
+}
+function closeP(){
+  if(!ov.classList.contains('show'))return;
+  ov.classList.remove('show');if(ovBack&&ovBack.focus)ovBack.focus({preventScroll:true});ovBack=null;
+}
+ov.addEventListener('keydown',e=>{
+  if(e.key!=='Tab')return;
+  const f=[...ov.querySelectorAll('button,a[href]')],i=f.indexOf(document.activeElement);if(!f.length)return;
+  if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}
+  else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}
+});
 ov.addEventListener('click',e=>{if(e.target===ov)closeP()});
 
 /* themes */
@@ -756,6 +791,12 @@ for(let i=0;i<36;i++){const d=document.createElement('i');d.style.left=Math.rand
 show(location.hash.slice(1)||'home');
 </script>
 <script src="shared/config.js"></script>
+<script>
+/* холбоо барих: shared/config.js дотор бөглөсөн зүйл л харагдана */
+{const c=(window.AZ_CONFIG||{}).contact||{},ig=String(c.instagram||'').replace(/^@/,'');
+ for(const [id,v] of [['email',c.email],['ig',ig&&'@'+ig]])if(v){const b=$('#'+id);b.textContent=v;b.closest('.lk').hidden=false}
+ $('#links').style.maxWidth=$$('#links .lk:not([hidden])').length*287+'px'}
+</script>
 <script src="shared/public.js"></script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>

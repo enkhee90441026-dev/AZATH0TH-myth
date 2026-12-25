@@ -3,5 +3,7 @@
    Өгөгдлийг Row Level Security (RLS) хамгаална. service_role key-г ЭНД ХЭЗЭЭ Ч бүү бич. */
 window.AZ_CONFIG={
  supabaseUrl:'https://ugumviodyzgtchxcwcbg.supabase.co',
- supabaseAnonKey:'sb_publishable_8hME0OdZQf0guceZw2wlFw_Hopgc6UX'
+ supabaseAnonKey:'sb_publishable_8hME0OdZQf0guceZw2wlFw_Hopgc6UX',
+ /* Портфолиогийн «Холбоо» хэсэг. Хоосон бол тэр мөр харагдахгүй. Энд бичсэн зүйл нийтэд ил болно. */
+ contact:{email:'',instagram:''}
 };

@@ -1,5 +1,7 @@
 // AZATH0TH · AI туслах. Claude API түлхүүр зөвхөн энд (Edge Function secret: ANTHROPIC_API_KEY), frontend-д хэзээ ч байхгүй.
-// Зөвхөн нэвтэрсэн хэрэглэгч (JWT) дуудна. Хэрэглэгчийн өөрийн ws өгөгдлийг RLS-ээр уншаад, хураангуйлж Claude-д өгнө.
+// Зөвхөн эзэмшигч (app_secrets.owner_id, 006_hardening.sql) дуудна: өөр хүн бүртгүүлсэн ч таны API кредитийг зарцуулж чадахгүй.
+// Хэрэглэгчийн өөрийн ws өгөгдлийг RLS-ээр уншаад, хураангуйлж Claude-д өгнө.
+// ДАРААЛАЛ: эхлээд 006_hardening.sql-ийг ажиллуулаад дараа нь энэ функцийг deploy хийнэ.
 //  POST { q, today }             → өгөгдлөөс асуултад монголоор хариулна
 //  POST { mode:"muse", prompt }  → Муза (зохиолын туслах): өгөгдөл нэмэлгүйгээр prompt-ыг шууд дамжуулна
 import Anthropic from "npm:@anthropic-ai/sdk@1.8.0";
@@ -54,6 +56,10 @@ Deno.serve(async (req) => {
     const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, { global: { headers: { Authorization: auth } }, auth: { persistSession: false } });
     const { data: u } = await sb.auth.getUser(auth.replace(/^Bearer\s+/i, ""));
     if (!u?.user) return json({ error: "unauthorized" }, 401);
+    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+    const { data: owner } = await admin.from("app_secrets").select("v").eq("k", "owner_id").maybeSingle();
+    if (!owner?.v) return json({ error: "no_owner" }, 503);
+    if (owner.v !== u.user.id) return json({ error: "not_owner" }, 403);
     const key = Deno.env.get("ANTHROPIC_API_KEY");
     if (!key) return json({ error: "no_key" }, 503);
     const body = await req.json().catch(() => ({}));
@@ -75,12 +81,13 @@ Deno.serve(async (req) => {
     }
     const client = new Anthropic({ apiKey: key });
     const msg = await client.beta.messages.create({
-      model: MODEL, max_tokens: 4000, output_config: { effort: "medium" },
+      model: MODEL, max_tokens: 8000, output_config: { effort: "medium" },
       betas: ["server-side-fallback-2026-07-01"], fallbacks: "default",
       system, messages: [{ role: "user", content }],
     } as any);
     if (msg.stop_reason === "refusal") return json({ error: "refused" }, 200);
     const text = msg.content.filter((b: any) => b.type === "text").map((b: any) => b.text).join("");
+    if (msg.stop_reason === "max_tokens") return json(text ? { text: text + "\n\n> Хариулт хэт урт болж энд тасарлаа. Асуултаа жижиг хэсэгт хувааж асуугаарай.", truncated: true } : { error: "too_long" });
     return json({ text });
   } catch (e) {
     const st = (e as { status?: number }).status;

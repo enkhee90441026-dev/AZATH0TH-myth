@@ -36,7 +36,7 @@ function parseCSV(t){t=t.replace(/^﻿/,'');const rows=[];let row=[],cell='',q=f
 /* ---------- Markdown ---------- */
 const slug=s=>String(s||'').replace(/[\\/:*?"<>|#\n\r\t]+/g,'-').replace(/\s+/g,' ').trim().slice(0,60)||'нэргүй';
 function fm(o){return '---\n'+Object.entries(o).filter(([,v])=>v!==undefined&&v!==''&&!(Array.isArray(v)&&!v.length)).map(([k,v])=>k+': '+(typeof v==='object'?JSON.stringify(v):String(v).replace(/\n/g,' '))).join('\n')+'\n---\n'}
-function parseMD(t){const m=/^---\n([\s\S]*?)\n---\n?/.exec(t);const meta={};let body=t;
+function parseMD(t){t=String(t||'').replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');const m=/^---\n([\s\S]*?)\n---\n?/.exec(t);const meta={};let body=t;
  if(m){body=t.slice(m[0].length);m[1].split('\n').forEach(l=>{const i=l.indexOf(':');if(i<1)return;const k=l.slice(0,i).trim(),v=l.slice(i+1).trim();try{meta[k]=/^[\[{]/.test(v)?JSON.parse(v):v}catch(e){meta[k]=v}})}
  let title='';const h=/^# (.*)\n?/.exec(body);if(h){title=h[1].trim();body=body.slice(h[0].length).replace(/^\n/,'')}return {meta,title,body}}
 function mdFiles(){const F=[],used=new Set(),uniq=p=>{let q=p,i=2;while(used.has(q))q=p.replace(/\.md$/,`-${i++}.md`);used.add(q);return q};

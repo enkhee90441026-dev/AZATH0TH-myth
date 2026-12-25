@@ -1,5 +1,8 @@
 /* AZATH0TH · Миний Ертөнц — Гарын товчлол, оролт, чирж зөөх
    Энгийн (classic) script: бүх файл index.html-д заасан дарааллаар нэг глобал орчинд ачаалагдана. */
+/* Солонгос (IME) бичиж байхад дарсан Enter зөвхөн үсгийг тогтооно: маягт давхар илгээгдэхгүй.
+   Safari compositionend-ийн дараа keyCode 229-тэй Enter илгээдэг тул хоёуланг нь шалгана. */
+window.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.isComposing||e.keyCode===229))e.stopPropagation()},true);
 /* гарын үйлдэл */
 document.addEventListener('keydown',e=>{
  const el=e.target;

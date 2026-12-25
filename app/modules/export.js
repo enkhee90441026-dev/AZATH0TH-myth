@@ -89,7 +89,7 @@ document.addEventListener('change',async e=>{if(e.target.id!=='exIn')return;cons
   if(/\.json$/i.test(f.name)||f.type==='application/json'){let o=JSON.parse(await f.text());if(o&&o.tables&&Array.isArray(o.tables.ws)&&o.tables.ws[0])o=o.tables.ws[0].data; /* автомат нөөцийн файл */
    if(!o||!Array.isArray(o.tasks))throw new Error('json');
    if(!confirm('JSON нөөцөөр одоогийн бүх өгөгдлийг солих уу? (Одоогийн төлөв az_bak_import нэрээр нөөцлөгдөнө)'))return;
-   try{localStorage.setItem('az_bak_import',JSON.stringify(S))}catch(_){}S=merge(o);applyPrefs();save();route();toast('JSON-оос сэргээлээ')}
+   if(!bakOr())return;S=merge(o);applyPrefs();save();route();toast('JSON-оос сэргээлээ')}
   else if(/\.zip$/i.test(f.name)){const r=importMD(await unzipFiles(await f.arrayBuffer()));save();route();toast(`Markdown: ${r.add} шинэ, ${r.upd} шинэчилсэн`)}
   else if(/\.md$/i.test(f.name)){const r=importMD([{name:'pages/'+f.name,text:await f.text()}]);save();route();toast(`Markdown: ${r.add} шинэ, ${r.upd} шинэчилсэн`)}
   else if(/\.csv$/i.test(f.name)){const r=importCSV(await f.text());if(!r)throw new Error('csv');save();route();toast(`${r.kind}: ${r.add} мөр нэмэгдлээ`)}
